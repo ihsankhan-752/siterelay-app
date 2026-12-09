@@ -1,0 +1,210 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <meta content="mobile_stack" name="shell-type">
+  <title>SiteRelay - Progress Report Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="928626d5918d0438===
+    @layer base {
+      html, body { width: 100%; min-height: 100%; margin: 0; padding: 0; background-color: #0f131d; color: #dfe2f1; font-family: &#39;Inter&#39;, sans-serif; }
+      body { min-height: max(884px, 100dvh); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main &gt; :first-child { margin-top: 0 !important; }
+      main &gt; :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  ">
+    @layer base {
+      html, body { width: 100%; min-height: 100%; margin: 0; padding: 0; background-color: #0f131d; color: #dfe2f1; font-family: 'Inter', sans-serif; }
+      body { min-height: max(884px, 884px); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#313540", "error": "#ffb4ab", "primary-fixed-dim": "#c0c1ff", "surface-container": "#1c1f2a", "on-secondary": "#131e8c", "surface-container-low": "#171b26", "on-secondary-container": "#a8afff", "primary-container": "#8083ff", "tertiary-container": "#00a74b", "primary": "#c0c1ff", "on-tertiary-container": "#003111", "secondary-fixed-dim": "#bdc2ff", "on-primary-container": "#0d0096", "tertiary-fixed": "#6bff8f", "secondary-container": "#2f3aa3", "error-container": "#93000a", "on-secondary-fixed-variant": "#2f3aa3", "on-error-container": "#ffdad6", "on-error": "#690005", "background": "#0f131d", "outline": "#908fa0", "on-background": "#dfe2f1", "on-primary": "#1000a9", "secondary": "#bdc2ff", "surface-container-high": "#262a35", "surface": "#0f131d", "on-surface": "#dfe2f1", "tertiary": "#4ae176", "primary-fixed": "#e1e0ff", "on-surface-variant": "#c7c4d7", "outline-variant": "#464554", "surface-container-lowest": "#0a0e18", "surface-container-highest": "#313540", "inverse-primary": "#494bd6"
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+          spacing: { "margin-mobile": "1rem", "gutter": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-lg": "1rem" },
+          fontFamily: { "label-sm": ["Inter"], "label-lg": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "headline-sm": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "data-mono": ["JetBrains Mono"], "label-md": ["Inter"] },
+          fontSize: {
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "data-mono": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-14 px-margin-mobile flex items-center justify-between">
+      <div class="flex items-center gap-space-xs">
+        <button aria-label="Go back" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors" onclick="history.back()" type="button">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-[200px]">Report Details</h1>
+      </div>
+      <div class="flex items-center gap-space-xs">
+        <button aria-label="Revision history" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-[22px]">history</span>
+        </button>
+        <button aria-label="More options" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-[22px]">more_vert</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex flex-col relative w-full pt-14 pb-28 bg-surface min-h-[884px] px-margin-mobile" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-space-lg pt-space-sm">
+      <!-- Top Meta & Status -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface-variant font-data-mono text-label-sm">PR-2024-W43</span>
+          <span class="px-2 py-0.5 rounded-lg bg-surface-container text-primary font-label-sm">v2.0</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md font-semibold">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          Submitted
+        </span>
+      </div>
+
+      <!-- Summary & Progress Card -->
+      <section class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md">
+        <div class="flex flex-col gap-1">
+          <span class="font-label-sm text-outline uppercase tracking-wider">SiteRelay Mobile v2.0 • Oct 21 – Oct 27</span>
+          <h2 class="font-headline-md text-headline-md text-on-surface leading-snug">Sprint 34 Weekly Delivery Report</h2>
+        </div>
+
+        <div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label-md text-on-surface-variant">Completion Progress</span>
+            <div class="flex items-center gap-2">
+              <span class="font-label-sm text-tertiary bg-tertiary-container/30 px-2 py-0.5 rounded-full">+12% wk</span>
+              <span class="font-headline-sm text-primary font-data-mono tabular-nums">78%</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+            <div class="h-full bg-primary-container rounded-full" style="width: 78%;"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-space-sm text-body-sm text-on-surface-variant pt-1">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-surface-container-highest text-primary font-label-sm flex items-center justify-center">SC</div>
+            <div class="flex flex-col">
+              <span class="font-label-sm text-outline">Author</span>
+              <span class="text-on-surface font-medium">Sarah Chen (PM)</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-surface-container-highest text-secondary font-label-sm flex items-center justify-center">AM</div>
+            <div class="flex flex-col">
+              <span class="font-label-sm text-outline">Reviewer</span>
+              <span class="text-on-surface font-medium">Alex Morgan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accomplishments -->
+      <section class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>
+          <h3 class="font-headline-sm text-on-surface">Accomplishments</h3>
+        </div>
+        <ul class="flex flex-col gap-space-sm text-body-md text-on-surface-variant">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary mt-2 shrink-0"></span>
+            <span>Completed OAuth2 PKCE token rotation &amp; GraphQL retry interceptor across iOS and Android builds.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary mt-2 shrink-0"></span>
+            <span>Finalized push notification payload routing for task assignments and revision alerts.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary mt-2 shrink-0"></span>
+            <span>Reduced cold-start telemetry latency by 18% (<span class="font-data-mono text-tertiary">410ms → 336ms</span>).</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Challenges & Blockers -->
+      <section class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-sm border border-[#f59e0b]/30">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#f59e0b] text-[20px]">warning</span>
+            <h3 class="font-headline-sm text-on-surface">Challenges &amp; Blockers</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#f59e0b]/15 text-[#f59e0b] font-label-sm">1 Day Delay</span>
+        </div>
+        <p class="font-body-md text-on-surface-variant leading-relaxed">
+          Staging Redis cluster failover delayed automated integration tests by 1 day; failover policy has now been patched.
+        </p>
+      </section>
+
+      <!-- Next Steps -->
+      <section class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-sm">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">arrow_forward</span>
+          <h3 class="font-headline-sm text-on-surface">Next Steps</h3>
+        </div>
+        <ul class="flex flex-col gap-space-sm text-body-md text-on-surface-variant">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+            <span>Complete QA regression suite on staging build <span class="font-data-mono text-on-surface">v2.0.4</span>.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+            <span>Prepare App Store Connect release notes and staged rollout flags.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Revision History Link -->
+      <button class="bg-surface-container rounded-xl p-space-md flex items-center justify-between hover:bg-surface-container-high transition-colors" type="button">
+        <div class="flex items-center gap-space-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">history</span>
+          <div class="flex flex-col text-left">
+            <span class="font-label-lg text-on-surface">Revision History &amp; Feedback</span>
+            <span class="font-body-sm text-on-surface-variant">2 revisions • Last updated Oct 26, 4:15 PM</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30">
+    <div class="p-margin-mobile flex items-center gap-space-sm">
+      <button class="flex-1 h-12 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg font-semibold transition-colors" type="button">
+        View History
+      </button>
+      <button class="flex-1 h-12 rounded-xl bg-primary-container hover:bg-inverse-primary text-on-primary-container font-label-lg font-semibold shadow-[0_0_20px_rgba(128,131,255,0.25)] transition-all" type="button">
+        Review Report
+      </button>
+    </div>
+  </footer>
+
+
+</body></html>

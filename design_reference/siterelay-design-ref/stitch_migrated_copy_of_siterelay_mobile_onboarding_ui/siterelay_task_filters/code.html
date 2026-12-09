@@ -1,0 +1,251 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_modal" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;background-color:#0f131d;color:#dfe2f1;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#2c303b", "error": "#ffb4ab", "primary-fixed-dim": "#c0c1ff", "surface-container": "#1c1f2a", "on-secondary": "#131e8c", "surface-container-low": "#171b26", "on-secondary-container": "#a8afff", "primary-container": "#8083ff", "tertiary-container": "#00a74b", "primary": "#c0c1ff", "on-tertiary-container": "#003111", "secondary-fixed-dim": "#bdc2ff", "on-primary-container": "#0d0096", "tertiary-fixed": "#6bff8f", "secondary-container": "#2f3aa3", "error-container": "#93000a", "on-secondary-fixed-variant": "#2f3aa3", "on-error-container": "#ffdad6", "on-error": "#690005", "tertiary-fixed-dim": "#4ae176", "background": "#0f131d", "on-tertiary-fixed": "#002109", "outline": "#908fa0", "on-background": "#dfe2f1", "on-primary": "#1000a9", "secondary": "#bdc2ff", "surface-container-high": "#262a35", "surface": "#0f131d", "on-surface": "#dfe2f1", "tertiary": "#4ae176", "on-tertiary-fixed-variant": "#005321", "on-secondary-fixed": "#000767", "on-tertiary": "#003915", "primary-fixed": "#e1e0ff", "surface-variant": "#313540", "on-surface-variant": "#c7c4d7", "inverse-surface": "#dfe2f1", "on-primary-fixed-variant": "#2f2ebe", "surface-dim": "#0f131d", "on-primary-fixed": "#07006c", "outline-variant": "#464554", "surface-container-lowest": "#0a0e18", "surface-tint": "#c0c1ff", "surface-container-highest": "#313540", "secondary-fixed": "#e0e0ff", "surface-bright": "#353944", "inverse-primary": "#494bd6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-mobile": "1rem", "gutter": "1rem", "space-md": "0.75rem", "gutter-mobile": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "margin": "1rem", "space-sm": "0.5rem", "space-lg": "1rem" }, "fontFamily": { "label-sm": ["Inter"], "label-lg": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "headline-sm": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "data-mono": ["JetBrains Mono"], "label-md": ["Inter"] }, "fontSize": { "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "34px", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "data-mono": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }] } } } };</script><style data-stitch-css-vh="2ecd75e391be1f53===body { min-height: max(884px, 100dvh); }">body { min-height: max(884px, 884px); }</style><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Close modal" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">close</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-[240px]">Filter Tasks</h1></div><div class="w-11 h-11"></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-[884px] px-margin-mobile" data-stitch-vh="min-h-[884px]===min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Interactive Feedback Banner / Micro-State Subtitle -->
+<div class="flex items-center justify-between py-space-sm mb-space-md bg-surface-container-low px-space-md rounded-xl shadow-sm">
+<div class="flex flex-col min-w-0 pr-space-sm">
+<span class="font-label-md text-label-md text-primary font-medium flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+        Active Preset
+      </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Refine tasks across your organization projects.</p>
+</div>
+<button class="shrink-0 px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-label-md transition-all active:scale-95" id="reset-quick-btn" type="button">
+      Reset All
+    </button>
+</div>
+<!-- Main Scrollable Filter Canvas -->
+<div class="flex flex-col gap-space-lg">
+<!-- 1. Filter by Status -->
+<section class="flex flex-col gap-space-sm bg-surface-container p-space-md rounded-xl shadow-md">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">donut_large</span>
+          Filter by Status
+        </label>
+<span class="font-label-sm text-label-sm text-primary font-medium bg-primary-container/20 text-primary-fixed-dim px-2 py-0.5 rounded-full">2 Selected</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1" id="status-group">
+<button class="status-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95" type="button">
+          All
+        </button>
+<button class="status-chip is-selected px-3 py-1.5 rounded-xl font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all active:scale-95 shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px]">check</span>
+          To Do
+        </button>
+<button class="status-chip is-selected px-3 py-1.5 rounded-xl font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all active:scale-95 shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px]">check</span>
+          In Progress
+        </button>
+<button class="status-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95" type="button">
+          Review
+        </button>
+<button class="status-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95" type="button">
+          Completed
+        </button>
+</div>
+</section>
+<!-- 2. Filter by Priority -->
+<section class="flex flex-col gap-space-sm bg-surface-container p-space-md rounded-xl shadow-md">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">flag</span>
+          Filter by Priority
+        </label>
+<span class="font-label-sm text-label-sm text-primary font-medium bg-primary-container/20 text-primary-fixed-dim px-2 py-0.5 rounded-full">2 Selected</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1" id="priority-group">
+<button class="priority-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95" type="button">
+          All Priorities
+        </button>
+<button class="priority-chip is-selected px-3 py-1.5 rounded-xl font-label-md text-label-md bg-error-container text-on-error-container font-semibold transition-all active:scale-95 shadow-sm flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+          Urgent
+        </button>
+<button class="priority-chip is-selected px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-variant text-on-surface font-semibold transition-all active:scale-95 shadow-sm flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+          High
+        </button>
+<button class="priority-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95 flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+          Medium
+        </button>
+<button class="priority-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95 flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+          Low
+        </button>
+</div>
+</section>
+<!-- 3. Filter by Project -->
+<section class="flex flex-col gap-space-sm bg-surface-container p-space-md rounded-xl shadow-md">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+          Filter by Project
+        </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 Active</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<!-- Selected Project Chip with Dismiss -->
+<div class="group inline-flex items-center gap-1.5 bg-surface-container-high px-3 py-1.5 rounded-xl transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">layers</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">SiteRelay Mobile v2.0</span>
+<button aria-label="Remove Project Filter" class="ml-1 w-4 h-4 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</div>
+<!-- Add Project Selector Button -->
+<button class="inline-flex items-center gap-1 bg-surface-container-low hover:bg-surface-container-high text-primary px-3 py-1.5 rounded-xl font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Project</span>
+</button>
+</div>
+</section>
+<!-- 4. Filter by Assignee -->
+<section class="flex flex-col gap-space-sm bg-surface-container p-space-md rounded-xl shadow-md">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">group</span>
+          Filter by Assignee
+        </label>
+<span class="font-label-sm text-label-sm text-primary font-medium bg-primary-container/20 text-primary-fixed-dim px-2 py-0.5 rounded-full">Me</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1" id="assignee-group">
+<button class="assignee-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95" type="button">
+          Anyone
+        </button>
+<button class="assignee-chip is-selected px-3 py-1.5 rounded-xl font-label-md text-label-md bg-primary text-on-primary font-semibold transition-all active:scale-95 shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px]">person</span>
+          Assigned to Me
+        </button>
+<button class="assignee-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[14px]">person_off</span>
+          Unassigned
+        </button>
+<button class="assignee-chip px-2.5 py-1 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95 flex items-center gap-2" type="button">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-sm text-[10px]">
+            DK
+          </div>
+<span>David Kim</span>
+</button>
+<button class="assignee-chip px-2.5 py-1 rounded-xl font-label-md text-label-md bg-surface-container-high text-on-surface-variant transition-all hover:text-on-surface active:scale-95 flex items-center gap-2" type="button">
+<div class="w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-label-sm text-[10px]">
+            SC
+          </div>
+<span>Sarah Chen</span>
+</button>
+</div>
+</section>
+<!-- 5. Filter by Due Date -->
+<section class="flex flex-col gap-space-sm bg-surface-container p-space-md rounded-xl shadow-md">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
+          Filter by Due Date
+        </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active</span>
+</div>
+<!-- Segmented Toggle -->
+<div class="grid grid-cols-4 gap-1 p-1 bg-surface-container-low rounded-xl">
+<button class="date-toggle py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface-variant transition-all hover:text-on-surface" type="button">
+          Anytime
+        </button>
+<button class="date-toggle py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface-variant transition-all hover:text-on-surface" type="button">
+          Today
+        </button>
+<button class="date-toggle is-active py-1.5 text-center font-label-md text-label-md rounded-lg bg-surface-container-high text-primary font-semibold shadow-sm transition-all" type="button">
+          This Week
+        </button>
+<button class="date-toggle py-1.5 text-center font-label-md text-label-md rounded-lg text-error hover:bg-error-container/20 transition-all" type="button">
+          Overdue
+        </button>
+</div>
+<!-- Custom Date Range Input Tile -->
+<div class="mt-2 flex items-center justify-between p-3 rounded-xl bg-surface-container-high text-on-surface">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">date_range</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Custom Range</span>
+<span class="font-data-mono text-data-mono text-on-surface tracking-tight truncate">Oct 20, 2024 → Nov 05, 2024</span>
+</div>
+</div>
+<button aria-label="Edit Date Range" class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Result Counter & Action Sticky Footer Zone -->
+<div class="mt-space-xl flex flex-col gap-space-sm pt-space-md">
+<!-- Telemetry Match Counter Summary Pill -->
+<div class="flex items-center justify-between px-space-md py-2.5 rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-2 min-w-0">
+<span class="flex h-2 w-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface truncate">
+<strong class="text-primary font-semibold">4 filters</strong> active
+        </span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0 bg-surface-container px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[15px] text-tertiary">task_alt</span>
+<span class="font-data-mono text-label-md text-tertiary font-semibold">12 matches</span>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-lg hover:opacity-95 active:scale-[0.98] transition-all" id="apply-btn" type="button">
+<span>Apply Filters (12)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Reset Ghost Container -->
+<button class="w-full h-12 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.98]" id="reset-main-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset Filters</span>
+</button>
+</div>
+</div>
+<script>
+  (function() {
+    // Quick micro-interactions for chip toggles
+    const setupToggleGroup = (selector) => {
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('scale-95');
+          setTimeout(() => btn.classList.remove('scale-95'), 120);
+        });
+      });
+    };
+
+    setupToggleGroup('.status-chip');
+    setupToggleGroup('.priority-chip');
+    setupToggleGroup('.assignee-chip');
+    setupToggleGroup('.date-toggle');
+
+    // Reset interactions
+    const handleReset = () => {
+      const summary = document.querySelector('strong.text-primary');
+      if (summary) {
+        summary.textContent = '0 filters';
+      }
+      const matches = document.querySelector('.text-tertiary.font-semibold');
+      if (matches) {
+        matches.textContent = '38 matches';
+      }
+      const applyBtnText = document.querySelector('#apply-btn span:first-child');
+      if (applyBtnText) {
+        applyBtnText.textContent = 'Show All Tasks (38)';
+      }
+    };
+
+    document.getElementById('reset-quick-btn')?.addEventListener('click', handleReset);
+    document.getElementById('reset-main-btn')?.addEventListener('click', handleReset);
+  })();
+</script></main></body></html>
