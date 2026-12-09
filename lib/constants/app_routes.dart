@@ -24,4 +24,22 @@ abstract final class AppRoutes {
   static const String projectEmpty = '/projects/empty';
   static const String createProject = '/projects/create';
   static const String editProject = '/projects/edit';
+  static const String projectMembers = '/projects/members';
+  static const String addProjectMember = '/projects/members/add';
+  static const String projectMemberDetails = '/projects/members/details';
+  static const String projectAccessRestricted = '/projects/restricted';
+  static const String allTasks = '/tasks';
+  static const String myTasks = '/tasks/my';
+  static const String myTasksEmpty = '/tasks/my/empty';
+  static const String projectTasksEmpty = '/tasks/project/empty';
+  static const String taskDetails = '/tasks/details';
+  static const String createTask = '/tasks/create';
+  static const String editTask = '/tasks/edit';
+  static const String assignTask = '/tasks/assign';
+  static const String taskFilters = '/tasks/filters';
+  static const String updateTaskStatus = '/tasks/status';
+  static const String progressReports = '/reports';
+  static const String progressReportDetails = '/reports/details';
+  static const String createProgressReport = '/reports/create';
+  static const String submitReportForReview = '/reports/submit';
 }

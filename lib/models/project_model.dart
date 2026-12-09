@@ -4,6 +4,36 @@ enum ProjectLifecycleStatus { planning, active, completed, onHold, archived }
 /// Project-scoped member role displayed in Project Overview & Batch 2.
 enum ProjectMemberRole { admin, worker, client }
 
+/// Route arguments for navigating to `ProjectMemberDetailsScreen`.
+class ProjectMemberRouteArgs {
+  final String projectId;
+  final String memberId;
+
+  const ProjectMemberRouteArgs({
+    required this.projectId,
+    required this.memberId,
+  });
+}
+
+/// Company member candidate eligible for project assignment.
+class EligibleCompanyMember {
+  final String id;
+  final String fullName;
+  final String initials;
+  final String email;
+  final String companyRoleSubtitle;
+  final String? tagBadge;
+
+  const EligibleCompanyMember({
+    required this.id,
+    required this.fullName,
+    required this.initials,
+    required this.email,
+    required this.companyRoleSubtitle,
+    this.tagBadge,
+  });
+}
+
 /// Task summary card shown in Project Overview's Recent Tasks section.
 class ProjectTaskPreviewModel {
   final String id;
@@ -33,25 +63,74 @@ class ProjectTaskPreviewModel {
   });
 }
 
-/// Member preview entry shown in Project Overview.
+/// Member preview and detail entry shown across Project Overview & Batch 2.
 class ProjectMemberPreviewModel {
   final String id;
   final String fullName;
   final String initials;
+  final String email;
   final String subtitle;
   final String roleBadge;
   final ProjectMemberRole role;
   final bool isLead;
+  final bool isCurrentUser;
+  final bool isSuspended;
+  final int assignedTasksCount;
+  final int inProgressTasksCount;
+  final int doneTasksCount;
+  final int storyPoints;
+  final int onTimePercent;
+  final String addedByNote;
 
   const ProjectMemberPreviewModel({
     required this.id,
     required this.fullName,
     required this.initials,
+    this.email = '',
     required this.subtitle,
     required this.roleBadge,
     required this.role,
     this.isLead = false,
+    this.isCurrentUser = false,
+    this.isSuspended = false,
+    this.assignedTasksCount = 4,
+    this.inProgressTasksCount = 2,
+    this.doneTasksCount = 2,
+    this.storyPoints = 18,
+    this.onTimePercent = 94,
+    this.addedByNote = 'Added Oct 02, 2024 by Alex Morgan (PM)',
   });
+
+  String get projectRoleTitle => switch (role) {
+    ProjectMemberRole.admin => 'Project Manager',
+    ProjectMemberRole.worker => 'Worker',
+    ProjectMemberRole.client => 'Client',
+  };
+
+  ProjectMemberPreviewModel copyWith({
+    ProjectMemberRole? role,
+    String? roleBadge,
+    bool? isSuspended,
+  }) {
+    return ProjectMemberPreviewModel(
+      id: id,
+      fullName: fullName,
+      initials: initials,
+      email: email,
+      subtitle: subtitle,
+      roleBadge: roleBadge ?? this.roleBadge,
+      role: role ?? this.role,
+      isLead: isLead,
+      isCurrentUser: isCurrentUser,
+      isSuspended: isSuspended ?? this.isSuspended,
+      assignedTasksCount: assignedTasksCount,
+      inProgressTasksCount: inProgressTasksCount,
+      doneTasksCount: doneTasksCount,
+      storyPoints: storyPoints,
+      onTimePercent: onTimePercent,
+      addedByNote: addedByNote,
+    );
+  }
 }
 
 /// Project entity powering Module 4 (Projects List, Overview, Create, Edit).
@@ -131,7 +210,9 @@ class ProjectModel {
     String? startDateLabel,
     String? endDateLabel,
     String? dateRangeCompact,
+    int? memberCount,
     bool? hasCustomBanner,
+    List<ProjectMemberPreviewModel>? members,
   }) {
     return ProjectModel(
       id: id,
@@ -151,7 +232,7 @@ class ProjectModel {
       totalTasks: totalTasks,
       doneTasks: doneTasks,
       pendingTasks: pendingTasks,
-      memberCount: memberCount,
+      memberCount: memberCount ?? this.memberCount,
       leadName: leadName,
       leadInitials: leadInitials,
       leadRoleSubtitle: leadRoleSubtitle,
@@ -160,7 +241,7 @@ class ProjectModel {
       extraMembersBadge: extraMembersBadge,
       hasCustomBanner: hasCustomBanner ?? this.hasCustomBanner,
       recentTasks: recentTasks,
-      members: members,
+      members: members ?? this.members,
     );
   }
 }

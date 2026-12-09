@@ -56,6 +56,10 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
           Navigator.of(sheetContext).pop();
           Navigator.of(context).pushNamed(AppRoutes.createProject);
         },
+        onOpenProgressReports: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(AppRoutes.progressReports);
+        },
         onPreviewEmptyState: () {
           Navigator.of(sheetContext).pop();
           Navigator.of(context).pushNamed(AppRoutes.projectEmpty);
@@ -561,11 +565,13 @@ class _EmptyProjectsMatchCard extends StatelessWidget {
 
 class _ProjectsOptionsSheet extends StatelessWidget {
   final VoidCallback onCreateProject;
+  final VoidCallback onOpenProgressReports;
   final VoidCallback onPreviewEmptyState;
   final VoidCallback onResetFilters;
 
   const _ProjectsOptionsSheet({
     required this.onCreateProject,
+    required this.onOpenProgressReports,
     required this.onPreviewEmptyState,
     required this.onResetFilters,
   });
@@ -585,6 +591,17 @@ class _ProjectsOptionsSheet extends StatelessWidget {
               ),
               title: Text('Create New Project', style: AppTextStyles.labelLg()),
               onTap: onCreateProject,
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.assessment_outlined,
+                color: AppColors.tertiary,
+              ),
+              title: Text(
+                'View Progress Reports',
+                style: AppTextStyles.labelLg(),
+              ),
+              onTap: onOpenProgressReports,
             ),
             ListTile(
               leading: const Icon(

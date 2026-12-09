@@ -1,0 +1,339 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+
+import '../../../constants/app_colors.dart';
+import '../../../constants/app_spacing.dart';
+import '../../../constants/app_text_styles.dart';
+import '../../../controllers/project_controller.dart';
+import '../../../models/project_model.dart';
+import '../../../widgets/navigation/app_top_bar.dart';
+import '../widgets/project_member_detail_sections.dart';
+
+/// Project member role, stats, and removal flow (`siterelay_project_member_details`).
+class ProjectMemberDetailsScreen extends StatelessWidget {
+  final String? projectId;
+  final String? memberId;
+
+  const ProjectMemberDetailsScreen({
+    super.key,
+    this.projectId,
+    this.memberId,
+  });
+
+  Future<void> _copyEmail(BuildContext context, String email) async {
+    await Clipboard.setData(ClipboardData(text: email));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Email copied to clipboard')),
+      );
+  }
+
+  void _openRoleSheet(
+    BuildContext context,
+    ProjectController controller,
+    ProjectModel project,
+    ProjectMemberPreviewModel member,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.surfaceContainer,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSpacing.radiusXxl),
+        ),
+      ),
+      builder: (_) => ProjectMemberRoleSheet(
+        currentRole: member.role,
+        onApply: (nextRole) {
+          controller.updateProjectMemberRole(
+            projectId: project.id,
+            memberId: member.id,
+            nextRole: nextRole,
+          );
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text('${member.fullName} project role updated'),
+              ),
+            );
+        },
+      ),
+    );
+  }
+
+  Future<void> _confirmRemove(
+    BuildContext context,
+    ProjectController controller,
+    ProjectModel project,
+    ProjectMemberPreviewModel member,
+  ) async {
+    final firstName = member.fullName.split(' ').first;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColors.surfaceContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXxl),
+        ),
+        icon: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: AppColors.errorContainer.withValues(alpha: 0.35),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.warning_amber_rounded,
+            size: 26,
+            color: AppColors.errorSoft,
+          ),
+        ),
+        title: Text(
+          'Remove from Project?',
+          textAlign: TextAlign.center,
+          style: AppTextStyles.headlineSm(),
+        ),
+        content: Text(
+          '${member.fullName} will be unassigned from all ${member.assignedTasksCount} active tasks in ${project.name}. Their company profile remains active.',
+          textAlign: TextAlign.center,
+          style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
+        ),
+        actions: [
+          SizedBox(
+            width: double.infinity,
+            height: 46,
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.error,
+                foregroundColor: AppColors.onError,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+                ),
+              ),
+              child: Text(
+                'Yes, Remove $firstName',
+                style: AppTextStyles.labelLg(color: AppColors.white),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          SizedBox(
+            width: double.infinity,
+            height: 46,
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.surfaceContainerHigh,
+                foregroundColor: AppColors.onSurface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+                ),
+              ),
+              child: Text('Cancel', style: AppTextStyles.labelLg()),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
+    controller.removeMemberFromProject(
+      projectId: project.id,
+      memberId: member.id,
+    );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('${member.fullName} removed from ${project.name}'),
+        ),
+      );
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = context.watch<ProjectController>();
+    final project = (projectId != null ? controller.getById(projectId!) : null) ??
+        controller.selectedProject;
+    final member = project != null
+        ? (controller.getProjectMember(project.id, memberId ?? '') ??
+            (project.members.isNotEmpty ? project.members.first : null))
+        : null;
+
+    if (project == null || member == null) {
+      return const Scaffold(
+        backgroundColor: AppColors.surface,
+        body: SafeArea(
+          child: Column(
+            children: [
+              AppTopBar(title: 'Project Member Details', showBackButton: true),
+              Expanded(child: Center(child: Text('Member record unavailable'))),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const AppTopBar(
+              title: 'Project Member Details',
+              showBackButton: true,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenMargin,
+                  AppSpacing.sm,
+                  AppSpacing.screenMargin,
+                  AppSpacing.xl,
+                ),
+                child: Column(
+                  children: [
+                    ProjectMemberProfileCard(
+                      member: member,
+                      onCopyEmail: () => _copyEmail(context, member.email),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    ProjectMemberStatsGrid(member: member),
+                    const SizedBox(height: AppSpacing.md),
+                    ProjectMemberActivityCard(
+                      onViewAll: () {
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text('Full member activity feed synced'),
+                            ),
+                          );
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
+                    ProjectMemberGovernanceSection(
+                      project: project,
+                      member: member,
+                      onChangeRole: () =>
+                          _openRoleSheet(context, controller, project, member),
+                      onToggleSuspend: () {
+                        controller.toggleProjectMemberSuspension(
+                          projectId: project.id,
+                          memberId: member.id,
+                        );
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                member.isSuspended
+                                    ? '${member.fullName} project access restored'
+                                    : '${member.fullName} project access suspended',
+                              ),
+                            ),
+                          );
+                      },
+                      onRemove: () =>
+                          _confirmRemove(context, controller, project, member),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screenMargin,
+                AppSpacing.md,
+                AppSpacing.screenMargin,
+                AppSpacing.md,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.surface.withValues(alpha: 0.94),
+                border: Border(
+                  top: BorderSide(
+                    color: AppColors.outlineVariant.withValues(alpha: 0.2),
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: AppSpacing.inputHeight,
+                      child: ElevatedButton.icon(
+                        onPressed: () => _openRoleSheet(
+                          context,
+                          controller,
+                          project,
+                          member,
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.surfaceContainerHigh,
+                          foregroundColor: AppColors.onSurface,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusXl,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(
+                          Icons.swap_horiz,
+                          size: 18,
+                          color: AppColors.primary,
+                        ),
+                        label: Text('Change Role', style: AppTextStyles.labelLg()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: SizedBox(
+                      height: AppSpacing.inputHeight,
+                      child: ElevatedButton.icon(
+                        onPressed: () => _confirmRemove(
+                          context,
+                          controller,
+                          project,
+                          member,
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.errorContainer,
+                          foregroundColor: AppColors.onErrorContainer,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusXl,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          size: 18,
+                          color: AppColors.errorSoft,
+                        ),
+                        label: Text(
+                          'Remove',
+                          style: AppTextStyles.labelLg(
+                            color: AppColors.onErrorContainer,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -52,11 +52,39 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
           Navigator.of(sheetContext).pop();
           Navigator.of(context).pushNamed(AppRoutes.projectEmpty);
         },
+        onPreviewRestricted: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(
+            AppRoutes.projectAccessRestricted,
+            arguments: project.id,
+          );
+        },
+        onPreviewTasksEmpty: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(
+            AppRoutes.projectTasksEmpty,
+            arguments: project.id,
+          );
+        },
+        onOpenProgressReports: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(
+            AppRoutes.progressReports,
+            arguments: project.id,
+          );
+        },
       ),
     );
   }
 
-  void _goToTasksTab(BuildContext context) {
+  void _goToTasksTab(BuildContext context, ProjectModel project) {
+    if (project.totalTasks == 0) {
+      Navigator.of(context).pushNamed(
+        AppRoutes.projectTasksEmpty,
+        arguments: project.id,
+      );
+      return;
+    }
     context.read<NavigationController>().setTab(2);
     Navigator.of(context).popUntil(
       (route) => route.settings.name == AppRoutes.mainShell || route.isFirst,
@@ -162,43 +190,33 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
                       const SizedBox(height: AppSpacing.xl),
                       ProjectRecentTasksSection(
                         tasks: project.recentTasks,
-                        onViewAllTasks: () => _goToTasksTab(context),
+                        onViewAllTasks: () => _goToTasksTab(context, project),
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       ProjectMembersPreviewSection(
                         memberCount: project.memberCount,
                         members: project.members,
                         onViewMembers: () {
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Project Members connects in Module 4 Batch 2.',
-                                ),
-                              ),
-                            );
+                          Navigator.of(context).pushNamed(
+                            AppRoutes.projectMembers,
+                            arguments: project.id,
+                          );
                         },
                       ),
                     ] else if (_activeTab == 1) ...[
                       ProjectRecentTasksSection(
                         tasks: project.recentTasks,
-                        onViewAllTasks: () => _goToTasksTab(context),
+                        onViewAllTasks: () => _goToTasksTab(context, project),
                       ),
                     ] else if (_activeTab == 2) ...[
                       ProjectMembersPreviewSection(
                         memberCount: project.memberCount,
                         members: project.members,
                         onViewMembers: () {
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Project Members connects in Module 4 Batch 2.',
-                                ),
-                              ),
-                            );
+                          Navigator.of(context).pushNamed(
+                            AppRoutes.projectMembers,
+                            arguments: project.id,
+                          );
                         },
                       ),
                     ] else ...[
@@ -211,7 +229,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
                       backgroundColor: AppColors.primaryContainer,
                       foregroundColor: AppColors.onPrimaryContainer,
                       height: AppSpacing.inputHeight,
-                      onPressed: () => _goToTasksTab(context),
+                      onPressed: () => _goToTasksTab(context, project),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     SecondaryButton(
@@ -224,15 +242,27 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
                         color: AppColors.secondary,
                       ),
                       onPressed: () {
-                        ScaffoldMessenger.of(context)
-                          ..hideCurrentSnackBar()
-                          ..showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Project Members connects in Module 4 Batch 2.',
-                              ),
-                            ),
-                          );
+                        Navigator.of(context).pushNamed(
+                          AppRoutes.projectMembers,
+                          arguments: project.id,
+                        );
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    SecondaryButton(
+                      title: 'View Progress Reports',
+                      backgroundColor: AppColors.surfaceContainer,
+                      foregroundColor: AppColors.onSurface,
+                      leading: const Icon(
+                        Icons.assessment_outlined,
+                        size: 20,
+                        color: AppColors.tertiary,
+                      ),
+                      onPressed: () {
+                        Navigator.of(context).pushNamed(
+                          AppRoutes.progressReports,
+                          arguments: project.id,
+                        );
                       },
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -319,11 +349,17 @@ class _ProjectOverviewMoreSheet extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onCreateNew;
   final VoidCallback onPreviewEmpty;
+  final VoidCallback onPreviewRestricted;
+  final VoidCallback onPreviewTasksEmpty;
+  final VoidCallback onOpenProgressReports;
 
   const _ProjectOverviewMoreSheet({
     required this.onEdit,
     required this.onCreateNew,
     required this.onPreviewEmpty,
+    required this.onPreviewRestricted,
+    required this.onPreviewTasksEmpty,
+    required this.onOpenProgressReports,
   });
 
   @override
@@ -360,6 +396,39 @@ class _ProjectOverviewMoreSheet extends StatelessWidget {
                 style: AppTextStyles.labelLg(),
               ),
               onTap: onPreviewEmpty,
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.playlist_remove_outlined,
+                color: AppColors.primaryFixedDim,
+              ),
+              title: Text(
+                'Preview Empty Project Tasks',
+                style: AppTextStyles.labelLg(),
+              ),
+              onTap: onPreviewTasksEmpty,
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.assessment_outlined,
+                color: AppColors.tertiary,
+              ),
+              title: Text(
+                'Progress Reports',
+                style: AppTextStyles.labelLg(),
+              ),
+              onTap: onOpenProgressReports,
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.lock_outline,
+                color: AppColors.errorSoft,
+              ),
+              title: Text(
+                'Preview Access Restricted',
+                style: AppTextStyles.labelLg(),
+              ),
+              onTap: onPreviewRestricted,
             ),
           ],
         ),

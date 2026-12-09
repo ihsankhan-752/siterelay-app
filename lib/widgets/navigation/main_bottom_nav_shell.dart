@@ -7,6 +7,7 @@ import '../../constants/app_text_styles.dart';
 import '../../controllers/navigation_controller.dart';
 import '../../views/dashboard/screens/home_dashboard_screen.dart';
 import '../../views/projects/screens/projects_list_screen.dart';
+import '../../views/tasks/screens/all_tasks_screen.dart';
 import '../states/empty_state_view.dart';
 
 /// Four-tab bottom navigation shell matching Stitch `mobile_tab` layout.
@@ -27,11 +28,7 @@ class MainBottomNavShell extends StatelessWidget {
         children: const [
           HomeDashboardScreen(),
           ProjectsListScreen(),
-          _ModulePlaceholderTab(
-            icon: Icons.task_alt_outlined,
-            title: 'Tasks Module',
-            subtitle: 'Task screens will be integrated in Module 5.',
-          ),
+          AllTasksScreen(),
           _ModulePlaceholderTab(
             icon: Icons.account_circle_outlined,
             title: 'Profile & Settings',

@@ -6,18 +6,24 @@ import '../services/mock_project_service.dart';
 /// Filter options shown in Projects List matching `siterelay_projects_list`.
 enum ProjectStatusFilter { all, planning, active, completed, onHold }
 
+/// Filter chips shown on `siterelay_project_members`.
+enum ProjectMemberRoleFilter { all, managers, workers, clients }
+
 /// Frontend-only state controller for Module 4 Project Management.
 class ProjectController extends ChangeNotifier {
   final MockProjectService _service;
   final List<ProjectModel> _projects;
+  final List<EligibleCompanyMember> _eligibleCompanyMembers;
   String _selectedProjectId = '';
   String _searchQuery = '';
   ProjectStatusFilter _statusFilter = ProjectStatusFilter.all;
 
   ProjectController({MockProjectService? service})
       : _service = service ?? MockProjectService(),
-        _projects = [] {
+        _projects = [],
+        _eligibleCompanyMembers = [] {
     _projects.addAll(_service.getInitialProjects());
+    _eligibleCompanyMembers.addAll(_service.getEligibleCompanyMembers());
     _selectedProjectId = _projects.isNotEmpty ? _projects.first.id : '';
   }
 
@@ -225,6 +231,211 @@ class ProjectController extends ChangeNotifier {
     if (_selectedProjectId == projectId && _projects.isNotEmpty) {
       _selectedProjectId = _projects.first.id;
     }
+    notifyListeners();
+  }
+
+  List<ProjectMemberPreviewModel> filterProjectMembers(
+    String projectId,
+    String query,
+    ProjectMemberRoleFilter filter,
+  ) {
+    final project = getById(projectId) ?? selectedProject;
+    if (project == null) return const [];
+    final q = query.trim().toLowerCase();
+
+    return project.members.where((member) {
+      final matchesRole = switch (filter) {
+        ProjectMemberRoleFilter.all => true,
+        ProjectMemberRoleFilter.managers =>
+          member.role == ProjectMemberRole.admin,
+        ProjectMemberRoleFilter.workers =>
+          member.role == ProjectMemberRole.worker,
+        ProjectMemberRoleFilter.clients =>
+          member.role == ProjectMemberRole.client,
+      };
+
+      final matchesQuery = q.isEmpty ||
+          member.fullName.toLowerCase().contains(q) ||
+          member.email.toLowerCase().contains(q) ||
+          member.subtitle.toLowerCase().contains(q);
+
+      return matchesRole && matchesQuery;
+    }).toList();
+  }
+
+  int countProjectMembersByRole(
+    String projectId,
+    ProjectMemberRoleFilter filter,
+  ) {
+    final project = getById(projectId) ?? selectedProject;
+    if (project == null) return 0;
+    return switch (filter) {
+      ProjectMemberRoleFilter.all => project.members.length,
+      ProjectMemberRoleFilter.managers => project.members
+          .where((m) => m.role == ProjectMemberRole.admin)
+          .length,
+      ProjectMemberRoleFilter.workers => project.members
+          .where((m) => m.role == ProjectMemberRole.worker)
+          .length,
+      ProjectMemberRoleFilter.clients => project.members
+          .where((m) => m.role == ProjectMemberRole.client)
+          .length,
+    };
+  }
+
+  ProjectMemberPreviewModel? getProjectMember(
+    String projectId,
+    String memberId,
+  ) {
+    final project = getById(projectId) ?? selectedProject;
+    if (project == null) return null;
+    for (final member in project.members) {
+      if (member.id == memberId) return member;
+    }
+    return null;
+  }
+
+  List<EligibleCompanyMember> getEligibleCandidates(
+    String projectId,
+    String query,
+  ) {
+    final q = query.trim().toLowerCase();
+    return _eligibleCompanyMembers.where((candidate) {
+      if (q.isEmpty) return true;
+      return candidate.fullName.toLowerCase().contains(q) ||
+          candidate.email.toLowerCase().contains(q) ||
+          candidate.companyRoleSubtitle.toLowerCase().contains(q);
+    }).toList();
+  }
+
+  bool isMemberInProject(String projectId, String email) {
+    final project = getById(projectId) ?? selectedProject;
+    if (project == null) return false;
+    return project.members.any(
+      (m) => m.email.toLowerCase() == email.toLowerCase(),
+    );
+  }
+
+  String? roleTitleInProject(String projectId, String email) {
+    final project = getById(projectId) ?? selectedProject;
+    if (project == null) return null;
+    for (final member in project.members) {
+      if (member.email.toLowerCase() == email.toLowerCase()) {
+        return member.projectRoleTitle;
+      }
+    }
+    return null;
+  }
+
+  void addMembersToProject({
+    required String projectId,
+    required List<EligibleCompanyMember> selected,
+    required ProjectMemberRole role,
+  }) {
+    final index = _projects.indexWhere((p) => p.id == projectId);
+    if (index == -1 || selected.isEmpty) return;
+
+    final existing = _projects[index];
+    final nextMembers = List<ProjectMemberPreviewModel>.from(existing.members);
+    var addedCount = 0;
+
+    final (roleBadge, subtitlePrefix) = switch (role) {
+      ProjectMemberRole.admin => ('Admin', 'Project Manager'),
+      ProjectMemberRole.worker => ('Contributor', 'Worker'),
+      ProjectMemberRole.client => ('Observer', 'Client'),
+    };
+
+    for (final candidate in selected) {
+      if (nextMembers.any(
+        (m) => m.email.toLowerCase() == candidate.email.toLowerCase(),
+      )) {
+        continue;
+      }
+      addedCount++;
+      nextMembers.add(
+        ProjectMemberPreviewModel(
+          id: 'pm-${DateTime.now().millisecondsSinceEpoch}-$addedCount',
+          fullName: candidate.fullName,
+          initials: candidate.initials,
+          email: candidate.email,
+          subtitle: '$subtitlePrefix • ${candidate.companyRoleSubtitle.split('•').last.trim()}',
+          roleBadge: roleBadge,
+          role: role,
+          assignedTasksCount: 0,
+          inProgressTasksCount: 0,
+          doneTasksCount: 0,
+          storyPoints: 0,
+          onTimePercent: 100,
+          addedByNote: 'Added today by Alex Morgan (PM)',
+        ),
+      );
+    }
+
+    if (addedCount == 0) return;
+    _projects[index] = existing.copyWith(
+      members: nextMembers,
+      memberCount: existing.memberCount + addedCount,
+    );
+    notifyListeners();
+  }
+
+  void updateProjectMemberRole({
+    required String projectId,
+    required String memberId,
+    required ProjectMemberRole nextRole,
+  }) {
+    final index = _projects.indexWhere((p) => p.id == projectId);
+    if (index == -1) return;
+
+    final existing = _projects[index];
+    final nextBadge = switch (nextRole) {
+      ProjectMemberRole.admin => 'Project Manager',
+      ProjectMemberRole.worker => 'Worker',
+      ProjectMemberRole.client => 'Observer',
+    };
+
+    final nextMembers = existing.members.map((m) {
+      if (m.id != memberId) return m;
+      return m.copyWith(role: nextRole, roleBadge: nextBadge);
+    }).toList();
+
+    _projects[index] = existing.copyWith(members: nextMembers);
+    notifyListeners();
+  }
+
+  void toggleProjectMemberSuspension({
+    required String projectId,
+    required String memberId,
+  }) {
+    final index = _projects.indexWhere((p) => p.id == projectId);
+    if (index == -1) return;
+
+    final existing = _projects[index];
+    final nextMembers = existing.members.map((m) {
+      if (m.id != memberId) return m;
+      return m.copyWith(isSuspended: !m.isSuspended);
+    }).toList();
+
+    _projects[index] = existing.copyWith(members: nextMembers);
+    notifyListeners();
+  }
+
+  void removeMemberFromProject({
+    required String projectId,
+    required String memberId,
+  }) {
+    final index = _projects.indexWhere((p) => p.id == projectId);
+    if (index == -1) return;
+
+    final existing = _projects[index];
+    final nextMembers =
+        existing.members.where((m) => m.id != memberId).toList();
+    if (nextMembers.length == existing.members.length) return;
+
+    _projects[index] = existing.copyWith(
+      members: nextMembers,
+      memberCount: (existing.memberCount - 1).clamp(0, 999),
+    );
     notifyListeners();
   }
 

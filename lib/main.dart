@@ -8,7 +8,10 @@ import 'controllers/company_controller.dart';
 import 'controllers/dashboard_controller.dart';
 import 'controllers/navigation_controller.dart';
 import 'controllers/notification_controller.dart';
+import 'controllers/progress_report_controller.dart';
 import 'controllers/project_controller.dart';
+import 'controllers/task_controller.dart';
+import 'models/project_model.dart';
 import 'views/auth/screens/login_screen.dart';
 import 'views/auth/screens/onboarding_screen.dart';
 import 'views/auth/screens/registration_screen.dart';
@@ -27,11 +30,29 @@ import 'views/notifications/screens/notification_details_screen.dart';
 import 'views/notifications/screens/notification_preferences_screen.dart';
 import 'views/notifications/screens/notifications_empty_screen.dart';
 import 'views/notifications/screens/notifications_screen.dart';
+import 'views/progress_reports/screens/create_progress_report_screen.dart';
+import 'views/progress_reports/screens/progress_report_details_screen.dart';
+import 'views/progress_reports/screens/progress_reports_list_screen.dart';
+import 'views/progress_reports/screens/submit_report_for_review_screen.dart';
+import 'views/projects/screens/add_project_member_screen.dart';
 import 'views/projects/screens/create_project_screen.dart';
 import 'views/projects/screens/edit_project_screen.dart';
+import 'views/projects/screens/project_access_restricted_screen.dart';
 import 'views/projects/screens/project_empty_screen.dart';
+import 'views/projects/screens/project_member_details_screen.dart';
+import 'views/projects/screens/project_members_screen.dart';
 import 'views/projects/screens/project_overview_screen.dart';
 import 'views/projects/screens/projects_list_screen.dart';
+import 'views/tasks/screens/all_tasks_screen.dart';
+import 'views/tasks/screens/assign_task_screen.dart';
+import 'views/tasks/screens/create_task_screen.dart';
+import 'views/tasks/screens/edit_task_screen.dart';
+import 'views/tasks/screens/my_tasks_empty_screen.dart';
+import 'views/tasks/screens/my_tasks_screen.dart';
+import 'views/tasks/screens/project_tasks_empty_screen.dart';
+import 'views/tasks/screens/task_details_screen.dart';
+import 'views/tasks/screens/task_filters_modal_screen.dart';
+import 'views/tasks/screens/update_task_status_modal_screen.dart';
 import 'widgets/navigation/main_bottom_nav_shell.dart';
 
 void main() {
@@ -68,6 +89,12 @@ class SiteRelayApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ProjectController>(
           create: (_) => ProjectController(),
+        ),
+        ChangeNotifierProvider<TaskController>(
+          create: (_) => TaskController(),
+        ),
+        ChangeNotifierProvider<ProgressReportController>(
+          create: (_) => ProgressReportController(),
         ),
       ],
       child: MaterialApp(
@@ -179,6 +206,115 @@ class SiteRelayApp extends StatelessWidget {
               return MaterialPageRoute<void>(
                 builder: (_) => EditProjectScreen(
                   projectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.projectMembers:
+              return MaterialPageRoute<void>(
+                builder: (_) => ProjectMembersScreen(
+                  projectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.addProjectMember:
+              return MaterialPageRoute<void>(
+                builder: (_) => AddProjectMemberScreen(
+                  projectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.projectMemberDetails:
+              final args = settings.arguments as ProjectMemberRouteArgs?;
+              return MaterialPageRoute<void>(
+                builder: (_) => ProjectMemberDetailsScreen(
+                  projectId: args?.projectId,
+                  memberId: args?.memberId,
+                ),
+              );
+            case AppRoutes.projectAccessRestricted:
+              return MaterialPageRoute<void>(
+                builder: (_) => ProjectAccessRestrictedScreen(
+                  projectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.allTasks:
+              return MaterialPageRoute<void>(
+                builder: (_) => const AllTasksScreen(showBackButton: true),
+              );
+            case AppRoutes.myTasks:
+              return MaterialPageRoute<void>(
+                builder: (_) => const MyTasksScreen(),
+              );
+            case AppRoutes.myTasksEmpty:
+              return MaterialPageRoute<void>(
+                builder: (_) => const MyTasksEmptyScreen(),
+              );
+            case AppRoutes.projectTasksEmpty:
+              return MaterialPageRoute<void>(
+                builder: (_) => ProjectTasksEmptyScreen(
+                  projectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.taskDetails:
+              return MaterialPageRoute<void>(
+                builder: (_) => TaskDetailsScreen(
+                  taskId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.createTask:
+              return MaterialPageRoute<void>(
+                builder: (_) => CreateTaskScreen(
+                  initialProjectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.editTask:
+              return MaterialPageRoute<void>(
+                builder: (_) => EditTaskScreen(
+                  taskId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.assignTask:
+              return MaterialPageRoute<void>(
+                builder: (_) => AssignTaskScreen(
+                  taskId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.taskFilters:
+              return MaterialPageRoute<void>(
+                builder: (_) => const TaskFiltersModalScreen(),
+              );
+            case AppRoutes.updateTaskStatus:
+              return MaterialPageRoute<void>(
+                builder: (_) => UpdateTaskStatusModalScreen(
+                  taskId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.progressReports:
+              return MaterialPageRoute<void>(
+                builder: (_) => ProgressReportsListScreen(
+                  initialProjectId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.progressReportDetails:
+              return MaterialPageRoute<void>(
+                builder: (_) => ProgressReportDetailsScreen(
+                  reportId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.createProgressReport:
+              final args = settings.arguments;
+              final parsed = args is CreateProgressReportArgs
+                  ? args
+                  : CreateProgressReportArgs(
+                      initialProjectId: args as String?,
+                    );
+              return MaterialPageRoute<void>(
+                builder: (_) => CreateProgressReportScreen(
+                  initialProjectId: parsed.initialProjectId,
+                  draftReportId: parsed.draftReportId,
+                ),
+              );
+            case AppRoutes.submitReportForReview:
+              return MaterialPageRoute<void>(
+                builder: (_) => SubmitReportForReviewScreen(
+                  reportId: settings.arguments as String?,
                 ),
               );
             default:
