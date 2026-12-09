@@ -32,7 +32,11 @@ import 'views/notifications/screens/notifications_empty_screen.dart';
 import 'views/notifications/screens/notifications_screen.dart';
 import 'views/progress_reports/screens/create_progress_report_screen.dart';
 import 'views/progress_reports/screens/progress_report_details_screen.dart';
+import 'views/progress_reports/screens/progress_report_revision_history_screen.dart';
 import 'views/progress_reports/screens/progress_reports_list_screen.dart';
+import 'views/progress_reports/screens/request_revision_screen.dart';
+import 'views/progress_reports/screens/resubmit_revised_report_screen.dart';
+import 'views/progress_reports/screens/review_progress_report_screen.dart';
 import 'views/progress_reports/screens/submit_report_for_review_screen.dart';
 import 'views/projects/screens/add_project_member_screen.dart';
 import 'views/projects/screens/create_project_screen.dart';
@@ -314,6 +318,30 @@ class SiteRelayApp extends StatelessWidget {
             case AppRoutes.submitReportForReview:
               return MaterialPageRoute<void>(
                 builder: (_) => SubmitReportForReviewScreen(
+                  reportId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.reviewProgressReport:
+              return MaterialPageRoute<void>(
+                builder: (_) => ReviewProgressReportScreen(
+                  reportId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.requestRevision:
+              return MaterialPageRoute<void>(
+                builder: (_) => RequestRevisionScreen(
+                  reportId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.resubmitRevisedReport:
+              return MaterialPageRoute<void>(
+                builder: (_) => ResubmitRevisedReportScreen(
+                  reportId: settings.arguments as String?,
+                ),
+              );
+            case AppRoutes.progressReportRevisionHistory:
+              return MaterialPageRoute<void>(
+                builder: (_) => ProgressReportRevisionHistoryScreen(
                   reportId: settings.arguments as String?,
                 ),
               );

@@ -42,4 +42,8 @@ abstract final class AppRoutes {
   static const String progressReportDetails = '/reports/details';
   static const String createProgressReport = '/reports/create';
   static const String submitReportForReview = '/reports/submit';
+  static const String reviewProgressReport = '/reports/review';
+  static const String requestRevision = '/reports/revision-request';
+  static const String resubmitRevisedReport = '/reports/resubmit';
+  static const String progressReportRevisionHistory = '/reports/history';
 }

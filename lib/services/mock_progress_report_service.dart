@@ -101,7 +101,9 @@ class MockProgressReportService {
           'Resubmit checkpoint package to Company Admin for sign-off.',
         ],
         reviewerFeedback:
-            'Alex Morgan: "Add latency benchmark numbers before final sign-off."',
+            'Alex Morgan: "Please add p95 latency benchmark numbers for the gateway migration and clarify the target cutover date in Next Steps before final sign-off."',
+        flaggedSections: ['Accomplishments', 'Next Steps'],
+        requestedDeadlineLabel: 'Oct 24, 2024 • 5:00 PM',
         footerLeftLabel: 'Action Required • v1.2',
         footerRightLabel: 'Resubmit ->',
         lastUpdatedLabel: '3 revisions • Last updated Oct 21, 9:40 AM',
@@ -109,14 +111,15 @@ class MockProgressReportService {
           ProgressReportRevision(
             id: 'rev_w42_2',
             versionTag: 'v1.2',
-            authorName: 'Alex Morgan',
+            authorName: 'Alex Morgan (Admin)',
             authorInitials: 'AM',
             authorRole: 'Company Admin',
-            timestampLabel: 'Oct 21, 9:40 AM',
+            timestampLabel: 'Oct 22, 11:20 AM',
             actionLabel: 'Revision Requested',
             comment:
-                'Add latency benchmark numbers before final sign-off.',
+                'Please add p95 latency benchmark numbers and clarify the target cutover date.',
             completionPercent: 64,
+            flaggedSections: ['Accomplishments', 'Next Steps'],
             status: ProgressReportStatus.revisionRequested,
           ),
           ProgressReportRevision(

@@ -18,6 +18,8 @@ class ProgressReportRevision {
   final String actionLabel;
   final String comment;
   final int completionPercent;
+  final int? previousPercent;
+  final List<String> flaggedSections;
   final ProgressReportStatus status;
 
   const ProgressReportRevision({
@@ -30,6 +32,8 @@ class ProgressReportRevision {
     required this.actionLabel,
     required this.comment,
     required this.completionPercent,
+    this.previousPercent,
+    this.flaggedSections = const [],
     required this.status,
   });
 }
@@ -61,6 +65,8 @@ class ProgressReportModel {
   final List<String> nextSteps;
   final String? reviewerFeedback;
   final String? submissionNote;
+  final List<String> flaggedSections;
+  final String? requestedDeadlineLabel;
   final String footerLeftLabel;
   final String footerRightLabel;
   final String lastUpdatedLabel;
@@ -92,6 +98,8 @@ class ProgressReportModel {
     required this.nextSteps,
     this.reviewerFeedback,
     this.submissionNote,
+    this.flaggedSections = const [],
+    this.requestedDeadlineLabel,
     required this.footerLeftLabel,
     required this.footerRightLabel,
     required this.lastUpdatedLabel,
@@ -116,6 +124,8 @@ class ProgressReportModel {
     List<String>? nextSteps,
     String? reviewerFeedback,
     String? submissionNote,
+    List<String>? flaggedSections,
+    String? requestedDeadlineLabel,
     String? footerLeftLabel,
     String? footerRightLabel,
     String? lastUpdatedLabel,
@@ -147,6 +157,9 @@ class ProgressReportModel {
       nextSteps: nextSteps ?? this.nextSteps,
       reviewerFeedback: reviewerFeedback ?? this.reviewerFeedback,
       submissionNote: submissionNote ?? this.submissionNote,
+      flaggedSections: flaggedSections ?? this.flaggedSections,
+      requestedDeadlineLabel:
+          requestedDeadlineLabel ?? this.requestedDeadlineLabel,
       footerLeftLabel: footerLeftLabel ?? this.footerLeftLabel,
       footerRightLabel: footerRightLabel ?? this.footerRightLabel,
       lastUpdatedLabel: lastUpdatedLabel ?? this.lastUpdatedLabel,

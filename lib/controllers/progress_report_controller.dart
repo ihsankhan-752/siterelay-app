@@ -264,4 +264,196 @@ class ProgressReportController extends ChangeNotifier {
     _selectedReportId = reportId;
     notifyListeners();
   }
+
+  String _bumpMinorVersion(String versionTag) {
+    final cleaned = versionTag.replaceFirst('v', '');
+    final parts = cleaned.split('.');
+    final major = int.tryParse(parts.isNotEmpty ? parts[0] : '1') ?? 1;
+    final minor = int.tryParse(parts.length > 1 ? parts[1] : '0') ?? 0;
+    return 'v$major.${minor + 1}';
+  }
+
+  String _bumpMajorVersion(String versionTag) {
+    final cleaned = versionTag.replaceFirst('v', '');
+    final parts = cleaned.split('.');
+    final major = int.tryParse(parts.isNotEmpty ? parts[0] : '1') ?? 1;
+    return 'v${major + 1}.0';
+  }
+
+  void approveReport({
+    required String reportId,
+    String? comment,
+  }) {
+    final index = _reports.indexWhere((r) => r.id == reportId);
+    if (index == -1) return;
+    final current = _reports[index];
+
+    final reviewComment = (comment != null && comment.trim().isNotEmpty)
+        ? comment.trim()
+        : 'Verified sprint metrics and deliverables. Approved for executive summary.';
+
+    final newRevision = ProgressReportRevision(
+      id: 'rev_${reportId}_${current.revisions.length + 1}',
+      versionTag: current.versionTag,
+      authorName: 'Alex Morgan (Admin)',
+      authorInitials: 'AM',
+      authorRole: 'Company Admin',
+      timestampLabel: 'Just now',
+      actionLabel: 'Approved',
+      comment: reviewComment,
+      completionPercent: current.completionPercent,
+      status: ProgressReportStatus.approved,
+    );
+
+    _reports[index] = current.copyWith(
+      status: ProgressReportStatus.approved,
+      reviewerFeedback: reviewComment,
+      footerLeftLabel: 'Approved by Alex Morgan',
+      footerRightLabel: 'Just now',
+      lastUpdatedLabel:
+          '${current.revisions.length + 1} revisions • Approved just now',
+      revisions: [newRevision, ...current.revisions],
+    );
+    _selectedReportId = reportId;
+    notifyListeners();
+  }
+
+  void rejectReport({
+    required String reportId,
+    String? reason,
+  }) {
+    final index = _reports.indexWhere((r) => r.id == reportId);
+    if (index == -1) return;
+    final current = _reports[index];
+
+    final rejectionNote = (reason != null && reason.trim().isNotEmpty)
+        ? reason.trim()
+        : 'Missing QA sign-off metrics or incomplete verification evidence.';
+
+    final newRevision = ProgressReportRevision(
+      id: 'rev_${reportId}_${current.revisions.length + 1}',
+      versionTag: current.versionTag,
+      authorName: 'Alex Morgan (Admin)',
+      authorInitials: 'AM',
+      authorRole: 'Company Admin',
+      timestampLabel: 'Just now',
+      actionLabel: 'Rejected',
+      comment: rejectionNote,
+      completionPercent: current.completionPercent,
+      status: ProgressReportStatus.rejected,
+    );
+
+    _reports[index] = current.copyWith(
+      status: ProgressReportStatus.rejected,
+      reviewerFeedback: rejectionNote,
+      footerLeftLabel: rejectionNote,
+      footerRightLabel: 'Just now',
+      lastUpdatedLabel:
+          '${current.revisions.length + 1} revisions • Rejected just now',
+      revisions: [newRevision, ...current.revisions],
+    );
+    _selectedReportId = reportId;
+    notifyListeners();
+  }
+
+  void requestRevision({
+    required String reportId,
+    required List<String> flaggedSections,
+    required String reasonTag,
+    required String feedback,
+    required String deadlineLabel,
+  }) {
+    final index = _reports.indexWhere((r) => r.id == reportId);
+    if (index == -1) return;
+    final current = _reports[index];
+    final nextVersion = _bumpMinorVersion(current.versionTag);
+
+    final newRevision = ProgressReportRevision(
+      id: 'rev_${reportId}_${current.revisions.length + 1}',
+      versionTag: nextVersion,
+      authorName: 'Alex Morgan (Admin)',
+      authorInitials: 'AM',
+      authorRole: 'Company Admin',
+      timestampLabel: 'Just now',
+      actionLabel: 'Revision Requested',
+      comment: '[$reasonTag] $feedback',
+      completionPercent: current.completionPercent,
+      flaggedSections: flaggedSections,
+      status: ProgressReportStatus.revisionRequested,
+    );
+
+    _reports[index] = current.copyWith(
+      status: ProgressReportStatus.revisionRequested,
+      versionTag: nextVersion,
+      flaggedSections: flaggedSections,
+      requestedDeadlineLabel: deadlineLabel,
+      reviewerFeedback: 'Alex Morgan: "$feedback"',
+      footerLeftLabel: 'Action Required • $nextVersion',
+      footerRightLabel: 'Resubmit ->',
+      lastUpdatedLabel:
+          '${current.revisions.length + 1} revisions • Revision requested just now',
+      revisions: [newRevision, ...current.revisions],
+    );
+    _selectedReportId = reportId;
+    notifyListeners();
+  }
+
+  void resubmitRevisedReport({
+    required String reportId,
+    required int completionPercent,
+    required List<String> accomplishments,
+    required List<String> nextSteps,
+    required String responseNote,
+    bool saveDraftOnly = false,
+  }) {
+    final index = _reports.indexWhere((r) => r.id == reportId);
+    if (index == -1) return;
+    final current = _reports[index];
+
+    if (saveDraftOnly) {
+      _reports[index] = current.copyWith(
+        completionPercent: completionPercent,
+        accomplishments: accomplishments,
+        nextSteps: nextSteps,
+        submissionNote: responseNote,
+        footerLeftLabel: 'Revision draft saved locally',
+        lastUpdatedLabel:
+            '${current.revisions.length} revisions • Draft saved just now',
+      );
+      notifyListeners();
+      return;
+    }
+
+    final nextVersion = _bumpMajorVersion(current.versionTag);
+    final newRevision = ProgressReportRevision(
+      id: 'rev_${reportId}_${current.revisions.length + 1}',
+      versionTag: nextVersion,
+      authorName: current.authorName,
+      authorInitials: current.authorInitials,
+      authorRole: current.authorRole,
+      timestampLabel: 'Just now',
+      actionLabel: 'Resubmitted',
+      comment: responseNote,
+      completionPercent: completionPercent,
+      previousPercent: current.completionPercent,
+      status: ProgressReportStatus.submitted,
+    );
+
+    _reports[index] = current.copyWith(
+      status: ProgressReportStatus.submitted,
+      versionTag: nextVersion,
+      completionPercent: completionPercent,
+      accomplishments: accomplishments,
+      nextSteps: nextSteps,
+      submissionNote: responseNote,
+      flaggedSections: const [],
+      footerLeftLabel: current.authorName,
+      footerRightLabel: 'Pending Admin Review',
+      lastUpdatedLabel:
+          '${current.revisions.length + 1} revisions • Resubmitted just now',
+      revisions: [newRevision, ...current.revisions],
+    );
+    _selectedReportId = reportId;
+    notifyListeners();
+  }
 }

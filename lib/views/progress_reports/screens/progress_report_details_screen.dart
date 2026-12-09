@@ -20,14 +20,6 @@ class ProgressReportDetailsScreen extends StatelessWidget {
 
   const ProgressReportDetailsScreen({super.key, this.reportId});
 
-  void _showBatchTwoNotice(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('$feature connects in Module 6 Batch 2.')),
-      );
-  }
-
   void _openMoreOptions(BuildContext context, ProgressReportModel report) {
     showModalBottomSheet<void>(
       context: context,
@@ -39,7 +31,7 @@ class ProgressReportDetailsScreen extends StatelessWidget {
       ),
       builder: (sheetContext) => _ReportDetailsMoreSheet(
         report: report,
-        onEditOrResubmit: () {
+        onEditDraft: () {
           Navigator.of(sheetContext).pop();
           Navigator.of(context).pushNamed(
             AppRoutes.createProgressReport,
@@ -53,9 +45,33 @@ class ProgressReportDetailsScreen extends StatelessWidget {
             arguments: report.id,
           );
         },
+        onReviewReport: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(
+            AppRoutes.reviewProgressReport,
+            arguments: report.id,
+          );
+        },
+        onRequestRevision: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(
+            AppRoutes.requestRevision,
+            arguments: report.id,
+          );
+        },
+        onResubmitRevised: () {
+          Navigator.of(sheetContext).pop();
+          Navigator.of(context).pushNamed(
+            AppRoutes.resubmitRevisedReport,
+            arguments: report.id,
+          );
+        },
         onViewHistory: () {
           Navigator.of(sheetContext).pop();
-          _showBatchTwoNotice(context, 'Revision History');
+          Navigator.of(context).pushNamed(
+            AppRoutes.progressReportRevisionHistory,
+            arguments: report.id,
+          );
         },
       ),
     );
@@ -96,8 +112,12 @@ class ProgressReportDetailsScreen extends StatelessWidget {
               showBackButton: true,
               trailingActions: [
                 IconButton(
-                  onPressed: () =>
-                      _showBatchTwoNotice(context, 'Revision History'),
+                  onPressed: () {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.progressReportRevisionHistory,
+                      arguments: report.id,
+                    );
+                  },
                   icon: const Icon(
                     Icons.history,
                     size: 22,
@@ -200,8 +220,12 @@ class ProgressReportDetailsScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacing.lg),
                     ReportRevisionBannerButton(
                       subtitle: report.lastUpdatedLabel,
-                      onTap: () =>
-                          _showBatchTwoNotice(context, 'Revision History'),
+                      onTap: () {
+                        Navigator.of(context).pushNamed(
+                          AppRoutes.progressReportRevisionHistory,
+                          arguments: report.id,
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -239,10 +263,12 @@ class ProgressReportDetailsScreen extends StatelessWidget {
                                 ),
                               );
                             }
-                          : () => _showBatchTwoNotice(
-                                context,
-                                'Revision History',
-                              ),
+                          : () {
+                              Navigator.of(context).pushNamed(
+                                AppRoutes.progressReportRevisionHistory,
+                                arguments: report.id,
+                              );
+                            },
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -263,12 +289,19 @@ class ProgressReportDetailsScreen extends StatelessWidget {
                                 arguments: report.id,
                               );
                             }
-                          : () => _showBatchTwoNotice(
-                                context,
-                                isRevisionRequested
-                                    ? 'Resubmit Revised Report'
-                                    : 'Review Progress Report',
-                              ),
+                          : isRevisionRequested
+                              ? () {
+                                  Navigator.of(context).pushNamed(
+                                    AppRoutes.resubmitRevisedReport,
+                                    arguments: report.id,
+                                  );
+                                }
+                              : () {
+                                  Navigator.of(context).pushNamed(
+                                    AppRoutes.reviewProgressReport,
+                                    arguments: report.id,
+                                  );
+                                },
                     ),
                   ),
                 ],
@@ -283,14 +316,20 @@ class ProgressReportDetailsScreen extends StatelessWidget {
 
 class _ReportDetailsMoreSheet extends StatelessWidget {
   final ProgressReportModel report;
-  final VoidCallback onEditOrResubmit;
+  final VoidCallback onEditDraft;
   final VoidCallback onSubmitForReview;
+  final VoidCallback onReviewReport;
+  final VoidCallback onRequestRevision;
+  final VoidCallback onResubmitRevised;
   final VoidCallback onViewHistory;
 
   const _ReportDetailsMoreSheet({
     required this.report,
-    required this.onEditOrResubmit,
+    required this.onEditDraft,
     required this.onSubmitForReview,
+    required this.onReviewReport,
+    required this.onRequestRevision,
+    required this.onResubmitRevised,
     required this.onViewHistory,
   });
 
@@ -306,12 +345,40 @@ class _ReportDetailsMoreSheet extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.edit_outlined, color: AppColors.primary),
                 title: Text('Edit Draft Content', style: AppTextStyles.labelLg()),
-                onTap: onEditOrResubmit,
+                onTap: onEditDraft,
               ),
               ListTile(
                 leading: const Icon(Icons.send_outlined, color: AppColors.tertiary),
                 title: Text('Submit for Review', style: AppTextStyles.labelLg()),
                 onTap: onSubmitForReview,
+              ),
+            ] else ...[
+              ListTile(
+                leading: const Icon(
+                  Icons.rate_review_outlined,
+                  color: AppColors.primary,
+                ),
+                title: Text('Review Report', style: AppTextStyles.labelLg()),
+                onTap: onReviewReport,
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.edit_note,
+                  color: AppColors.warning,
+                ),
+                title: Text('Request Revision', style: AppTextStyles.labelLg()),
+                onTap: onRequestRevision,
+              ),
+              ListTile(
+                leading: const Icon(
+                  Icons.publish_outlined,
+                  color: AppColors.tertiary,
+                ),
+                title: Text(
+                  'Resubmit Revised Report',
+                  style: AppTextStyles.labelLg(),
+                ),
+                onTap: onResubmitRevised,
               ),
             ],
             ListTile(
