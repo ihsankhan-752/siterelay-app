@@ -117,6 +117,15 @@ class AuthController extends ChangeNotifier {
     await _authService.requestPasswordReset(email);
   }
 
+  void updateCurrentUserDisplay({String? fullName, String? role}) {
+    if (_currentUser == null) return;
+    _currentUser = _currentUser!.copyWith(
+      fullName: fullName ?? _currentUser!.fullName,
+      role: role ?? _currentUser!.role,
+    );
+    notifyListeners();
+  }
+
   void signOut() {
     _currentUser = null;
     _errorMessage = null;

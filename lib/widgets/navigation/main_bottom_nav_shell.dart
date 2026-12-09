@@ -6,9 +6,9 @@ import '../../constants/app_spacing.dart';
 import '../../constants/app_text_styles.dart';
 import '../../controllers/navigation_controller.dart';
 import '../../views/dashboard/screens/home_dashboard_screen.dart';
+import '../../views/profile/screens/user_profile_screen.dart';
 import '../../views/projects/screens/projects_list_screen.dart';
 import '../../views/tasks/screens/all_tasks_screen.dart';
-import '../states/empty_state_view.dart';
 
 /// Four-tab bottom navigation shell matching Stitch `mobile_tab` layout.
 class MainBottomNavShell extends StatelessWidget {
@@ -29,11 +29,7 @@ class MainBottomNavShell extends StatelessWidget {
           HomeDashboardScreen(),
           ProjectsListScreen(),
           AllTasksScreen(),
-          _ModulePlaceholderTab(
-            icon: Icons.account_circle_outlined,
-            title: 'Profile & Settings',
-            subtitle: 'Profile screens will be integrated in Module 7.',
-          ),
+          UserProfileScreen(),
         ],
       ),
       bottomNavigationBar: Container(
@@ -125,29 +121,6 @@ class _BottomNavItem extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ModulePlaceholderTab extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  const _ModulePlaceholderTab({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: EmptyStateView(
-        icon: icon,
-        title: title,
-        subtitle: subtitle,
       ),
     );
   }

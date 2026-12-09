@@ -46,4 +46,10 @@ abstract final class AppRoutes {
   static const String requestRevision = '/reports/revision-request';
   static const String resubmitRevisedReport = '/reports/resubmit';
   static const String progressReportRevisionHistory = '/reports/history';
+  static const String userProfile = '/profile';
+  static const String editProfile = '/profile/edit';
+  static const String personalInformation = '/profile/personal';
+  static const String accountSettings = '/profile/settings';
+  static const String appearanceSettings = '/profile/appearance';
+  static const String securitySettings = '/profile/security';
 }

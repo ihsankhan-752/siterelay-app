@@ -8,6 +8,7 @@ import 'controllers/company_controller.dart';
 import 'controllers/dashboard_controller.dart';
 import 'controllers/navigation_controller.dart';
 import 'controllers/notification_controller.dart';
+import 'controllers/profile_controller.dart';
 import 'controllers/progress_report_controller.dart';
 import 'controllers/project_controller.dart';
 import 'controllers/task_controller.dart';
@@ -30,6 +31,12 @@ import 'views/notifications/screens/notification_details_screen.dart';
 import 'views/notifications/screens/notification_preferences_screen.dart';
 import 'views/notifications/screens/notifications_empty_screen.dart';
 import 'views/notifications/screens/notifications_screen.dart';
+import 'views/profile/screens/account_settings_screen.dart';
+import 'views/profile/screens/appearance_settings_screen.dart';
+import 'views/profile/screens/edit_profile_screen.dart';
+import 'views/profile/screens/personal_information_screen.dart';
+import 'views/profile/screens/security_settings_screen.dart';
+import 'views/profile/screens/user_profile_screen.dart';
 import 'views/progress_reports/screens/create_progress_report_screen.dart';
 import 'views/progress_reports/screens/progress_report_details_screen.dart';
 import 'views/progress_reports/screens/progress_report_revision_history_screen.dart';
@@ -99,6 +106,9 @@ class SiteRelayApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ProgressReportController>(
           create: (_) => ProgressReportController(),
+        ),
+        ChangeNotifierProvider<ProfileController>(
+          create: (_) => ProfileController(),
         ),
       ],
       child: MaterialApp(
@@ -344,6 +354,30 @@ class SiteRelayApp extends StatelessWidget {
                 builder: (_) => ProgressReportRevisionHistoryScreen(
                   reportId: settings.arguments as String?,
                 ),
+              );
+            case AppRoutes.userProfile:
+              return MaterialPageRoute<void>(
+                builder: (_) => const UserProfileScreen(showBackButton: true),
+              );
+            case AppRoutes.editProfile:
+              return MaterialPageRoute<void>(
+                builder: (_) => const EditProfileScreen(),
+              );
+            case AppRoutes.personalInformation:
+              return MaterialPageRoute<void>(
+                builder: (_) => const PersonalInformationScreen(),
+              );
+            case AppRoutes.accountSettings:
+              return MaterialPageRoute<void>(
+                builder: (_) => const AccountSettingsScreen(),
+              );
+            case AppRoutes.appearanceSettings:
+              return MaterialPageRoute<void>(
+                builder: (_) => const AppearanceSettingsScreen(),
+              );
+            case AppRoutes.securitySettings:
+              return MaterialPageRoute<void>(
+                builder: (_) => const SecuritySettingsScreen(),
               );
             default:
               return MaterialPageRoute<void>(
