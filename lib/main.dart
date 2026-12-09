@@ -31,9 +31,14 @@ import 'views/notifications/screens/notification_details_screen.dart';
 import 'views/notifications/screens/notification_preferences_screen.dart';
 import 'views/notifications/screens/notifications_empty_screen.dart';
 import 'views/notifications/screens/notifications_screen.dart';
+import 'views/profile/screens/about_siterelay_screen.dart';
+import 'views/profile/screens/account_deactivation_screen.dart';
 import 'views/profile/screens/account_settings_screen.dart';
 import 'views/profile/screens/appearance_settings_screen.dart';
+import 'views/profile/screens/change_password_screen.dart';
 import 'views/profile/screens/edit_profile_screen.dart';
+import 'views/profile/screens/help_support_screen.dart';
+import 'views/profile/screens/logout_confirmation_modal_screen.dart';
 import 'views/profile/screens/personal_information_screen.dart';
 import 'views/profile/screens/security_settings_screen.dart';
 import 'views/profile/screens/user_profile_screen.dart';
@@ -378,6 +383,26 @@ class SiteRelayApp extends StatelessWidget {
             case AppRoutes.securitySettings:
               return MaterialPageRoute<void>(
                 builder: (_) => const SecuritySettingsScreen(),
+              );
+            case AppRoutes.changePassword:
+              return MaterialPageRoute<void>(
+                builder: (_) => const ChangePasswordScreen(),
+              );
+            case AppRoutes.helpSupport:
+              return MaterialPageRoute<void>(
+                builder: (_) => const HelpSupportScreen(),
+              );
+            case AppRoutes.aboutSiteRelay:
+              return MaterialPageRoute<void>(
+                builder: (_) => const AboutSiteRelayScreen(),
+              );
+            case AppRoutes.accountDeactivation:
+              return MaterialPageRoute<void>(
+                builder: (_) => const AccountDeactivationScreen(),
+              );
+            case AppRoutes.logoutConfirmation:
+              return MaterialPageRoute<void>(
+                builder: (_) => const LogoutConfirmationModalScreen(),
               );
             default:
               return MaterialPageRoute<void>(

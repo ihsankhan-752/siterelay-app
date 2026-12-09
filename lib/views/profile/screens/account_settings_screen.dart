@@ -5,23 +5,15 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
-import '../../../controllers/auth_controller.dart';
 import '../../../controllers/profile_controller.dart';
 import '../../../widgets/badges/telemetry_status_pill.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/profile_overview_widgets.dart';
+import '../widgets/profile_secondary_widgets.dart';
 
 /// Account Settings hub screen matching `siterelay_account_settings`.
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
-
-  void _showBatchTwoNotice(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('$feature connects in Module 7 Batch 2.')),
-      );
-  }
 
   void _openLanguageRegionPicker(BuildContext context) {
     final ctrl = context.read<ProfileController>();
@@ -79,40 +71,14 @@ class AccountSettingsScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _confirmLogout(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
+  void _openLogoutSheet(BuildContext context) {
+    showModalBottomSheet<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.surfaceContainerHigh,
-        title: Text('Log Out from Device?', style: AppTextStyles.headlineSm()),
-        content: Text(
-          'Your local mobile session will terminate cleanly.',
-          style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              'Cancel',
-              style: AppTextStyles.labelLg(color: AppColors.onSurfaceVariant),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              'Log Out',
-              style: AppTextStyles.labelLg(color: AppColors.errorSoft),
-            ),
-          ),
-        ],
+      isScrollControlled: true,
+      backgroundColor: AppColors.transparent,
+      builder: (sheetContext) => LogoutConfirmationSheet(
+        onDismiss: () => Navigator.of(sheetContext).pop(),
       ),
-    );
-
-    if (confirmed != true || !context.mounted) return;
-    context.read<AuthController>().signOut();
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.login,
-      (route) => false,
     );
   }
 
@@ -168,8 +134,8 @@ class AccountSettingsScreen extends StatelessWidget {
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Change Password',
                         subtitle: profile.lastPasswordRotationLabel,
-                        onTap: () =>
-                            _showBatchTwoNotice(context, 'Change Password'),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.changePassword),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.verified_user,
@@ -274,24 +240,24 @@ class AccountSettingsScreen extends StatelessWidget {
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Help Center & Runbooks',
                         trailingIcon: Icons.open_in_new,
-                        onTap: () =>
-                            _showBatchTwoNotice(context, 'Help & Support'),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.helpSupport),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.forum_outlined,
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Contact Support',
                         subtitle: 'Avg. response 4 mins',
-                        onTap: () =>
-                            _showBatchTwoNotice(context, 'Contact Support'),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.helpSupport),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.policy_outlined,
                         iconColor: AppColors.onSurfaceVariant,
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Privacy Policy',
-                        onTap: () =>
-                            _showBatchTwoNotice(context, 'Privacy Policy'),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.aboutSiteRelay),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.description_outlined,
@@ -299,10 +265,8 @@ class AccountSettingsScreen extends StatelessWidget {
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Terms & Conditions',
                         showDivider: false,
-                        onTap: () => _showBatchTwoNotice(
-                          context,
-                          'Terms & Conditions',
-                        ),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.aboutSiteRelay),
                       ),
                     ],
                   ),
@@ -339,10 +303,8 @@ class AccountSettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        onTap: () => _showBatchTwoNotice(
-                          context,
-                          'Account Deactivation Confirmation',
-                        ),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.accountDeactivation),
                       ),
                     ],
                   ),
@@ -352,7 +314,7 @@ class AccountSettingsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                      onTap: () => _confirmLogout(context),
+                      onTap: () => _openLogoutSheet(context),
                       child: SizedBox(
                         height: 48,
                         child: Row(

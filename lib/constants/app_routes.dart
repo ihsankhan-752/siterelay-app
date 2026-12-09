@@ -52,4 +52,9 @@ abstract final class AppRoutes {
   static const String accountSettings = '/profile/settings';
   static const String appearanceSettings = '/profile/appearance';
   static const String securitySettings = '/profile/security';
+  static const String changePassword = '/profile/password';
+  static const String helpSupport = '/profile/help';
+  static const String aboutSiteRelay = '/profile/about';
+  static const String accountDeactivation = '/profile/deactivate';
+  static const String logoutConfirmation = '/profile/logout';
 }

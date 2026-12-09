@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../constants/app_colors.dart';
+import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
 import '../../../controllers/profile_controller.dart';
@@ -11,14 +12,6 @@ import '../widgets/security_widgets.dart';
 /// Security Settings screen matching `siterelay_security_settings`.
 class SecuritySettingsScreen extends StatelessWidget {
   const SecuritySettingsScreen({super.key});
-
-  void _showBatchTwoNotice(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('$feature connects in Module 7 Batch 2.')),
-      );
-  }
 
   Future<void> _confirmRevokeAll(
     BuildContext context,
@@ -112,8 +105,8 @@ class SecuritySettingsScreen extends StatelessWidget {
                     iconColor: AppColors.primary,
                     title: 'Master Passphrase',
                     subtitle: profile.lastPasswordRotationLabel,
-                    onTap: () =>
-                        _showBatchTwoNotice(context, 'Change Password'),
+                    onTap: () => Navigator.of(context)
+                        .pushNamed(AppRoutes.changePassword),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   SecurityDirectiveButtonTile(

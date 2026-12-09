@@ -5,12 +5,12 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
-import '../../../controllers/auth_controller.dart';
 import '../../../controllers/company_controller.dart';
 import '../../../controllers/profile_controller.dart';
 import '../../../controllers/project_controller.dart';
 import '../../../controllers/task_controller.dart';
 import '../widgets/profile_overview_widgets.dart';
+import '../widgets/profile_secondary_widgets.dart';
 
 /// Main User Profile screen rendered in BottomNav tab 4 (`siterelay_user_profile`).
 class UserProfileScreen extends StatelessWidget {
@@ -18,48 +18,14 @@ class UserProfileScreen extends StatelessWidget {
 
   const UserProfileScreen({super.key, this.showBackButton = false});
 
-  void _showBatchTwoNotice(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('$feature connects in Module 7 Batch 2.')),
-      );
-  }
-
-  Future<void> _confirmLogout(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
+  void _openLogoutSheet(BuildContext context) {
+    showModalBottomSheet<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.surfaceContainerHigh,
-        title: Text('Log Out of SiteRelay?', style: AppTextStyles.headlineSm()),
-        content: Text(
-          'Your local session telemetry will close until you sign in again.',
-          style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              'Cancel',
-              style: AppTextStyles.labelLg(color: AppColors.onSurfaceVariant),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              'Log Out',
-              style: AppTextStyles.labelLg(color: AppColors.errorSoft),
-            ),
-          ),
-        ],
+      isScrollControlled: true,
+      backgroundColor: AppColors.transparent,
+      builder: (sheetContext) => LogoutConfirmationSheet(
+        onDismiss: () => Navigator.of(sheetContext).pop(),
       ),
-    );
-
-    if (confirmed != true || !context.mounted) return;
-    context.read<AuthController>().signOut();
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.login,
-      (route) => false,
     );
   }
 
@@ -150,16 +116,16 @@ class UserProfileScreen extends StatelessWidget {
                         icon: Icons.help_outline,
                         title: 'Help & Support',
                         subtitle: 'FAQs, guides & contact team',
-                        onTap: () =>
-                            _showBatchTwoNotice(context, 'Help & Support'),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.helpSupport),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.info_outline,
                         title: 'About SiteRelay',
                         subtitle: 'Version 2.4.0 • Enterprise',
                         showDivider: false,
-                        onTap: () =>
-                            _showBatchTwoNotice(context, 'About SiteRelay'),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.aboutSiteRelay),
                       ),
                     ],
                   ),
@@ -169,7 +135,7 @@ class UserProfileScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                      onTap: () => _confirmLogout(context),
+                      onTap: () => _openLogoutSheet(context),
                       child: SizedBox(
                         height: 48,
                         child: Row(
