@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
 
-/// Tenant switcher bar, live status pill, greeting, and sprint badge.
 class DashboardTenantHeader extends StatelessWidget {
   final String companyName;
   final String companyInitials;
@@ -64,10 +63,7 @@ class DashboardTenantHeader extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      Text(
-                        companyName,
-                        style: AppTextStyles.labelLg(),
-                      ),
+                      Text(companyName, style: AppTextStyles.labelLg()),
                       const SizedBox(width: 4),
                       const Icon(
                         Icons.expand_more,

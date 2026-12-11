@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/dashboard_models.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/dashboard_models.dart';
 
-/// Recent activity log container displayed at the bottom of Home Dashboard.
 class DashboardActivityCard extends StatelessWidget {
   final List<DashboardActivityItem> items;
 
@@ -54,10 +53,7 @@ class _ActivityRow extends StatelessWidget {
           width: 28,
           height: 28,
           margin: const EdgeInsets.only(top: 2),
-          decoration: BoxDecoration(
-            color: badgeBg,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: badgeBg, shape: BoxShape.circle),
           child: Icon(item.icon, size: 16, color: iconColor),
         ),
         const SizedBox(width: AppSpacing.sm + 2),

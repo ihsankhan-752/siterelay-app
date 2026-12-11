@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
 
-/// Section header shared across My Tasks, Recent Projects, and Recent Activity.
 class DashboardSectionHeader extends StatelessWidget {
   final String title;
   final int? countBadge;

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/dashboard_models.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/dashboard_models.dart';
 
-/// Interactive task row card on the Home Dashboard.
 class DashboardTaskTile extends StatelessWidget {
   final DashboardTaskItem task;
   final VoidCallback onToggleComplete;
@@ -61,16 +60,17 @@ class DashboardTaskTile extends StatelessWidget {
                         task.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyMd(
-                          color: task.isCompleted
-                              ? AppColors.onSurfaceVariant
-                              : AppColors.onSurface,
-                        ).copyWith(
-                          fontWeight: FontWeight.w500,
-                          decoration: task.isCompleted
-                              ? TextDecoration.lineThrough
-                              : null,
-                        ),
+                        style:
+                            AppTextStyles.bodyMd(
+                              color: task.isCompleted
+                                  ? AppColors.onSurfaceVariant
+                                  : AppColors.onSurface,
+                            ).copyWith(
+                              fontWeight: FontWeight.w500,
+                              decoration: task.isCompleted
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),

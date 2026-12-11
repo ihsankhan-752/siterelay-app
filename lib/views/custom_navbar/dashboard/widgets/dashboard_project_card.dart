@@ -1,30 +1,28 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/dashboard_models.dart';
-import '../../../widgets/avatars/stacked_avatar_group.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/dashboard_models.dart';
+import '../../../../widgets/avatars/stacked_avatar_group.dart';
 
-/// Recent project card with progress bar, status pill, and member avatar stack.
 class DashboardProjectCard extends StatelessWidget {
   final DashboardProjectItem project;
   final VoidCallback? onTap;
 
-  const DashboardProjectCard({
-    super.key,
-    required this.project,
-    this.onTap,
-  });
+  const DashboardProjectCard({super.key, required this.project, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = project.isAtRisk ? AppColors.errorSoft : AppColors.tertiary;
+    final statusColor = project.isAtRisk
+        ? AppColors.errorSoft
+        : AppColors.tertiary;
     final statusBg = project.isAtRisk
         ? AppColors.errorContainer.withValues(alpha: 0.32)
         : AppColors.tertiaryContainer.withValues(alpha: 0.3);
-    final progressColor =
-        project.isAtRisk ? AppColors.secondary : AppColors.primary;
+    final progressColor = project.isAtRisk
+        ? AppColors.secondary
+        : AppColors.primary;
 
     return Material(
       color: AppColors.surfaceContainer,
@@ -43,10 +41,11 @@ class DashboardProjectCard extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: (project.isAtRisk
-                              ? AppColors.secondaryContainer
-                              : AppColors.primaryContainer)
-                          .withValues(alpha: 0.25),
+                      color:
+                          (project.isAtRisk
+                                  ? AppColors.secondaryContainer
+                                  : AppColors.primaryContainer)
+                              .withValues(alpha: 0.25),
                       borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
                     ),
                     child: Icon(
@@ -62,10 +61,7 @@ class DashboardProjectCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          project.name,
-                          style: AppTextStyles.labelLg(),
-                        ),
+                        Text(project.name, style: AppTextStyles.labelLg()),
                         const SizedBox(height: 2),
                         Text(
                           project.dueDateLabel,
