@@ -16,7 +16,6 @@ import '../widgets/dashboard_section_header.dart';
 import '../widgets/dashboard_task_tile.dart';
 import '../widgets/dashboard_tenant_header.dart';
 
-/// Home telemetry dashboard screen (`siterelay_home_dashboard`).
 class HomeDashboardScreen extends StatelessWidget {
   const HomeDashboardScreen({super.key});
 
@@ -61,7 +60,9 @@ class HomeDashboardScreen extends StatelessWidget {
                     companyInitials: dashboardController.companyInitials,
                     userFirstName: firstName,
                     onCompanyTap: () {
-                      Navigator.of(context).pushNamed(AppRoutes.companySelector);
+                      Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.companySelector);
                     },
                   ),
                   const SizedBox(height: AppSpacing.xl),

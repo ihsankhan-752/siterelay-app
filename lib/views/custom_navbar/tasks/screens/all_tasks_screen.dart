@@ -16,7 +16,6 @@ import '../widgets/task_list_card.dart';
 import '../widgets/task_status_and_priority_badges.dart';
 import '../widgets/update_task_status_sheet.dart';
 
-/// Workspace All Tasks feed + embedded My Tasks switcher (`siterelay_all_tasks`).
 class AllTasksScreen extends StatefulWidget {
   final bool showBackButton;
   final bool initialShowMyTasks;
@@ -80,12 +79,13 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
         },
         onPreviewProjectTasksEmpty: () {
           Navigator.of(sheetContext).pop();
-          final activeProjectId =
-              context.read<ProjectController>().selectedProject?.id;
-          Navigator.of(context).pushNamed(
-            AppRoutes.projectTasksEmpty,
-            arguments: activeProjectId,
-          );
+          final activeProjectId = context
+              .read<ProjectController>()
+              .selectedProject
+              ?.id;
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.projectTasksEmpty, arguments: activeProjectId);
         },
         onResetFilters: () {
           Navigator.of(sheetContext).pop();
@@ -181,26 +181,23 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
         onViewDetails: () {
           Navigator.of(sheetContext).pop();
           controller.selectTask(task.id);
-          Navigator.of(context).pushNamed(
-            AppRoutes.taskDetails,
-            arguments: task.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
         },
         onEditTask: () {
           Navigator.of(sheetContext).pop();
           controller.selectTask(task.id);
-          Navigator.of(context).pushNamed(
-            AppRoutes.editTask,
-            arguments: task.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.editTask, arguments: task.id);
         },
         onAssignTask: () {
           Navigator.of(sheetContext).pop();
           controller.selectTask(task.id);
-          Navigator.of(context).pushNamed(
-            AppRoutes.assignTask,
-            arguments: task.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.assignTask, arguments: task.id);
         },
         onUpdateStatus: () {
           Navigator.of(sheetContext).pop();
@@ -270,7 +267,8 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                             onChanged: controller.setSearchQuery,
                             style: AppTextStyles.bodyMd(),
                             decoration: InputDecoration(
-                              hintText: 'Search tasks by title, code, or tag...',
+                              hintText:
+                                  'Search tasks by title, code, or tag...',
                               hintStyle: AppTextStyles.bodyMd(
                                 color: AppColors.outline,
                               ),
@@ -364,7 +362,8 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                     isMyTasksSelected: _showMyTasks,
                     allTasksCount: controller.tasks.length,
                     myTasksCount: controller.myAssignedCount,
-                    onSelectAllTasks: () => setState(() => _showMyTasks = false),
+                    onSelectAllTasks: () =>
+                        setState(() => _showMyTasks = false),
                     onSelectMyTasks: () => setState(() => _showMyTasks = true),
                     onCreateTask: () =>
                         Navigator.of(context).pushNamed(AppRoutes.createTask),
@@ -627,10 +626,7 @@ class _TasksOptionsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(
-                Icons.tune,
-                color: AppColors.primary,
-              ),
+              leading: const Icon(Icons.tune, color: AppColors.primary),
               title: Text(
                 'Open Task Filters Modal',
                 style: AppTextStyles.labelLg(),
@@ -653,7 +649,10 @@ class _TasksOptionsSheet extends StatelessWidget {
                 Icons.person_outline,
                 color: AppColors.primary,
               ),
-              title: Text('Open My Tasks Screen', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Open My Tasks Screen',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onOpenMyTasksRoute,
             ),
             ListTile(
@@ -719,10 +718,7 @@ class _TaskCardQuickActionsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(
-                Icons.open_in_new,
-                color: AppColors.primary,
-              ),
+              leading: const Icon(Icons.open_in_new, color: AppColors.primary),
               title: Text('Open Task Details', style: AppTextStyles.labelLg()),
               subtitle: Text(
                 '${task.code} • ${task.projectName}',
@@ -750,10 +746,7 @@ class _TaskCardQuickActionsSheet extends StatelessWidget {
               onTap: onAssignTask,
             ),
             ListTile(
-              leading: const Icon(
-                Icons.sync,
-                color: AppColors.tertiary,
-              ),
+              leading: const Icon(Icons.sync, color: AppColors.tertiary),
               title: Text('Update Status', style: AppTextStyles.labelLg()),
               onTap: onUpdateStatus,
             ),

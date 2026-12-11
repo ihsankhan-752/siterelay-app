@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:siterelay/views/custom_navbar/profile/screens/user_profile_screen.dart';
+import 'package:siterelay/views/custom_navbar/projects/screens/projects_list_screen.dart';
+import 'package:siterelay/views/custom_navbar/tasks/screens/all_tasks_screen.dart';
 
 import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/app_text_styles.dart';
 import '../../controllers/navigation_controller.dart';
-import '../../views/dashboard/screens/home_dashboard_screen.dart';
-import '../../views/profile/screens/user_profile_screen.dart';
-import '../../views/projects/screens/projects_list_screen.dart';
-import '../../views/tasks/screens/all_tasks_screen.dart';
+import 'dashboard/screens/home_dashboard_screen.dart';
 
-/// Four-tab bottom navigation shell matching Stitch `mobile_tab` layout.
-class MainBottomNavShell extends StatelessWidget {
-  const MainBottomNavShell({super.key});
+class CustomNavBar extends StatelessWidget {
+  const CustomNavBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +35,7 @@ class MainBottomNavShell extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface.withValues(alpha: 0.96),
           border: Border(
-            top: BorderSide(
-              color: AppColors.white.withValues(alpha: 0.05),
-            ),
+            top: BorderSide(color: AppColors.white.withValues(alpha: 0.05)),
           ),
         ),
         child: SafeArea(

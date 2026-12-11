@@ -14,7 +14,6 @@ import '../widgets/auth_header_bar.dart';
 import '../widgets/forgot_password_dialog.dart';
 import '../widgets/remember_me_checkbox.dart';
 
-/// User sign-in screen (`siterelay_login`).
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 

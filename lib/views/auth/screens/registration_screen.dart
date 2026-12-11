@@ -205,7 +205,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.lg),
 
               const SizedBox(height: AppSpacing.xl),
               Center(
