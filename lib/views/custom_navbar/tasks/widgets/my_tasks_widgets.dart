@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/task_model.dart';
 
-/// User telemetry greeting banner at top of `siterelay_my_tasks`.
 class MyTasksProfileBanner extends StatelessWidget {
   final String userName;
   final VoidCallback onNewTask;
@@ -22,8 +21,8 @@ class MyTasksProfileBanner extends StatelessWidget {
     final initials = words.length >= 2
         ? '${words[0][0]}${words[1][0]}'.toUpperCase()
         : (words.isNotEmpty && words.first.isNotEmpty
-            ? words.first[0].toUpperCase()
-            : 'AM');
+              ? words.first[0].toUpperCase()
+              : 'AM');
 
     return Row(
       children: [
@@ -347,8 +346,9 @@ class MyTasksFocusAreaRow extends StatelessWidget {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? AppColors.onPrimaryContainer
-                                    .withValues(alpha: 0.2)
+                                ? AppColors.onPrimaryContainer.withValues(
+                                    alpha: 0.2,
+                                  )
                                 : AppColors.surfaceContainerHigh,
                             shape: BoxShape.circle,
                           ),
@@ -427,7 +427,10 @@ class MyTaskGroupHeader extends StatelessWidget {
                     Icon(badgeIcon, size: 12, color: badgeFg),
                     const SizedBox(width: 4),
                   ],
-                  Text(badgeLabel, style: AppTextStyles.labelSm(color: badgeFg)),
+                  Text(
+                    badgeLabel,
+                    style: AppTextStyles.labelSm(color: badgeFg),
+                  ),
                 ],
               ),
             ),
@@ -463,25 +466,25 @@ class MyTaskItemCard extends StatelessWidget {
 
     final (priorityBg, priorityFg, priorityIcon) = switch (task.priority) {
       TaskPriority.urgent => (
-          AppColors.errorContainer.withValues(alpha: 0.4),
-          AppColors.errorSoft,
-          Icons.priority_high,
-        ),
+        AppColors.errorContainer.withValues(alpha: 0.4),
+        AppColors.errorSoft,
+        Icons.priority_high,
+      ),
       TaskPriority.high => (
-          AppColors.surfaceContainerHighest,
-          AppColors.warning,
-          Icons.flag_outlined,
-        ),
+        AppColors.surfaceContainerHighest,
+        AppColors.warning,
+        Icons.flag_outlined,
+      ),
       TaskPriority.medium => (
-          AppColors.surfaceContainerHighest,
-          AppColors.onSurfaceVariant,
-          Icons.flag_outlined,
-        ),
+        AppColors.surfaceContainerHighest,
+        AppColors.onSurfaceVariant,
+        Icons.flag_outlined,
+      ),
       TaskPriority.low => (
-          AppColors.surfaceContainerHighest,
-          AppColors.outline,
-          Icons.flag_outlined,
-        ),
+        AppColors.surfaceContainerHighest,
+        AppColors.outline,
+        Icons.flag_outlined,
+      ),
     };
 
     return Opacity(
@@ -627,8 +630,9 @@ class MyTaskItemCard extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.surfaceContainerLow
-                                    .withValues(alpha: 0.7),
+                                color: AppColors.surfaceContainerLow.withValues(
+                                  alpha: 0.7,
+                                ),
                                 borderRadius: BorderRadius.circular(
                                   AppSpacing.radiusLg,
                                 ),
@@ -649,8 +653,8 @@ class MyTaskItemCard extends StatelessWidget {
                                           color: hasOverdueLeftBar
                                               ? AppColors.warning
                                               : hasUrgentTopBar
-                                                  ? AppColors.errorSoft
-                                                  : AppColors.onSurfaceVariant,
+                                              ? AppColors.errorSoft
+                                              : AppColors.onSurfaceVariant,
                                         ),
                                         const SizedBox(width: 5),
                                         Flexible(
@@ -662,9 +666,8 @@ class MyTaskItemCard extends StatelessWidget {
                                               color: hasOverdueLeftBar
                                                   ? AppColors.warning
                                                   : hasUrgentTopBar
-                                                      ? AppColors.errorSoft
-                                                      : AppColors
-                                                          .onSurfaceVariant,
+                                                  ? AppColors.errorSoft
+                                                  : AppColors.onSurfaceVariant,
                                             ),
                                           ),
                                         ),
@@ -680,16 +683,14 @@ class MyTaskItemCard extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       color: task.isCompleted
                                           ? AppColors.tertiaryContainer
-                                              .withValues(alpha: 0.3)
+                                                .withValues(alpha: 0.3)
                                           : task.status == TaskStatus.review
-                                              ? AppColors.primaryContainer
-                                                  .withValues(alpha: 0.25)
-                                              : task.status ==
-                                                      TaskStatus.inProgress
-                                                  ? AppColors.secondaryContainer
-                                                      .withValues(alpha: 0.4)
-                                                  : AppColors
-                                                      .surfaceContainerHighest,
+                                          ? AppColors.primaryContainer
+                                                .withValues(alpha: 0.25)
+                                          : task.status == TaskStatus.inProgress
+                                          ? AppColors.secondaryContainer
+                                                .withValues(alpha: 0.4)
+                                          : AppColors.surfaceContainerHighest,
                                       borderRadius: BorderRadius.circular(
                                         AppSpacing.radiusFull,
                                       ),
@@ -700,12 +701,11 @@ class MyTaskItemCard extends StatelessWidget {
                                         color: task.isCompleted
                                             ? AppColors.tertiary
                                             : task.status == TaskStatus.review
-                                                ? AppColors.primary
-                                                : task.status ==
-                                                        TaskStatus.inProgress
-                                                    ? AppColors.secondary
-                                                    : AppColors
-                                                        .onSurfaceVariant,
+                                            ? AppColors.primary
+                                            : task.status ==
+                                                  TaskStatus.inProgress
+                                            ? AppColors.secondary
+                                            : AppColors.onSurfaceVariant,
                                       ),
                                     ),
                                   ),

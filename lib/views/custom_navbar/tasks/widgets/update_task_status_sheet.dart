@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/task_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/task_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
 
-/// Execution status selector & transition note UI matching `siterelay_update_task_status`.
 class UpdateTaskStatusSheet extends StatefulWidget {
   final TaskModel task;
   final VoidCallback onSaved;
@@ -83,27 +82,31 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
       ),
     ];
 
-    final (feedbackIcon, feedbackColor, feedbackText) = switch (_selectedStatus) {
+    final (
+      feedbackIcon,
+      feedbackColor,
+      feedbackText,
+    ) = switch (_selectedStatus) {
       TaskStatus.completed => (
-          Icons.check_circle_outline,
-          AppColors.tertiary,
-          'Ready to auto-close linked issues and trigger deploy pipeline.',
-        ),
+        Icons.check_circle_outline,
+        AppColors.tertiary,
+        'Ready to auto-close linked issues and trigger deploy pipeline.',
+      ),
       TaskStatus.review => (
-          Icons.visibility_outlined,
-          AppColors.secondary,
-          'Reviewers will receive an automated low-latency webhook alert.',
-        ),
+        Icons.visibility_outlined,
+        AppColors.secondary,
+        'Reviewers will receive an automated low-latency webhook alert.',
+      ),
       TaskStatus.todo => (
-          Icons.history,
-          AppColors.outline,
-          'Task will return to backlogged queue status.',
-        ),
+        Icons.history,
+        AppColors.outline,
+        'Task will return to backlogged queue status.',
+      ),
       TaskStatus.inProgress => (
-          Icons.bolt,
-          AppColors.tertiary,
-          'Telemetry event will notify @sec-ops channel on save.',
-        ),
+        Icons.bolt,
+        AppColors.tertiary,
+        'Telemetry event will notify @sec-ops channel on save.',
+      ),
     };
 
     return Column(
@@ -178,7 +181,9 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.secondaryContainer.withValues(alpha: 0.3),
+                      color: AppColors.secondaryContainer.withValues(
+                        alpha: 0.3,
+                      ),
                       borderRadius: BorderRadius.circular(
                         AppSpacing.radiusFull,
                       ),
@@ -219,8 +224,9 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
           children: [
             Text(
               'SELECT TARGET EXECUTION STATE',
-              style: AppTextStyles.labelSm(color: AppColors.onSurfaceVariant)
-                  .copyWith(letterSpacing: 0.8),
+              style: AppTextStyles.labelSm(
+                color: AppColors.onSurfaceVariant,
+              ).copyWith(letterSpacing: 0.8),
             ),
             Row(
               children: [
@@ -289,8 +295,9 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
                                       vertical: 2,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: AppColors.primary
-                                          .withValues(alpha: 0.18),
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.18,
+                                      ),
                                       borderRadius: BorderRadius.circular(
                                         AppSpacing.radiusFull,
                                       ),
@@ -432,10 +439,10 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
           height: AppSpacing.inputHeight,
           onPressed: () {
             context.read<TaskController>().updateStatus(
-                  widget.task.id,
-                  _selectedStatus,
-                  note: _noteController.text,
-                );
+              widget.task.id,
+              _selectedStatus,
+              note: _noteController.text,
+            );
             widget.onSaved();
           },
         ),

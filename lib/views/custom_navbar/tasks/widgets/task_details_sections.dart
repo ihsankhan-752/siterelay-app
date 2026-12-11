@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/task_model.dart';
 
-/// Primary specification & diagnostic tags card on `siterelay_task_details`.
 class TaskSpecCard extends StatelessWidget {
   final TaskModel task;
 
@@ -25,14 +24,12 @@ class TaskSpecCard extends StatelessWidget {
         children: [
           Text(
             'TASK ITEM',
-            style: AppTextStyles.labelSm(color: AppColors.outline)
-                .copyWith(letterSpacing: 0.8),
+            style: AppTextStyles.labelSm(
+              color: AppColors.outline,
+            ).copyWith(letterSpacing: 0.8),
           ),
           const SizedBox(height: 4),
-          Text(
-            task.title,
-            style: AppTextStyles.headlineMd(),
-          ),
+          Text(task.title, style: AppTextStyles.headlineMd()),
           const SizedBox(height: AppSpacing.md),
           Container(
             width: double.infinity,
@@ -53,7 +50,9 @@ class TaskSpecCard extends StatelessWidget {
                 final isFirst = entry.$1 == 0;
                 return Expanded(
                   child: Padding(
-                    padding: EdgeInsets.only(right: isFirst ? AppSpacing.sm : 0),
+                    padding: EdgeInsets.only(
+                      right: isFirst ? AppSpacing.sm : 0,
+                    ),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.sm,
@@ -123,8 +122,9 @@ class TaskOverviewMetaCard extends StatelessWidget {
             children: [
               Text(
                 'OVERVIEW TELEMETRY',
-                style: AppTextStyles.labelSm(color: AppColors.outline)
-                    .copyWith(letterSpacing: 0.8),
+                style: AppTextStyles.labelSm(
+                  color: AppColors.outline,
+                ).copyWith(letterSpacing: 0.8),
               ),
               Row(
                 children: [
@@ -346,8 +346,9 @@ class TaskAssignmentCard extends StatelessWidget {
             children: [
               Text(
                 'TASK ASSIGNMENT',
-                style: AppTextStyles.labelSm(color: AppColors.outline)
-                    .copyWith(letterSpacing: 0.8),
+                style: AppTextStyles.labelSm(
+                  color: AppColors.outline,
+                ).copyWith(letterSpacing: 0.8),
               ),
               Text(
                 task.isUnassigned ? 'Unassigned' : '1 Active Assignee',
@@ -565,8 +566,9 @@ class TaskActivityTrailCard extends StatelessWidget {
             children: [
               Text(
                 'ACTIVITY & AUDIT TRAIL',
-                style: AppTextStyles.labelSm(color: AppColors.outline)
-                    .copyWith(letterSpacing: 0.8),
+                style: AppTextStyles.labelSm(
+                  color: AppColors.outline,
+                ).copyWith(letterSpacing: 0.8),
               ),
               InkWell(
                 onTap: onFullLogTap,
@@ -598,7 +600,9 @@ class TaskActivityTrailCard extends StatelessWidget {
           child: entries.isEmpty
               ? Text(
                   'No state transitions logged yet.',
-                  style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
+                  style: AppTextStyles.bodySm(
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 )
               : Column(
                   children: List.generate(entries.length, (index) {
@@ -627,20 +631,20 @@ class _AuditEntryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, iconBg, iconFg) = switch (entry.kind) {
       'commit' => (
-          Icons.commit,
-          AppColors.primaryContainer.withValues(alpha: 0.2),
-          AppColors.primary,
-        ),
+        Icons.commit,
+        AppColors.primaryContainer.withValues(alpha: 0.2),
+        AppColors.primary,
+      ),
       'status' => (
-          Icons.motion_photos_on_outlined,
-          AppColors.secondaryContainer.withValues(alpha: 0.35),
-          AppColors.onSecondaryContainer,
-        ),
+        Icons.motion_photos_on_outlined,
+        AppColors.secondaryContainer.withValues(alpha: 0.35),
+        AppColors.onSecondaryContainer,
+      ),
       _ => (
-          Icons.person_add_outlined,
-          AppColors.surfaceContainerHigh,
-          AppColors.onSurfaceVariant,
-        ),
+        Icons.person_add_outlined,
+        AppColors.surfaceContainerHigh,
+        AppColors.onSurfaceVariant,
+      ),
     };
 
     return Row(

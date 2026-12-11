@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/task_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/task_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
 
-/// Interactive task filters content (`siterelay_task_filters`), usable both
-/// inside `showModalBottomSheet` and `TaskFiltersModalScreen`.
 class TaskFiltersSheet extends StatefulWidget {
   final VoidCallback onApplied;
 
@@ -101,8 +99,9 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
   Widget build(BuildContext context) {
     final taskController = context.watch<TaskController>();
     final projectController = context.watch<ProjectController>();
-    final selectedProject =
-        _projectId != null ? projectController.getById(_projectId!) : null;
+    final selectedProject = _projectId != null
+        ? projectController.getById(_projectId!)
+        : null;
 
     final matchCount = taskController.countMatchesForPreset(
       statuses: _statuses,
@@ -185,8 +184,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
           icon: Icons.donut_large,
           iconColor: AppColors.primary,
           title: 'Filter by Status',
-          badgeText:
-              _statuses.isEmpty ? 'All' : '${_statuses.length} Selected',
+          badgeText: _statuses.isEmpty ? 'All' : '${_statuses.length} Selected',
           child: Wrap(
             spacing: AppSpacing.xs + 2,
             runSpacing: AppSpacing.xs + 2,
@@ -404,7 +402,9 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                         color: active
                             ? AppColors.surfaceContainerHigh
                             : AppColors.transparent,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusLg,
+                        ),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(
                             AppSpacing.radiusLg,
@@ -421,8 +421,8 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                                 color: option == 'Overdue'
                                     ? AppColors.errorSoft
                                     : active
-                                        ? AppColors.primary
-                                        : AppColors.onSurfaceVariant,
+                                    ? AppColors.primary
+                                    : AppColors.onSurfaceVariant,
                               ),
                             ),
                           ),
@@ -618,7 +618,9 @@ class _FilterSectionCard extends StatelessWidget {
                 ),
                 child: Text(
                   badgeText,
-                  style: AppTextStyles.labelSm(color: AppColors.primaryFixedDim),
+                  style: AppTextStyles.labelSm(
+                    color: AppColors.primaryFixedDim,
+                  ),
                 ),
               ),
             ],

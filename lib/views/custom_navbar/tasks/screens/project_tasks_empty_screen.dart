@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/tasks_empty_widgets.dart';
 
-/// Empty task board for a project (`siterelay_project_tasks_empty`).
 class ProjectTasksEmptyScreen extends StatelessWidget {
   final String? projectId;
 
@@ -18,7 +17,8 @@ class ProjectTasksEmptyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ProjectController>();
-    final project = (projectId != null ? controller.getById(projectId!) : null) ??
+    final project =
+        (projectId != null ? controller.getById(projectId!) : null) ??
         controller.selectedProject;
     final projectName = project?.name ?? 'SiteRelay Mobile v2.0';
 
@@ -27,10 +27,7 @@ class ProjectTasksEmptyScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Project Tasks',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Project Tasks', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -103,8 +100,9 @@ class ProjectTasksEmptyScreen extends StatelessWidget {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.tertiaryContainer
-                                  .withValues(alpha: 0.25),
+                              color: AppColors.tertiaryContainer.withValues(
+                                alpha: 0.25,
+                              ),
                               borderRadius: BorderRadius.circular(
                                 AppSpacing.radiusFull,
                               ),
@@ -121,10 +119,9 @@ class ProjectTasksEmptyScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     ProjectTasksEmptyCard(
-                      onCreateTask: () => Navigator.of(context).pushNamed(
-                        AppRoutes.createTask,
-                        arguments: project?.id,
-                      ),
+                      onCreateTask: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.createTask, arguments: project?.id),
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     ProjectTasksPlaybookSection(projectName: projectName),

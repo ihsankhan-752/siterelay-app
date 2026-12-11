@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/auth_controller.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/auth_controller.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/task_model.dart';
 import 'my_tasks_widgets.dart';
 
-/// Shared scrollable body for `MyTasksScreen` and the My Tasks view inside `AllTasksScreen`.
 class MyTasksContent extends StatelessWidget {
   final VoidCallback onOpenEmptyState;
 
-  const MyTasksContent({
-    super.key,
-    required this.onOpenEmptyState,
-  });
+  const MyTasksContent({super.key, required this.onOpenEmptyState});
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +23,12 @@ class MyTasksContent extends StatelessWidget {
     );
 
     final todayTasks = controller.myTasksForBucket(TaskScheduleBucket.today);
-    final upcomingTasks =
-        controller.myTasksForBucket(TaskScheduleBucket.upcoming);
-    final overdueTasks = controller.myTasksForBucket(TaskScheduleBucket.overdue);
+    final upcomingTasks = controller.myTasksForBucket(
+      TaskScheduleBucket.upcoming,
+    );
+    final overdueTasks = controller.myTasksForBucket(
+      TaskScheduleBucket.overdue,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,13 +94,13 @@ class MyTasksContent extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: MyTaskItemCard(
                   task: task,
-                  onToggleComplete: () => _handleToggle(context, controller, task),
+                  onToggleComplete: () =>
+                      _handleToggle(context, controller, task),
                   onTap: () {
                     controller.selectTask(task.id);
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.taskDetails,
-                      arguments: task.id,
-                    );
+                    Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
                   },
                 ),
               ),
@@ -123,13 +122,13 @@ class MyTasksContent extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: MyTaskItemCard(
                   task: task,
-                  onToggleComplete: () => _handleToggle(context, controller, task),
+                  onToggleComplete: () =>
+                      _handleToggle(context, controller, task),
                   onTap: () {
                     controller.selectTask(task.id);
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.taskDetails,
-                      arguments: task.id,
-                    );
+                    Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
                   },
                 ),
               ),
@@ -152,13 +151,13 @@ class MyTasksContent extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: MyTaskItemCard(
                   task: task,
-                  onToggleComplete: () => _handleToggle(context, controller, task),
+                  onToggleComplete: () =>
+                      _handleToggle(context, controller, task),
                   onTap: () {
                     controller.selectTask(task.id);
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.taskDetails,
-                      arguments: task.id,
-                    );
+                    Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
                   },
                 ),
               ),

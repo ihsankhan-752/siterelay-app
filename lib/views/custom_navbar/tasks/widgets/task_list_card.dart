@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/task_model.dart';
 import 'task_status_and_priority_badges.dart';
 
-/// Task card item displayed in `AllTasksScreen` matching `siterelay_all_tasks`.
 class AllTaskListCard extends StatelessWidget {
   final TaskModel task;
   final VoidCallback onTap;
@@ -26,8 +25,8 @@ class AllTaskListCard extends StatelessWidget {
     final codeColor = task.isCompleted
         ? AppColors.outline
         : task.priority == TaskPriority.urgent
-            ? AppColors.errorSoft
-            : AppColors.primary;
+        ? AppColors.errorSoft
+        : AppColors.primary;
 
     return Opacity(
       opacity: task.isCompleted ? 0.85 : 1.0,
@@ -134,8 +133,8 @@ class AllTaskListCard extends StatelessWidget {
                             task.isDueUrgent
                                 ? Icons.priority_high
                                 : task.isCompleted
-                                    ? Icons.done_all
-                                    : Icons.schedule,
+                                ? Icons.done_all
+                                : Icons.schedule,
                             size: 14,
                             color: task.isDueUrgent
                                 ? AppColors.warning
@@ -177,10 +176,7 @@ class _AssigneeIndicator extends StatelessWidget {
   final TaskModel task;
   final VoidCallback onAssignTap;
 
-  const _AssigneeIndicator({
-    required this.task,
-    required this.onAssignTap,
-  });
+  const _AssigneeIndicator({required this.task, required this.onAssignTap});
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +199,10 @@ class _AssigneeIndicator extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 5),
-            Text('You', style: AppTextStyles.labelSm(color: AppColors.onSurface)),
+            Text(
+              'You',
+              style: AppTextStyles.labelSm(color: AppColors.onSurface),
+            ),
           ],
         ),
       );
@@ -230,9 +229,7 @@ class _AssigneeIndicator extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 'Assign',
-                style: AppTextStyles.labelSm(
-                  color: AppColors.onSurfaceVariant,
-                ),
+                style: AppTextStyles.labelSm(color: AppColors.onSurfaceVariant),
               ),
             ],
           ),

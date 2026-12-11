@@ -1,30 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/task_model.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/task_model.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/task_details_sections.dart';
 import '../widgets/task_status_and_priority_badges.dart';
 import '../widgets/update_task_status_sheet.dart';
 
-/// Detailed task telemetry, assignment, audit trail, and status actions (`siterelay_task_details`).
 class TaskDetailsScreen extends StatelessWidget {
   final String? taskId;
 
   const TaskDetailsScreen({super.key, this.taskId});
 
-  void _openStatusSheet(
-    BuildContext context,
-    TaskModel task,
-  ) {
+  void _openStatusSheet(BuildContext context, TaskModel task) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -61,17 +57,20 @@ class TaskDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<TaskController>();
-    final task = (taskId != null ? controller.getById(taskId!) : null) ??
+    final task =
+        (taskId != null ? controller.getById(taskId!) : null) ??
         controller.selectedTask;
 
     if (task == null) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.surface,
         body: SafeArea(
           child: Column(
             children: [
               AppTopBar(title: 'Task Details', showBackButton: true),
-              Expanded(child: Center(child: Text('Task record unavailable'))),
+              const Expanded(
+                child: Center(child: Text('Task record unavailable')),
+              ),
             ],
           ),
         ),
@@ -83,10 +82,7 @@ class TaskDetailsScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Task Details',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Task Details', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -135,9 +131,9 @@ class TaskDetailsScreen extends StatelessWidget {
                     TaskOverviewMetaCard(
                       task: task,
                       onProjectTap: () {
-                        context
-                            .read<ProjectController>()
-                            .selectProject(task.projectId);
+                        context.read<ProjectController>().selectProject(
+                          task.projectId,
+                        );
                         Navigator.of(context).pushNamed(
                           AppRoutes.projectOverview,
                           arguments: task.projectId,
@@ -147,10 +143,9 @@ class TaskDetailsScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacing.lg),
                     TaskAssignmentCard(
                       task: task,
-                      onReassignTap: () => Navigator.of(context).pushNamed(
-                        AppRoutes.assignTask,
-                        arguments: task.id,
-                      ),
+                      onReassignTap: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.assignTask, arguments: task.id),
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     TaskActivityTrailCard(
@@ -211,10 +206,9 @@ class TaskDetailsScreen extends StatelessWidget {
                             size: 17,
                             color: AppColors.primary,
                           ),
-                          onPressed: () => Navigator.of(context).pushNamed(
-                            AppRoutes.editTask,
-                            arguments: task.id,
-                          ),
+                          onPressed: () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.editTask, arguments: task.id),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
@@ -229,10 +223,9 @@ class TaskDetailsScreen extends StatelessWidget {
                             size: 17,
                             color: AppColors.tertiary,
                           ),
-                          onPressed: () => Navigator.of(context).pushNamed(
-                            AppRoutes.assignTask,
-                            arguments: task.id,
-                          ),
+                          onPressed: () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.assignTask, arguments: task.id),
                         ),
                       ),
                     ],

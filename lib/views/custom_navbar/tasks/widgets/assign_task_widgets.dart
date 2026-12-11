@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
-import '../../../models/task_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
+import '../../../../models/task_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
 
-/// Top context card on `siterelay_assign_task`.
 class AssignTaskContextBanner extends StatelessWidget {
   final TaskModel task;
 
@@ -67,11 +66,7 @@ class AssignTaskContextBanner extends StatelessWidget {
           const SizedBox(height: 4),
           Row(
             children: [
-              const Icon(
-                Icons.folder_open,
-                size: 15,
-                color: AppColors.primary,
-              ),
+              const Icon(Icons.folder_open, size: 15, color: AppColors.primary),
               const SizedBox(width: 6),
               Text(
                 task.projectName,
@@ -111,7 +106,6 @@ class AssignTaskContextBanner extends StatelessWidget {
   }
 }
 
-/// Active handler banner showing current assignee or pending unassignment.
 class CurrentAssigneeBanner extends StatelessWidget {
   final ProjectMemberPreviewModel? selectedMember;
   final bool isUnassigning;
@@ -128,16 +122,17 @@ class CurrentAssigneeBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayInitials =
-        isUnassigning ? '--' : (selectedMember?.initials ?? '--');
+    final displayInitials = isUnassigning
+        ? '--'
+        : (selectedMember?.initials ?? '--');
     final displayName = isUnassigning
         ? 'Unassigned'
         : (selectedMember?.fullName ?? 'Unassigned');
     final displayDetails = isUnassigning
         ? 'Will be placed in ready pool for self-pickup'
         : selectedMember != null
-            ? '${selectedMember!.email} • ${selectedMember!.projectRoleTitle}'
-            : 'Select an eligible member below to assign';
+        ? '${selectedMember!.email} • ${selectedMember!.projectRoleTitle}'
+        : 'Select an eligible member below to assign';
 
     return AnimatedOpacity(
       duration: AppSpacing.motionFast,

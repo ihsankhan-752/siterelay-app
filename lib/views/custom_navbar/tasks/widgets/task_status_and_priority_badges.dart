@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/task_model.dart';
 
-/// Semantic status pill matching `siterelay_all_tasks` & `siterelay_task_details`.
 class TaskStatusBadge extends StatelessWidget {
   final TaskStatus status;
   final bool prominent;
@@ -20,33 +19,33 @@ class TaskStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, fg, dotColor, icon, label) = switch (status) {
       TaskStatus.todo => (
-          AppColors.surfaceContainerHigh,
-          AppColors.onSurfaceVariant,
-          AppColors.outline,
-          null,
-          'To Do',
-        ),
+        AppColors.surfaceContainerHigh,
+        AppColors.onSurfaceVariant,
+        AppColors.outline,
+        null,
+        'To Do',
+      ),
       TaskStatus.inProgress => (
-          AppColors.secondaryContainer,
-          AppColors.onSecondaryContainer,
-          AppColors.primary,
-          null,
-          'In Progress',
-        ),
+        AppColors.secondaryContainer,
+        AppColors.onSecondaryContainer,
+        AppColors.primary,
+        null,
+        'In Progress',
+      ),
       TaskStatus.review => (
-          AppColors.primaryFixedDim.withValues(alpha: 0.2),
-          AppColors.primaryFixedDim,
-          null,
-          Icons.visibility_outlined,
-          'Review',
-        ),
+        AppColors.primaryFixedDim.withValues(alpha: 0.2),
+        AppColors.primaryFixedDim,
+        null,
+        Icons.visibility_outlined,
+        'Review',
+      ),
       TaskStatus.completed => (
-          AppColors.tertiaryContainer.withValues(alpha: 0.3),
-          AppColors.tertiary,
-          null,
-          Icons.check_circle_outline,
-          'Completed',
-        ),
+        AppColors.tertiaryContainer.withValues(alpha: 0.3),
+        AppColors.tertiary,
+        null,
+        Icons.check_circle_outline,
+        'Completed',
+      ),
     };
 
     return Container(
@@ -77,9 +76,9 @@ class TaskStatusBadge extends StatelessWidget {
           ],
           Text(
             label,
-            style: AppTextStyles.labelSm(color: fg).copyWith(
-              fontSize: prominent ? 12 : 10,
-            ),
+            style: AppTextStyles.labelSm(
+              color: fg,
+            ).copyWith(fontSize: prominent ? 12 : 10),
           ),
         ],
       ),
@@ -87,7 +86,6 @@ class TaskStatusBadge extends StatelessWidget {
   }
 }
 
-/// Semantic priority pill matching `siterelay_all_tasks` & `siterelay_task_details`.
 class TaskPriorityBadge extends StatelessWidget {
   final TaskPriority priority;
 
@@ -97,29 +95,29 @@ class TaskPriorityBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, fg, dotColor, label) = switch (priority) {
       TaskPriority.urgent => (
-          AppColors.errorContainer.withValues(alpha: 0.4),
-          AppColors.errorSoft,
-          AppColors.error,
-          'Urgent',
-        ),
+        AppColors.errorContainer.withValues(alpha: 0.4),
+        AppColors.errorSoft,
+        AppColors.error,
+        'Urgent',
+      ),
       TaskPriority.high => (
-          AppColors.surfaceContainerHigh,
-          AppColors.warning,
-          AppColors.warning,
-          'High',
-        ),
+        AppColors.surfaceContainerHigh,
+        AppColors.warning,
+        AppColors.warning,
+        'High',
+      ),
       TaskPriority.medium => (
-          AppColors.surfaceContainerHigh,
-          AppColors.primaryFixedDim,
-          AppColors.primary,
-          'Medium',
-        ),
+        AppColors.surfaceContainerHigh,
+        AppColors.primaryFixedDim,
+        AppColors.primary,
+        'Medium',
+      ),
       TaskPriority.low => (
-          AppColors.surfaceContainerHigh,
-          AppColors.outline,
-          AppColors.outline,
-          'Low',
-        ),
+        AppColors.surfaceContainerHigh,
+        AppColors.outline,
+        AppColors.outline,
+        'Low',
+      ),
     };
 
     return Container(
@@ -144,7 +142,6 @@ class TaskPriorityBadge extends StatelessWidget {
   }
 }
 
-/// Segmented All Tasks / My Tasks toggle + Create Task CTA matching `siterelay_all_tasks`.
 class TasksSegmentedHeader extends StatelessWidget {
   final bool isMyTasksSelected;
   final int allTasksCount;

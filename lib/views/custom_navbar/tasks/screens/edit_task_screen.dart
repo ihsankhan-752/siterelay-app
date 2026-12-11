@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/task_model.dart';
-import '../../../utils/validators.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
-import '../../../widgets/text_fields/app_text_field.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/task_model.dart';
+import '../../../../utils/validators.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../widgets/text_fields/app_text_field.dart';
 import '../../projects/widgets/project_form_fields.dart';
 import '../widgets/task_form_widgets.dart';
 
-/// Edit Task screen matching `siterelay_edit_task`.
 class EditTaskScreen extends StatefulWidget {
   final String? taskId;
 
@@ -44,7 +43,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     final controller = context.read<TaskController>();
     final resolved =
         (widget.taskId != null ? controller.getById(widget.taskId!) : null) ??
-            controller.selectedTask;
+        controller.selectedTask;
     if (resolved != null) {
       _task = resolved;
       _titleController.text = resolved.title;
@@ -85,18 +84,19 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     if (!mounted) return;
 
-    final formattedDate =
-        _hasDueDate ? formatProjectDate(_dueDate) : 'Unscheduled';
+    final formattedDate = _hasDueDate
+        ? formatProjectDate(_dueDate)
+        : 'Unscheduled';
     final dueLabel = _hasDueDate ? formattedDate : 'No due date';
 
     context.read<TaskController>().updateTask(
-          taskId: task.id,
-          title: _titleController.text.trim(),
-          description: _descriptionController.text.trim(),
-          priority: _priority,
-          dueLabel: dueLabel,
-          dueDateFormatted: formattedDate,
-        );
+      taskId: task.id,
+      title: _titleController.text.trim(),
+      description: _descriptionController.text.trim(),
+      priority: _priority,
+      dueLabel: dueLabel,
+      dueDateFormatted: formattedDate,
+    );
 
     setState(() => _isSaving = false);
     ScaffoldMessenger.of(context)
@@ -143,23 +143,24 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
       ..showSnackBar(
         SnackBar(content: Text('${task.code} deleted permanently')),
       );
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.mainShell,
-      (route) => false,
-    );
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(AppRoutes.mainShell, (route) => false);
   }
 
   @override
   Widget build(BuildContext context) {
     final task = _task;
     if (task == null) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.surface,
         body: SafeArea(
           child: Column(
             children: [
               AppTopBar(title: 'Edit Task', showBackButton: true),
-              Expanded(child: Center(child: Text('Task record unavailable'))),
+              const Expanded(
+                child: Center(child: Text('Task record unavailable')),
+              ),
             ],
           ),
         ),
@@ -171,10 +172,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Edit Task',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Edit Task', showBackButton: true),
             Expanded(
               child: Form(
                 key: _formKey,
@@ -297,10 +295,7 @@ class _EditTaskReferencePill extends StatelessWidget {
   final String code;
   final String projectName;
 
-  const _EditTaskReferencePill({
-    required this.code,
-    required this.projectName,
-  });
+  const _EditTaskReferencePill({required this.code, required this.projectName});
 
   @override
   Widget build(BuildContext context) {
@@ -316,11 +311,7 @@ class _EditTaskReferencePill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
-            Icons.edit_note,
-            size: 16,
-            color: AppColors.primary,
-          ),
+          const Icon(Icons.edit_note, size: 16, color: AppColors.primary),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
@@ -377,9 +368,7 @@ class _EditTaskDueDateCard extends StatelessWidget {
                 child: Text(
                   dateText,
                   style: AppTextStyles.bodyMd(
-                    color: hasDueDate
-                        ? AppColors.onSurface
-                        : AppColors.outline,
+                    color: hasDueDate ? AppColors.onSurface : AppColors.outline,
                   ),
                 ),
               ),

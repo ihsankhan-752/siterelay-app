@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/navigation_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/task_model.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/navigation_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/task_model.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/tasks_empty_widgets.dart';
 
-/// Empty My Tasks state (`siterelay_my_tasks_empty`).
 class MyTasksEmptyScreen extends StatelessWidget {
   const MyTasksEmptyScreen({super.key});
 
@@ -28,10 +27,7 @@ class MyTasksEmptyScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'My Tasks (Empty)',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'My Tasks (Empty)', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -100,7 +96,9 @@ class MyTasksEmptyScreen extends StatelessWidget {
                       clusterIcon: Icons.tune,
                       clusterLabel: 'Sprint 42 triage',
                       onViewBoard: () {
-                        context.read<ProjectController>().selectProject('prj-082');
+                        context.read<ProjectController>().selectProject(
+                          'prj-082',
+                        );
                         Navigator.of(context).pushNamed(
                           AppRoutes.projectOverview,
                           arguments: 'prj-082',
@@ -115,7 +113,9 @@ class MyTasksEmptyScreen extends StatelessWidget {
                       clusterIcon: Icons.dns_outlined,
                       clusterLabel: 'East-Region Cluster',
                       onViewBoard: () {
-                        context.read<ProjectController>().selectProject('prj-083');
+                        context.read<ProjectController>().selectProject(
+                          'prj-083',
+                        );
                         Navigator.of(context).pushNamed(
                           AppRoutes.projectOverview,
                           arguments: 'prj-083',
@@ -137,8 +137,9 @@ class MyTasksEmptyScreen extends StatelessWidget {
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: AppColors.tertiaryContainer
-                                  .withValues(alpha: 0.2),
+                              color: AppColors.tertiaryContainer.withValues(
+                                alpha: 0.2,
+                              ),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(

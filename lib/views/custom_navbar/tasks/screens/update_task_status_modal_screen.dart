@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/update_task_status_sheet.dart';
 
-/// Route-accessible modal wrapper for `siterelay_update_task_status`.
 class UpdateTaskStatusModalScreen extends StatelessWidget {
   final String? taskId;
 
@@ -16,7 +15,8 @@ class UpdateTaskStatusModalScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<TaskController>();
-    final task = (taskId != null ? controller.getById(taskId!) : null) ??
+    final task =
+        (taskId != null ? controller.getById(taskId!) : null) ??
         controller.selectedTask;
 
     return Scaffold(
@@ -24,10 +24,7 @@ class UpdateTaskStatusModalScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Update Task Status',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Update Task Status', showBackButton: true),
             Expanded(
               child: task == null
                   ? const Center(child: Text('Task record unavailable'))

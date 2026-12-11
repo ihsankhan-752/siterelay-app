@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/task_model.dart';
 
-/// Horizontal task status filter row matching `siterelay_all_tasks`.
 class TaskStatusFilterRow extends StatelessWidget {
   final TaskStatus? activeStatus;
   final int Function(TaskStatus? status) countForStatus;
@@ -71,8 +70,8 @@ class TaskStatusFilterRow extends StatelessWidget {
                             color: isSelected
                                 ? AppColors.onPrimary.withValues(alpha: 0.2)
                                 : isInProgressChip
-                                    ? AppColors.secondaryContainer
-                                    : AppColors.surfaceContainerHigh,
+                                ? AppColors.secondaryContainer
+                                : AppColors.surfaceContainerHigh,
                             borderRadius: BorderRadius.circular(
                               AppSpacing.radiusFull,
                             ),
@@ -84,8 +83,8 @@ class TaskStatusFilterRow extends StatelessWidget {
                               color: isSelected
                                   ? AppColors.onPrimary
                                   : isInProgressChip
-                                      ? AppColors.onSecondaryContainer
-                                      : AppColors.onSurfaceVariant,
+                                  ? AppColors.onSecondaryContainer
+                                  : AppColors.onSurfaceVariant,
                             ),
                           ),
                         ),

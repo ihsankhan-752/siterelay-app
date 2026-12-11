@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
 
-/// Hero empty state card matching `siterelay_my_tasks_empty`.
 class MyTasksEmptyHeroCard extends StatelessWidget {
   final String companyName;
   final VoidCallback onExploreProjects;
@@ -129,7 +128,6 @@ class MyTasksEmptyHeroCard extends StatelessWidget {
   }
 }
 
-/// Available project workspace card shown below My Tasks Empty State.
 class AvailableWorkspaceCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -266,7 +264,6 @@ class AvailableWorkspaceCard extends StatelessWidget {
   }
 }
 
-/// Centerpiece card for `siterelay_project_tasks_empty`.
 class ProjectTasksEmptyCard extends StatelessWidget {
   final VoidCallback onCreateTask;
 
@@ -293,7 +290,9 @@ class ProjectTasksEmptyCard extends StatelessWidget {
                   width: 112,
                   height: 112,
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerHigh.withValues(alpha: 0.6),
+                    color: AppColors.surfaceContainerHigh.withValues(
+                      alpha: 0.6,
+                    ),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -382,8 +381,9 @@ class ProjectTasksPlaybookSection extends StatelessWidget {
             children: [
               Text(
                 'SPRINT PLAYBOOK',
-                style: AppTextStyles.labelMd(color: AppColors.onSurfaceVariant)
-                    .copyWith(letterSpacing: 0.8),
+                style: AppTextStyles.labelMd(
+                  color: AppColors.onSurfaceVariant,
+                ).copyWith(letterSpacing: 0.8),
               ),
               Text(
                 'v2.0-SOP',

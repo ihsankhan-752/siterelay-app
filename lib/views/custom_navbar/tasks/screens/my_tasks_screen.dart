@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/my_tasks_content.dart';
 
-/// Dedicated personal tasks queue route (`siterelay_my_tasks`).
 class MyTasksScreen extends StatelessWidget {
   const MyTasksScreen({super.key});
 

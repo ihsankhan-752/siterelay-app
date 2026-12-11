@@ -1,24 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../models/task_model.dart';
-import '../../../utils/validators.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
-import '../../../widgets/text_fields/app_text_field.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../models/task_model.dart';
+import '../../../../utils/validators.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../widgets/text_fields/app_text_field.dart';
 import '../../projects/widgets/project_form_fields.dart';
 import '../widgets/task_form_widgets.dart';
 
-/// Create Task screen matching `siterelay_create_task`.
 class CreateTaskScreen extends StatefulWidget {
   final String? initialProjectId;
 
@@ -44,9 +43,12 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   void initState() {
     super.initState();
     final projectCtrl = context.read<ProjectController>();
-    _selectedProjectId = widget.initialProjectId ??
+    _selectedProjectId =
+        widget.initialProjectId ??
         projectCtrl.selectedProject?.id ??
-        (projectCtrl.projects.isNotEmpty ? projectCtrl.projects.first.id : null);
+        (projectCtrl.projects.isNotEmpty
+            ? projectCtrl.projects.first.id
+            : null);
     _titleController.addListener(() => setState(() {}));
   }
 
@@ -80,10 +82,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
     });
   }
 
-  void _openProjectPicker(
-    BuildContext context,
-    ProjectController projectCtrl,
-  ) {
+  void _openProjectPicker(BuildContext context, ProjectController projectCtrl) {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surfaceContainer,
@@ -162,14 +161,11 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text('${created.code} created in ${project.name}'),
-        ),
+        SnackBar(content: Text('${created.code} created in ${project.name}')),
       );
-    Navigator.of(context).pushReplacementNamed(
-      AppRoutes.taskDetails,
-      arguments: created.id,
-    );
+    Navigator.of(
+      context,
+    ).pushReplacementNamed(AppRoutes.taskDetails, arguments: created.id);
   }
 
   @override
@@ -186,10 +182,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Create Task',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Create Task', showBackButton: true),
             Expanded(
               child: Form(
                 key: _formKey,
@@ -208,8 +201,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       if (selectedProject != null) ...[
                         _ProjectContextCard(
                           project: selectedProject,
-                          onTap: () =>
-                              _openProjectPicker(context, projectCtrl),
+                          onTap: () => _openProjectPicker(context, projectCtrl),
                         ),
                         const SizedBox(height: AppSpacing.lg),
                       ],
@@ -392,7 +384,9 @@ class _ProjectContextCard extends StatelessWidget {
                                 vertical: 2,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.tertiary.withValues(alpha: 0.16),
+                                color: AppColors.tertiary.withValues(
+                                  alpha: 0.16,
+                                ),
                                 borderRadius: BorderRadius.circular(
                                   AppSpacing.radiusDefault,
                                 ),
@@ -451,11 +445,7 @@ class _TargetDueDateSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const presets = [
-      ('Tomorrow', 1),
-      ('End of sprint', 5),
-      ('Next week', 7),
-    ];
+    const presets = [('Tomorrow', 1), ('End of sprint', 5), ('Next week', 7)];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

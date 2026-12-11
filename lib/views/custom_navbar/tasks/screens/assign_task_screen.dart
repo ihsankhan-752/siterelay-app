@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../controllers/task_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../models/task_model.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../controllers/task_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../models/task_model.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/assign_task_widgets.dart';
 import '../widgets/task_form_widgets.dart';
 
-/// Assign Task dispatch screen matching `siterelay_assign_task`.
 class AssignTaskScreen extends StatefulWidget {
   final String? taskId;
 
@@ -82,26 +81,30 @@ class _AssignTaskScreenState extends State<AssignTaskScreen> {
     final taskController = context.watch<TaskController>();
     final projectController = context.watch<ProjectController>();
 
-    final task = (widget.taskId != null
+    final task =
+        (widget.taskId != null
             ? taskController.getById(widget.taskId!)
             : null) ??
         taskController.selectedTask;
 
     if (task == null) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.surface,
         body: SafeArea(
           child: Column(
             children: [
               AppTopBar(title: 'Assign Task', showBackButton: true),
-              Expanded(child: Center(child: Text('Task record unavailable'))),
+              const Expanded(
+                child: Center(child: Text('Task record unavailable')),
+              ),
             ],
           ),
         ),
       );
     }
 
-    final project = projectController.getById(task.projectId) ??
+    final project =
+        projectController.getById(task.projectId) ??
         projectController.selectedProject;
     final members = project?.members ?? const <ProjectMemberPreviewModel>[];
 
@@ -122,8 +125,8 @@ class _AssignTaskScreenState extends State<AssignTaskScreen> {
     final primaryActionTitle = _isUnassigning
         ? 'Confirm Unassign'
         : _selectedMember != null
-            ? 'Assign Task to ${_selectedMember!.fullName}'
-            : 'Select a Project Member';
+        ? 'Assign Task to ${_selectedMember!.fullName}'
+        : 'Select a Project Member';
 
     final canConfirm = _isUnassigning || _selectedMember != null;
 
@@ -132,10 +135,7 @@ class _AssignTaskScreenState extends State<AssignTaskScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Assign Task',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Assign Task', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -251,9 +251,9 @@ class _AssignTaskScreenState extends State<AssignTaskScreen> {
                       ...filteredMembers.map((member) {
                         final isCurrentlyAssigned =
                             task.assigneeName == member.fullName ||
-                                task.assigneeId == member.id;
-                        final isSelected = !_isUnassigning &&
-                            _selectedMember?.id == member.id;
+                            task.assigneeId == member.id;
+                        final isSelected =
+                            !_isUnassigning && _selectedMember?.id == member.id;
 
                         return Padding(
                           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -310,8 +310,9 @@ class _AssignTaskScreenState extends State<AssignTaskScreen> {
                     foregroundColor: _isUnassigning
                         ? AppColors.errorSoft
                         : AppColors.onPrimaryContainer,
-                    onPressed:
-                        canConfirm ? () => _confirmDispatch(context, task) : null,
+                    onPressed: canConfirm
+                        ? () => _confirmDispatch(context, task)
+                        : null,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   SecondaryButton(

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/task_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/task_model.dart';
 
-/// Shared Markdown-supported description editor used in Create & Edit Task.
 class TaskMarkdownEditor extends StatelessWidget {
   final TextEditingController controller;
   final String label;
@@ -16,7 +15,8 @@ class TaskMarkdownEditor extends StatelessWidget {
     super.key,
     required this.controller,
     this.label = 'Description',
-    this.hintText = 'Provide task context, acceptance criteria, or API schemas...',
+    this.hintText =
+        'Provide task context, acceptance criteria, or API schemas...',
     this.toolbarOnTop = false,
   });
 
@@ -175,7 +175,6 @@ class _ToolbarIconButton extends StatelessWidget {
   }
 }
 
-/// 2x2 Task Priority radio selector grid used in Create Task & Edit Task.
 class TaskPriorityGridSelector extends StatelessWidget {
   final TaskPriority selectedPriority;
   final ValueChanged<TaskPriority> onChanged;
@@ -286,11 +285,7 @@ class TaskPriorityGridSelector extends StatelessWidget {
                                 AppSpacing.radiusDefault,
                               ),
                             ),
-                            child: Icon(
-                              entry.$4,
-                              size: 16,
-                              color: accentColor,
-                            ),
+                            child: Icon(entry.$4, size: 16, color: accentColor),
                           ),
                           Container(
                             width: 14,
