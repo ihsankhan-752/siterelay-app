@@ -6,15 +6,16 @@ import '../../../constants/app_text_styles.dart';
 import '../../../widgets/brand/site_relay_logo_mark.dart';
 import '../../../widgets/buttons/circular_back_button.dart';
 
-/// Top navigation header shared across Login and Registration screens.
 class AuthHeaderBar extends StatelessWidget {
   final bool showBrandTitlePill;
+  final bool? isBackBtnRequired;
   final VoidCallback? onBack;
 
   const AuthHeaderBar({
     super.key,
     this.showBrandTitlePill = false,
     this.onBack,
+    this.isBackBtnRequired = true,
   });
 
   @override
@@ -22,7 +23,9 @@ class AuthHeaderBar extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        CircularBackButton(onPressed: onBack),
+        isBackBtnRequired == true
+            ? CircularBackButton(onPressed: onBack)
+            : SizedBox(),
         if (showBrandTitlePill)
           Container(
             padding: const EdgeInsets.symmetric(
@@ -40,10 +43,7 @@ class AuthHeaderBar extends StatelessWidget {
                 const SizedBox(width: 6),
                 Padding(
                   padding: const EdgeInsets.only(right: 4),
-                  child: Text(
-                    'SiteRelay',
-                    style: AppTextStyles.headlineSm(),
-                  ),
+                  child: Text('SiteRelay', style: AppTextStyles.headlineSm()),
                 ),
               ],
             ),

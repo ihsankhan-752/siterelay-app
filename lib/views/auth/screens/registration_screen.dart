@@ -17,7 +17,6 @@ import '../widgets/cluster_assignment_banner.dart';
 import '../widgets/password_strength_meter.dart';
 import '../widgets/terms_agreement_tile.dart';
 
-/// Account creation screen (`siterelay_registration`).
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
 
@@ -88,7 +87,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AuthHeaderBar(showBrandTitlePill: true),
+              const AuthHeaderBar(
+                showBrandTitlePill: true,
+                isBackBtnRequired: false,
+              ),
               const SizedBox(height: AppSpacing.lg),
               AppSurfaceCard(
                 padding: const EdgeInsets.all(AppSpacing.lg),

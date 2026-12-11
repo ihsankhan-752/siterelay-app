@@ -79,18 +79,13 @@ void main() {
 class SiteRelayApp extends StatelessWidget {
   final String initialRoute;
 
-  const SiteRelayApp({
-    super.key,
-    this.initialRoute = AppRoutes.splash,
-  });
+  const SiteRelayApp({super.key, this.initialRoute = AppRoutes.splash});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<AuthController>(
-          create: (_) => AuthController(),
-        ),
+        ChangeNotifierProvider<AuthController>(create: (_) => AuthController()),
         ChangeNotifierProvider<NavigationController>(
           create: (_) => NavigationController(),
         ),
@@ -106,9 +101,7 @@ class SiteRelayApp extends StatelessWidget {
         ChangeNotifierProvider<ProjectController>(
           create: (_) => ProjectController(),
         ),
-        ChangeNotifierProvider<TaskController>(
-          create: (_) => TaskController(),
-        ),
+        ChangeNotifierProvider<TaskController>(create: (_) => TaskController()),
         ChangeNotifierProvider<ProgressReportController>(
           create: (_) => ProgressReportController(),
         ),
@@ -223,9 +216,8 @@ class SiteRelayApp extends StatelessWidget {
               );
             case AppRoutes.editProject:
               return MaterialPageRoute<void>(
-                builder: (_) => EditProjectScreen(
-                  projectId: settings.arguments as String?,
-                ),
+                builder: (_) =>
+                    EditProjectScreen(projectId: settings.arguments as String?),
               );
             case AppRoutes.projectMembers:
               return MaterialPageRoute<void>(
@@ -273,9 +265,8 @@ class SiteRelayApp extends StatelessWidget {
               );
             case AppRoutes.taskDetails:
               return MaterialPageRoute<void>(
-                builder: (_) => TaskDetailsScreen(
-                  taskId: settings.arguments as String?,
-                ),
+                builder: (_) =>
+                    TaskDetailsScreen(taskId: settings.arguments as String?),
               );
             case AppRoutes.createTask:
               return MaterialPageRoute<void>(
@@ -285,15 +276,13 @@ class SiteRelayApp extends StatelessWidget {
               );
             case AppRoutes.editTask:
               return MaterialPageRoute<void>(
-                builder: (_) => EditTaskScreen(
-                  taskId: settings.arguments as String?,
-                ),
+                builder: (_) =>
+                    EditTaskScreen(taskId: settings.arguments as String?),
               );
             case AppRoutes.assignTask:
               return MaterialPageRoute<void>(
-                builder: (_) => AssignTaskScreen(
-                  taskId: settings.arguments as String?,
-                ),
+                builder: (_) =>
+                    AssignTaskScreen(taskId: settings.arguments as String?),
               );
             case AppRoutes.taskFilters:
               return MaterialPageRoute<void>(
@@ -321,9 +310,7 @@ class SiteRelayApp extends StatelessWidget {
               final args = settings.arguments;
               final parsed = args is CreateProgressReportArgs
                   ? args
-                  : CreateProgressReportArgs(
-                      initialProjectId: args as String?,
-                    );
+                  : CreateProgressReportArgs(initialProjectId: args as String?);
               return MaterialPageRoute<void>(
                 builder: (_) => CreateProgressReportScreen(
                   initialProjectId: parsed.initialProjectId,

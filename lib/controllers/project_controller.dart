@@ -19,9 +19,9 @@ class ProjectController extends ChangeNotifier {
   ProjectStatusFilter _statusFilter = ProjectStatusFilter.all;
 
   ProjectController({MockProjectService? service})
-      : _service = service ?? MockProjectService(),
-        _projects = [],
-        _eligibleCompanyMembers = [] {
+    : _service = service ?? MockProjectService(),
+      _projects = [],
+      _eligibleCompanyMembers = [] {
     _projects.addAll(_service.getInitialProjects());
     _eligibleCompanyMembers.addAll(_service.getEligibleCompanyMembers());
     _selectedProjectId = _projects.isNotEmpty ? _projects.first.id : '';
@@ -58,7 +58,8 @@ class ProjectController extends ChangeNotifier {
           project.status == ProjectLifecycleStatus.onHold,
       };
 
-      final matchesQuery = query.isEmpty ||
+      final matchesQuery =
+          query.isEmpty ||
           project.name.toLowerCase().contains(query) ||
           project.description.toLowerCase().contains(query) ||
           project.leadName.toLowerCase().contains(query) ||
@@ -74,18 +75,18 @@ class ProjectController extends ChangeNotifier {
     );
     return switch (filter) {
       ProjectStatusFilter.all => visible.length,
-      ProjectStatusFilter.planning => visible
-          .where((p) => p.status == ProjectLifecycleStatus.planning)
-          .length,
-      ProjectStatusFilter.active => visible
-          .where((p) => p.status == ProjectLifecycleStatus.active)
-          .length,
-      ProjectStatusFilter.completed => visible
-          .where((p) => p.status == ProjectLifecycleStatus.completed)
-          .length,
-      ProjectStatusFilter.onHold => visible
-          .where((p) => p.status == ProjectLifecycleStatus.onHold)
-          .length,
+      ProjectStatusFilter.planning =>
+        visible
+            .where((p) => p.status == ProjectLifecycleStatus.planning)
+            .length,
+      ProjectStatusFilter.active =>
+        visible.where((p) => p.status == ProjectLifecycleStatus.active).length,
+      ProjectStatusFilter.completed =>
+        visible
+            .where((p) => p.status == ProjectLifecycleStatus.completed)
+            .length,
+      ProjectStatusFilter.onHold =>
+        visible.where((p) => p.status == ProjectLifecycleStatus.onHold).length,
     };
   }
 
@@ -254,7 +255,8 @@ class ProjectController extends ChangeNotifier {
           member.role == ProjectMemberRole.client,
       };
 
-      final matchesQuery = q.isEmpty ||
+      final matchesQuery =
+          q.isEmpty ||
           member.fullName.toLowerCase().contains(q) ||
           member.email.toLowerCase().contains(q) ||
           member.subtitle.toLowerCase().contains(q);
@@ -271,15 +273,12 @@ class ProjectController extends ChangeNotifier {
     if (project == null) return 0;
     return switch (filter) {
       ProjectMemberRoleFilter.all => project.members.length,
-      ProjectMemberRoleFilter.managers => project.members
-          .where((m) => m.role == ProjectMemberRole.admin)
-          .length,
-      ProjectMemberRoleFilter.workers => project.members
-          .where((m) => m.role == ProjectMemberRole.worker)
-          .length,
-      ProjectMemberRoleFilter.clients => project.members
-          .where((m) => m.role == ProjectMemberRole.client)
-          .length,
+      ProjectMemberRoleFilter.managers =>
+        project.members.where((m) => m.role == ProjectMemberRole.admin).length,
+      ProjectMemberRoleFilter.workers =>
+        project.members.where((m) => m.role == ProjectMemberRole.worker).length,
+      ProjectMemberRoleFilter.clients =>
+        project.members.where((m) => m.role == ProjectMemberRole.client).length,
     };
   }
 
@@ -358,7 +357,8 @@ class ProjectController extends ChangeNotifier {
           fullName: candidate.fullName,
           initials: candidate.initials,
           email: candidate.email,
-          subtitle: '$subtitlePrefix • ${candidate.companyRoleSubtitle.split('•').last.trim()}',
+          subtitle:
+              '$subtitlePrefix • ${candidate.companyRoleSubtitle.split('•').last.trim()}',
           roleBadge: roleBadge,
           role: role,
           assignedTasksCount: 0,
@@ -428,8 +428,9 @@ class ProjectController extends ChangeNotifier {
     if (index == -1) return;
 
     final existing = _projects[index];
-    final nextMembers =
-        existing.members.where((m) => m.id != memberId).toList();
+    final nextMembers = existing.members
+        .where((m) => m.id != memberId)
+        .toList();
     if (nextMembers.length == existing.members.length) return;
 
     _projects[index] = existing.copyWith(

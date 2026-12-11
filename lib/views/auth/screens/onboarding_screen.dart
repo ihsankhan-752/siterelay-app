@@ -14,7 +14,6 @@ import '../widgets/onboarding_team_sync_banner.dart';
 import '../widgets/onboarding_top_bar.dart';
 import '../widgets/onboarding_velocity_preview.dart';
 
-/// Feature showcase onboarding screen (`siterelay_onboarding`).
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
@@ -46,7 +45,10 @@ class OnboardingScreen extends StatelessWidget {
                       dotColor: AppColors.primary,
                       textColor: AppColors.primary,
                       useMonospace: false,
-                      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
