@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
 
-/// Shared multiline description field with live 300-char counter for Create/Edit Project.
 class ProjectDescriptionField extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
@@ -51,8 +50,9 @@ class ProjectDescriptionField extends StatelessWidget {
           maxLines: maxLines,
           onChanged: onChanged,
           style: AppTextStyles.bodyMd(),
-          buildCounter: (_, {required currentLength, required isFocused, maxLength}) =>
-              null,
+          buildCounter:
+              (_, {required currentLength, required isFocused, maxLength}) =>
+                  null,
           decoration: InputDecoration(
             hintText:
                 'Briefly describe the project goals, milestones, and deliverables...',
@@ -142,9 +142,9 @@ class ProjectDatePickerField extends StatelessWidget {
           readOnly: true,
           validator: validator,
           onTap: onPickDate,
-          style: AppTextStyles.bodySm(color: AppColors.onSurface).copyWith(
-            fontSize: 13,
-          ),
+          style: AppTextStyles.bodySm(
+            color: AppColors.onSurface,
+          ).copyWith(fontSize: 13),
           decoration: InputDecoration(
             filled: true,
             fillColor: fillColor ?? AppColors.surfaceContainer,

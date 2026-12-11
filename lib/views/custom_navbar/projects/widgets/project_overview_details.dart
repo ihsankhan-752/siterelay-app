@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
 
-/// Project leadership / PM card on `siterelay_project_overview`.
 class ProjectLeadershipCard extends StatelessWidget {
   final ProjectModel project;
   final VoidCallback onMessageLead;
@@ -23,8 +22,9 @@ class ProjectLeadershipCard extends StatelessWidget {
       children: [
         Text(
           'LEADERSHIP',
-          style: AppTextStyles.labelMd(color: AppColors.onSurfaceVariant)
-              .copyWith(letterSpacing: 0.8),
+          style: AppTextStyles.labelMd(
+            color: AppColors.onSurfaceVariant,
+          ).copyWith(letterSpacing: 0.8),
         ),
         const SizedBox(height: AppSpacing.sm),
         Container(
@@ -48,7 +48,9 @@ class ProjectLeadershipCard extends StatelessWidget {
                     ),
                     child: Text(
                       project.leadInitials,
-                      style: AppTextStyles.headlineSm(color: AppColors.secondary),
+                      style: AppTextStyles.headlineSm(
+                        color: AppColors.secondary,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -60,10 +62,7 @@ class ProjectLeadershipCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.tertiary,
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppColors.surface,
-                          width: 2,
-                        ),
+                        border: Border.all(color: AppColors.surface, width: 2),
                       ),
                       child: const Icon(
                         Icons.check,
@@ -96,8 +95,9 @@ class ProjectLeadershipCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryContainer
-                                .withValues(alpha: 0.2),
+                            color: AppColors.primaryContainer.withValues(
+                              alpha: 0.2,
+                            ),
                             borderRadius: BorderRadius.circular(
                               AppSpacing.radiusDefault,
                             ),
@@ -233,19 +233,19 @@ class _ProjectOverviewTaskCard extends StatelessWidget {
     final codeColor = task.isDone
         ? AppColors.tertiary
         : task.isUrgent
-            ? AppColors.errorSoft
-            : AppColors.primary;
+        ? AppColors.errorSoft
+        : AppColors.primary;
 
     final badgeBg = task.isDone
         ? AppColors.tertiaryContainer.withValues(alpha: 0.3)
         : task.isUrgent
-            ? AppColors.errorSoft
-            : AppColors.errorContainer.withValues(alpha: 0.4);
+        ? AppColors.errorSoft
+        : AppColors.errorContainer.withValues(alpha: 0.4);
     final badgeFg = task.isDone
         ? AppColors.tertiary
         : task.isUrgent
-            ? AppColors.onError
-            : AppColors.errorSoft;
+        ? AppColors.onError
+        : AppColors.errorSoft;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -282,10 +282,7 @@ class _ProjectOverviewTaskCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 3,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: badgeBg,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
@@ -489,20 +486,20 @@ class _MemberPreviewRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final (avatarBg, avatarFg, badgeFg) = switch (member.role) {
       ProjectMemberRole.admin => (
-          AppColors.primaryContainer,
-          AppColors.onPrimaryContainer,
-          AppColors.primary,
-        ),
+        AppColors.primaryContainer,
+        AppColors.onPrimaryContainer,
+        AppColors.primary,
+      ),
       ProjectMemberRole.worker => (
-          AppColors.secondaryContainer,
-          AppColors.onSecondaryContainer,
-          AppColors.onSurfaceVariant,
-        ),
+        AppColors.secondaryContainer,
+        AppColors.onSecondaryContainer,
+        AppColors.onSurfaceVariant,
+      ),
       ProjectMemberRole.client => (
-          AppColors.tertiaryContainer.withValues(alpha: 0.35),
-          AppColors.tertiary,
-          AppColors.tertiary,
-        ),
+        AppColors.tertiaryContainer.withValues(alpha: 0.35),
+        AppColors.tertiary,
+        AppColors.tertiary,
+      ),
     };
 
     return Row(
@@ -511,15 +508,12 @@ class _MemberPreviewRow extends StatelessWidget {
           width: 40,
           height: 40,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: avatarBg,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: avatarBg, shape: BoxShape.circle),
           child: Text(
             member.initials,
-            style: AppTextStyles.labelMd(color: avatarFg).copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: AppTextStyles.labelMd(
+              color: avatarFg,
+            ).copyWith(fontWeight: FontWeight.w700),
           ),
         ),
         const SizedBox(width: AppSpacing.md),

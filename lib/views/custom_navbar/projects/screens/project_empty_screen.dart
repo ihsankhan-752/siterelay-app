@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/project_empty_hero_card.dart';
 
-/// Empty projects onboarding state (`siterelay_project_empty`).
 class ProjectEmptyScreen extends StatefulWidget {
   const ProjectEmptyScreen({super.key});
 
@@ -40,11 +39,11 @@ class _ProjectEmptyScreenState extends State<ProjectEmptyScreen> {
     }
 
     final created = context.read<ProjectController>().createProject(
-          name: codename,
-          description: 'Quick-initialized project workspace from empty state.',
-          startDateLabel: 'Nov 01, 2024',
-          endDateLabel: 'Dec 31, 2024',
-        );
+      name: codename,
+      description: 'Quick-initialized project workspace from empty state.',
+      startDateLabel: 'Nov 01, 2024',
+      endDateLabel: 'Dec 31, 2024',
+    );
 
     _codenameController.clear();
     setState(() => _quickDrawerOpen = false);
@@ -55,10 +54,9 @@ class _ProjectEmptyScreenState extends State<ProjectEmptyScreen> {
         SnackBar(content: Text('Workspace "${created.name}" initialized')),
       );
 
-    Navigator.of(context).pushReplacementNamed(
-      AppRoutes.projectOverview,
-      arguments: created.id,
-    );
+    Navigator.of(
+      context,
+    ).pushReplacementNamed(AppRoutes.projectOverview, arguments: created.id);
   }
 
   @override
@@ -68,10 +66,7 @@ class _ProjectEmptyScreenState extends State<ProjectEmptyScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Project Empty State',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Project Empty State', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -117,17 +112,17 @@ class _ProjectEmptyScreenState extends State<ProjectEmptyScreen> {
                       },
                       onInitializeQuickProject: _initializeQuickProject,
                       onOpenFullCreateForm: () {
-                        Navigator.of(context).pushNamed(
-                          AppRoutes.createProject,
-                        );
+                        Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.createProject);
                       },
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     ProjectEmptyGuidanceSection(
                       onTemplateGalleryTap: () {
-                        Navigator.of(context).pushNamed(
-                          AppRoutes.createProject,
-                        );
+                        Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.createProject);
                       },
                     ),
                   ],

@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/add_project_member_widgets.dart';
 
-/// Assign company members to a project (`siterelay_add_project_member`).
 class AddProjectMemberScreen extends StatefulWidget {
   final String? projectId;
 
@@ -94,7 +93,8 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
     final companyShortName = context.select<CompanyController, String>(
       (c) => c.activeCompany.shortName,
     );
-    final project = (widget.projectId != null
+    final project =
+        (widget.projectId != null
             ? controller.getById(widget.projectId!)
             : null) ??
         controller.selectedProject;
@@ -126,10 +126,7 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Add Project Member',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Add Project Member', showBackButton: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -385,9 +382,9 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                               const SizedBox(height: 4),
                               InkWell(
                                 onTap: () {
-                                  Navigator.of(context).pushNamed(
-                                    AppRoutes.companyMembers,
-                                  );
+                                  Navigator.of(
+                                    context,
+                                  ).pushNamed(AppRoutes.companyMembers);
                                 },
                                 child: Text(
                                   'Open Company Members →',

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/project_restricted_widgets.dart';
 
-/// Access-denied gate when user belongs to company but not project (`siterelay_project_access_restricted`).
 class ProjectAccessRestrictedScreen extends StatefulWidget {
   final String? projectId;
 
@@ -45,7 +44,8 @@ class _ProjectAccessRestrictedScreenState
     final companyShortName = context.select<CompanyController, String>(
       (c) => c.activeCompany.shortName,
     );
-    final project = (widget.projectId != null
+    final project =
+        (widget.projectId != null
             ? projectController.getById(widget.projectId!)
             : null) ??
         projectController.selectedProject;
@@ -80,14 +80,13 @@ class _ProjectAccessRestrictedScreenState
                         onPressed: _requestSent
                             ? null
                             : () => _handleRequestAccess(
-                                  project?.leadName ?? 'Alex Morgan',
-                                ),
+                                project?.leadName ?? 'Alex Morgan',
+                              ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.surfaceContainerHigh,
-                          disabledBackgroundColor:
-                              AppColors.surfaceContainerHigh.withValues(
-                            alpha: 0.7,
-                          ),
+                          disabledBackgroundColor: AppColors
+                              .surfaceContainerHigh
+                              .withValues(alpha: 0.7),
                           foregroundColor: AppColors.onSurface,
                           disabledForegroundColor: AppColors.onSurfaceVariant,
                           elevation: 0,

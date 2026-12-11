@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
 import '../widgets/project_list_card.dart';
 import '../widgets/project_status_filter_row.dart';
 
-/// Main Projects list screen (`siterelay_projects_list`).
 class ProjectsListScreen extends StatefulWidget {
   final bool showBackButton;
 
@@ -90,27 +89,23 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
         onViewOverview: () {
           Navigator.of(sheetContext).pop();
           controller.selectProject(project.id);
-          Navigator.of(context).pushNamed(
-            AppRoutes.projectOverview,
-            arguments: project.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.projectOverview, arguments: project.id);
         },
         onEditProject: () {
           Navigator.of(sheetContext).pop();
           controller.selectProject(project.id);
-          Navigator.of(context).pushNamed(
-            AppRoutes.editProject,
-            arguments: project.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.editProject, arguments: project.id);
         },
         onArchiveProject: () {
           Navigator.of(sheetContext).pop();
           controller.archiveProject(project.id);
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text('${project.name} archived')),
-            );
+            ..showSnackBar(SnackBar(content: Text('${project.name} archived')));
         },
       ),
     );
@@ -482,10 +477,7 @@ class _ProjectsListHeader extends StatelessWidget {
                     color: AppColors.onSurfaceVariant,
                   ),
                 ),
-                Text(
-                  'Projects',
-                  style: AppTextStyles.headlineSm(),
-                ),
+                Text('Projects', style: AppTextStyles.headlineSm()),
               ],
             ),
           ),
@@ -535,7 +527,11 @@ class _EmptyProjectsMatchCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Icon(Icons.folder_off_outlined, size: 36, color: AppColors.outline),
+          const Icon(
+            Icons.folder_off_outlined,
+            size: 36,
+            color: AppColors.outline,
+          ),
           const SizedBox(height: AppSpacing.md),
           Text(
             hasTotalProjects ? 'No Matching Projects' : 'No Active Projects',
@@ -619,7 +615,10 @@ class _ProjectsOptionsSheet extends StatelessWidget {
                 Icons.filter_alt_off_outlined,
                 color: AppColors.secondary,
               ),
-              title: Text('Reset Search & Filters', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Reset Search & Filters',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onResetFilters,
             ),
           ],
@@ -655,7 +654,10 @@ class _ProjectCardActionsSheet extends StatelessWidget {
                 Icons.visibility_outlined,
                 color: AppColors.primary,
               ),
-              title: Text('Open Project Overview', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Open Project Overview',
+                style: AppTextStyles.labelLg(),
+              ),
               subtitle: Text(
                 project.code,
                 style: AppTextStyles.dataMono(
@@ -670,7 +672,10 @@ class _ProjectCardActionsSheet extends StatelessWidget {
                 Icons.edit_outlined,
                 color: AppColors.secondary,
               ),
-              title: Text('Edit Project Details', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Edit Project Details',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onEditProject,
             ),
             ListTile(

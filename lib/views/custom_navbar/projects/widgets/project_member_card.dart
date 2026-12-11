@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
 
-/// Top summary + 3-tile role mosaic + Add Member button matching `siterelay_project_members`.
 class ProjectMemberStatsCard extends StatelessWidget {
   final ProjectModel project;
   final int managersCount;
@@ -45,8 +44,9 @@ class ProjectMemberStatsCard extends StatelessWidget {
                   children: [
                     Text(
                       'TEAM WORKSPACE',
-                      style: AppTextStyles.labelSm(color: AppColors.primary)
-                          .copyWith(letterSpacing: 0.8),
+                      style: AppTextStyles.labelSm(
+                        color: AppColors.primary,
+                      ).copyWith(letterSpacing: 0.8),
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -119,10 +119,7 @@ class _RoleStatTile extends StatelessWidget {
               style: AppTextStyles.labelSm(color: AppColors.onSurfaceVariant),
             ),
             const SizedBox(height: 2),
-            Text(
-              '$count',
-              style: AppTextStyles.headlineSm(),
-            ),
+            Text('$count', style: AppTextStyles.headlineSm()),
           ],
         ),
       ),
@@ -130,7 +127,6 @@ class _RoleStatTile extends StatelessWidget {
   }
 }
 
-/// Horizontal scrollable role filter chips matching `siterelay_project_members`.
 class ProjectMemberRoleFilterRow extends StatelessWidget {
   final ProjectMemberRoleFilter activeFilter;
   final int Function(ProjectMemberRoleFilter filter) countForFilter;
@@ -191,8 +187,9 @@ class ProjectMemberRoleFilterRow extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? AppColors.onPrimaryContainer
-                                    .withValues(alpha: 0.2)
+                                ? AppColors.onPrimaryContainer.withValues(
+                                    alpha: 0.2,
+                                  )
                                 : AppColors.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(
                               AppSpacing.radiusFull,
@@ -237,27 +234,27 @@ class ProjectMemberListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final (avatarBg, avatarFg, pillBg, pillFg) = switch (member.role) {
       ProjectMemberRole.admin => (
-          member.isCurrentUser
-              ? AppColors.secondaryContainer
-              : AppColors.surfaceContainerHigh,
-          member.isCurrentUser
-              ? AppColors.onSecondaryContainer
-              : AppColors.primary,
-          AppColors.secondaryContainer,
-          AppColors.onSecondaryContainer,
-        ),
+        member.isCurrentUser
+            ? AppColors.secondaryContainer
+            : AppColors.surfaceContainerHigh,
+        member.isCurrentUser
+            ? AppColors.onSecondaryContainer
+            : AppColors.primary,
+        AppColors.secondaryContainer,
+        AppColors.onSecondaryContainer,
+      ),
       ProjectMemberRole.worker => (
-          AppColors.surfaceContainerHigh,
-          AppColors.secondary,
-          AppColors.surfaceContainerHighest,
-          AppColors.secondaryFixed,
-        ),
+        AppColors.surfaceContainerHigh,
+        AppColors.secondary,
+        AppColors.surfaceContainerHighest,
+        AppColors.secondaryFixed,
+      ),
       ProjectMemberRole.client => (
-          AppColors.tertiaryContainer,
-          AppColors.onTertiaryContainer,
-          AppColors.tertiaryContainer,
-          AppColors.onTertiaryContainer,
-        ),
+        AppColors.tertiaryContainer,
+        AppColors.onTertiaryContainer,
+        AppColors.tertiaryContainer,
+        AppColors.onTertiaryContainer,
+      ),
     };
 
     return Material(
@@ -406,7 +403,9 @@ class ProjectMemberListCard extends StatelessWidget {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.errorContainer.withValues(alpha: 0.4),
+                            color: AppColors.errorContainer.withValues(
+                              alpha: 0.4,
+                            ),
                             borderRadius: BorderRadius.circular(
                               AppSpacing.radiusFull,
                             ),

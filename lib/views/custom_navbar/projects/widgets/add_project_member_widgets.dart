@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
 
-/// Role option radio card inside `siterelay_add_project_member`.
 class ProjectRoleOptionCard extends StatelessWidget {
   final String title;
   final String? badgeLabel;
@@ -70,10 +69,7 @@ class ProjectRoleOptionCard extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Flexible(
-                          child: Text(
-                            title,
-                            style: AppTextStyles.labelLg(),
-                          ),
+                          child: Text(title, style: AppTextStyles.labelLg()),
                         ),
                         if (badgeLabel != null) ...[
                           const SizedBox(width: 8),
@@ -171,8 +167,8 @@ class EligibleMemberSelectTile extends StatelessWidget {
     final bg = alreadyInProject
         ? AppColors.surfaceContainerLowest
         : isSelected
-            ? AppColors.surfaceContainer
-            : AppColors.surfaceContainerLow;
+        ? AppColors.surfaceContainer
+        : AppColors.surfaceContainerLow;
 
     return Opacity(
       opacity: alreadyInProject ? 0.55 : 1.0,
@@ -194,8 +190,8 @@ class EligibleMemberSelectTile extends StatelessWidget {
                     color: alreadyInProject
                         ? AppColors.surfaceContainerHigh
                         : isSelected
-                            ? AppColors.primaryContainer
-                            : AppColors.surfaceContainerHighest,
+                        ? AppColors.primaryContainer
+                        : AppColors.surfaceContainerHighest,
                     shape: BoxShape.circle,
                   ),
                   child: Text(
@@ -204,8 +200,8 @@ class EligibleMemberSelectTile extends StatelessWidget {
                       color: alreadyInProject
                           ? AppColors.outline
                           : isSelected
-                              ? AppColors.onPrimaryContainer
-                              : AppColors.onSurface,
+                          ? AppColors.onPrimaryContainer
+                          : AppColors.onSurface,
                     ),
                   ),
                 ),
@@ -306,8 +302,8 @@ class EligibleMemberSelectTile extends StatelessWidget {
                     color: alreadyInProject
                         ? AppColors.surfaceContainer
                         : isSelected
-                            ? AppColors.primary
-                            : AppColors.surfaceContainerHighest,
+                        ? AppColors.primary
+                        : AppColors.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                   ),
                   child: alreadyInProject
@@ -317,12 +313,12 @@ class EligibleMemberSelectTile extends StatelessWidget {
                           color: AppColors.outline,
                         )
                       : isSelected
-                          ? const Icon(
-                              Icons.check,
-                              size: 16,
-                              color: AppColors.onPrimary,
-                            )
-                          : null,
+                      ? const Icon(
+                          Icons.check,
+                          size: 16,
+                          color: AppColors.onPrimary,
+                        )
+                      : null,
                 ),
               ],
             ),

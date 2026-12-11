@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../utils/validators.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
-import '../../../widgets/text_fields/app_text_field.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../utils/validators.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../widgets/text_fields/app_text_field.dart';
 import '../widgets/project_form_fields.dart';
 import '../widgets/project_lifecycle_selector.dart';
 
-/// Edit existing project metadata, lifecycle phase, and danger zone (`siterelay_edit_project`).
 class EditProjectScreen extends StatefulWidget {
   final String? projectId;
 
@@ -40,7 +39,8 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
   void initState() {
     super.initState();
     final controller = context.read<ProjectController>();
-    final project = (widget.projectId != null
+    final project =
+        (widget.projectId != null
             ? controller.getById(widget.projectId!)
             : null) ??
         controller.selectedProject;
@@ -84,14 +84,14 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
     setState(() => _isSaving = true);
 
     context.read<ProjectController>().updateProject(
-          projectId: _targetProjectId,
-          name: _nameController.text,
-          description: _descController.text,
-          startDateLabel: _startDateController.text,
-          endDateLabel: _endDateController.text,
-          status: _selectedStatus,
-          hasCustomBanner: _hasCustomBanner,
-        );
+      projectId: _targetProjectId,
+      name: _nameController.text,
+      description: _descController.text,
+      startDateLabel: _startDateController.text,
+      endDateLabel: _endDateController.text,
+      status: _selectedStatus,
+      hasCustomBanner: _hasCustomBanner,
+    );
 
     if (!mounted) return;
     setState(() => _isSaving = false);
@@ -141,9 +141,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
     setState(() => _selectedStatus = ProjectLifecycleStatus.archived);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('${project.code} archived')),
-      );
+      ..showSnackBar(SnackBar(content: Text('${project.code} archived')));
   }
 
   Future<void> _confirmDelete(ProjectModel project) async {
@@ -183,9 +181,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
     context.read<ProjectController>().deleteProject(project.id);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('${project.name} deleted')),
-      );
+      ..showSnackBar(SnackBar(content: Text('${project.name} deleted')));
     Navigator.of(context).popUntil(
       (route) => route.settings.name == AppRoutes.mainShell || route.isFirst,
     );
@@ -194,8 +190,8 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ProjectController>();
-    final project = controller.getById(_targetProjectId) ??
-        controller.selectedProject;
+    final project =
+        controller.getById(_targetProjectId) ?? controller.selectedProject;
 
     if (project == null) {
       return const Scaffold(
@@ -218,10 +214,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Edit Project',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Edit Project', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(

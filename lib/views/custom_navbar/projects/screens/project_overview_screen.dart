@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/navigation_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/navigation_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/project_overview_details.dart';
 import '../widgets/project_overview_sections.dart';
 
-/// Detailed telemetry & governance overview for a project (`siterelay_project_overview`).
 class ProjectOverviewScreen extends StatefulWidget {
   final String? projectId;
 
@@ -39,10 +38,9 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
       builder: (sheetContext) => _ProjectOverviewMoreSheet(
         onEdit: () {
           Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(
-            AppRoutes.editProject,
-            arguments: project.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.editProject, arguments: project.id);
         },
         onCreateNew: () {
           Navigator.of(sheetContext).pop();
@@ -54,24 +52,21 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
         },
         onPreviewRestricted: () {
           Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(
-            AppRoutes.projectAccessRestricted,
-            arguments: project.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.projectAccessRestricted, arguments: project.id);
         },
         onPreviewTasksEmpty: () {
           Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(
-            AppRoutes.projectTasksEmpty,
-            arguments: project.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.projectTasksEmpty, arguments: project.id);
         },
         onOpenProgressReports: () {
           Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(
-            AppRoutes.progressReports,
-            arguments: project.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.progressReports, arguments: project.id);
         },
       ),
     );
@@ -79,10 +74,9 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
 
   void _goToTasksTab(BuildContext context, ProjectModel project) {
     if (project.totalTasks == 0) {
-      Navigator.of(context).pushNamed(
-        AppRoutes.projectTasksEmpty,
-        arguments: project.id,
-      );
+      Navigator.of(
+        context,
+      ).pushNamed(AppRoutes.projectTasksEmpty, arguments: project.id);
       return;
     }
     context.read<NavigationController>().setTab(2);
@@ -94,7 +88,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ProjectController>();
-    final project = (widget.projectId != null
+    final project =
+        (widget.projectId != null
             ? controller.getById(widget.projectId!)
             : null) ??
         controller.selectedProject;
@@ -105,26 +100,28 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              const AppTopBar(
-                title: 'Project Overview',
-                showBackButton: true,
-              ),
+              const AppTopBar(title: 'Project Overview', showBackButton: true),
               Expanded(
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('No project selected', style: AppTextStyles.headlineSm()),
+                      Text(
+                        'No project selected',
+                        style: AppTextStyles.headlineSm(),
+                      ),
                       const SizedBox(height: AppSpacing.md),
                       TextButton(
                         onPressed: () {
-                          Navigator.of(context).pushReplacementNamed(
-                            AppRoutes.projectEmpty,
-                          );
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.projectEmpty);
                         },
                         child: Text(
                           'Open Empty State Guide',
-                          style: AppTextStyles.labelLg(color: AppColors.primary),
+                          style: AppTextStyles.labelLg(
+                            color: AppColors.primary,
+                          ),
                         ),
                       ),
                     ],
@@ -375,7 +372,10 @@ class _ProjectOverviewMoreSheet extends StatelessWidget {
                 Icons.edit_outlined,
                 color: AppColors.primary,
               ),
-              title: Text('Edit Project Details', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Edit Project Details',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onEdit,
             ),
             ListTile(
@@ -413,10 +413,7 @@ class _ProjectOverviewMoreSheet extends StatelessWidget {
                 Icons.assessment_outlined,
                 color: AppColors.tertiary,
               ),
-              title: Text(
-                'Progress Reports',
-                style: AppTextStyles.labelLg(),
-              ),
+              title: Text('Progress Reports', style: AppTextStyles.labelLg()),
               onTap: onOpenProgressReports,
             ),
             ListTile(

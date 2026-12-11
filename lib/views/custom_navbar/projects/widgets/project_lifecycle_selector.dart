@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
 
-/// Cover banner preview & quick actions on `siterelay_edit_project`.
 class ProjectBannerPreviewCard extends StatelessWidget {
   final bool hasCustomBanner;
   final VoidCallback onChangeCover;
@@ -47,7 +46,9 @@ class ProjectBannerPreviewCard extends StatelessWidget {
                           ],
                         )
                       : null,
-                  color: hasCustomBanner ? null : AppColors.surfaceContainerHigh,
+                  color: hasCustomBanner
+                      ? null
+                      : AppColors.surfaceContainerHigh,
                 ),
                 child: hasCustomBanner
                     ? CustomPaint(painter: _TelemetryMeshPainter())
@@ -67,8 +68,9 @@ class ProjectBannerPreviewCard extends StatelessWidget {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLowest
-                        .withValues(alpha: 0.9),
+                    color: AppColors.surfaceContainerLowest.withValues(
+                      alpha: 0.9,
+                    ),
                     borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
                   ),
                   child: Row(
@@ -170,7 +172,9 @@ class ProjectBannerPreviewCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         'Remove',
-                        style: AppTextStyles.labelMd(color: AppColors.errorSoft),
+                        style: AppTextStyles.labelMd(
+                          color: AppColors.errorSoft,
+                        ),
                       ),
                     ],
                   ),
@@ -373,8 +377,9 @@ class ProjectDangerZoneCard extends StatelessWidget {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color:
-                                AppColors.errorContainer.withValues(alpha: 0.4),
+                            color: AppColors.errorContainer.withValues(
+                              alpha: 0.4,
+                            ),
                             borderRadius: BorderRadius.circular(
                               AppSpacing.radiusLg,
                             ),

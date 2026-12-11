@@ -2,24 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/project_member_detail_sections.dart';
 
-/// Project member role, stats, and removal flow (`siterelay_project_member_details`).
 class ProjectMemberDetailsScreen extends StatelessWidget {
   final String? projectId;
   final String? memberId;
 
-  const ProjectMemberDetailsScreen({
-    super.key,
-    this.projectId,
-    this.memberId,
-  });
+  const ProjectMemberDetailsScreen({super.key, this.projectId, this.memberId});
 
   Future<void> _copyEmail(BuildContext context, String email) async {
     await Clipboard.setData(ClipboardData(text: email));
@@ -159,11 +154,12 @@ class ProjectMemberDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ProjectController>();
-    final project = (projectId != null ? controller.getById(projectId!) : null) ??
+    final project =
+        (projectId != null ? controller.getById(projectId!) : null) ??
         controller.selectedProject;
     final member = project != null
         ? (controller.getProjectMember(project.id, memberId ?? '') ??
-            (project.members.isNotEmpty ? project.members.first : null))
+              (project.members.isNotEmpty ? project.members.first : null))
         : null;
 
     if (project == null || member == null) {
@@ -289,7 +285,10 @@ class ProjectMemberDetailsScreen extends StatelessWidget {
                           size: 18,
                           color: AppColors.primary,
                         ),
-                        label: Text('Change Role', style: AppTextStyles.labelLg()),
+                        label: Text(
+                          'Change Role',
+                          style: AppTextStyles.labelLg(),
+                        ),
                       ),
                     ),
                   ),

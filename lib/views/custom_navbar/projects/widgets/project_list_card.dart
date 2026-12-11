@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/avatars/stacked_avatar_group.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/avatars/stacked_avatar_group.dart';
 
-/// Project summary card matching `siterelay_projects_list/code.html`.
 class ProjectListCard extends StatelessWidget {
   final ProjectModel project;
   final VoidCallback onTap;
@@ -23,63 +22,63 @@ class ProjectListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final (badgeBg, badgeFg, statusIcon, isDot) = switch (project.status) {
       ProjectLifecycleStatus.active => (
-          AppColors.tertiary.withValues(alpha: 0.15),
-          AppColors.tertiary,
-          Icons.circle,
-          true,
-        ),
+        AppColors.tertiary.withValues(alpha: 0.15),
+        AppColors.tertiary,
+        Icons.circle,
+        true,
+      ),
       ProjectLifecycleStatus.planning => (
-          AppColors.primaryContainer.withValues(alpha: 0.2),
-          AppColors.primaryFixedDim,
-          Icons.circle,
-          true,
-        ),
+        AppColors.primaryContainer.withValues(alpha: 0.2),
+        AppColors.primaryFixedDim,
+        Icons.circle,
+        true,
+      ),
       ProjectLifecycleStatus.completed => (
-          AppColors.tertiaryContainer.withValues(alpha: 0.2),
-          AppColors.tertiaryFixedDim,
-          Icons.check_circle,
-          false,
-        ),
+        AppColors.tertiaryContainer.withValues(alpha: 0.2),
+        AppColors.tertiaryFixedDim,
+        Icons.check_circle,
+        false,
+      ),
       ProjectLifecycleStatus.onHold => (
-          AppColors.errorContainer.withValues(alpha: 0.4),
-          AppColors.errorSoft,
-          Icons.pause_circle,
-          false,
-        ),
+        AppColors.errorContainer.withValues(alpha: 0.4),
+        AppColors.errorSoft,
+        Icons.pause_circle,
+        false,
+      ),
       ProjectLifecycleStatus.archived => (
-          AppColors.surfaceContainerHighest,
-          AppColors.outline,
-          Icons.lock_outline,
-          false,
-        ),
+        AppColors.surfaceContainerHighest,
+        AppColors.outline,
+        Icons.lock_outline,
+        false,
+      ),
     };
 
     final (progressColor, phaseIcon, glowColor) = switch (project.status) {
       ProjectLifecycleStatus.active => (
-          AppColors.primary,
-          Icons.speed,
-          AppColors.primary.withValues(alpha: 0.5),
-        ),
+        AppColors.primary,
+        Icons.speed,
+        AppColors.primary.withValues(alpha: 0.5),
+      ),
       ProjectLifecycleStatus.planning => (
-          AppColors.secondary,
-          Icons.layers_outlined,
-          AppColors.transparent,
-        ),
+        AppColors.secondary,
+        Icons.layers_outlined,
+        AppColors.transparent,
+      ),
       ProjectLifecycleStatus.completed => (
-          AppColors.tertiary,
-          Icons.verified_outlined,
-          AppColors.tertiary.withValues(alpha: 0.45),
-        ),
+        AppColors.tertiary,
+        Icons.verified_outlined,
+        AppColors.tertiary.withValues(alpha: 0.45),
+      ),
       ProjectLifecycleStatus.onHold => (
-          AppColors.errorSoft,
-          Icons.pending_outlined,
-          AppColors.transparent,
-        ),
+        AppColors.errorSoft,
+        Icons.pending_outlined,
+        AppColors.transparent,
+      ),
       ProjectLifecycleStatus.archived => (
-          AppColors.outline,
-          Icons.archive_outlined,
-          AppColors.transparent,
-        ),
+        AppColors.outline,
+        Icons.archive_outlined,
+        AppColors.transparent,
+      ),
     };
 
     final fraction = (project.progressPercent.clamp(0, 100)) / 100.0;
@@ -135,15 +134,13 @@ class ProjectListCard extends StatelessWidget {
                                       ),
                                     )
                                   else
-                                    Icon(
-                                      statusIcon,
-                                      size: 12,
-                                      color: badgeFg,
-                                    ),
+                                    Icon(statusIcon, size: 12, color: badgeFg),
                                   const SizedBox(width: 5),
                                   Text(
                                     project.statusLabel,
-                                    style: AppTextStyles.labelSm(color: badgeFg),
+                                    style: AppTextStyles.labelSm(
+                                      color: badgeFg,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -171,7 +168,9 @@ class ProjectListCard extends StatelessWidget {
                       height: 32,
                       decoration: BoxDecoration(
                         color: AppColors.surfaceContainerHigh,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusLg,
+                        ),
                       ),
                       child: const Icon(
                         Icons.more_vert,
@@ -231,7 +230,8 @@ class ProjectListCard extends StatelessWidget {
                         widthFactor: fraction,
                         child: Container(
                           decoration: BoxDecoration(
-                            color: project.status ==
+                            color:
+                                project.status ==
                                     ProjectLifecycleStatus.planning
                                 ? AppColors.secondaryContainer
                                 : progressColor,
@@ -240,12 +240,7 @@ class ProjectListCard extends StatelessWidget {
                             ),
                             boxShadow: glowColor == AppColors.transparent
                                 ? null
-                                : [
-                                    BoxShadow(
-                                      color: glowColor,
-                                      blurRadius: 8,
-                                    ),
-                                  ],
+                                : [BoxShadow(color: glowColor, blurRadius: 8)],
                           ),
                         ),
                       ),

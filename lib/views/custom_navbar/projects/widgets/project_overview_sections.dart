@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/avatars/stacked_avatar_group.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/avatars/stacked_avatar_group.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
 
-/// Header section of `siterelay_project_overview`.
 class ProjectOverviewHeader extends StatelessWidget {
   final ProjectModel project;
 
@@ -56,17 +55,10 @@ class ProjectOverviewHeader extends StatelessWidget {
         Row(
           children: [
             Flexible(
-              child: Text(
-                project.name,
-                style: AppTextStyles.headlineMd(),
-              ),
+              child: Text(project.name, style: AppTextStyles.headlineMd()),
             ),
             const SizedBox(width: 6),
-            const Icon(
-              Icons.verified,
-              size: 20,
-              color: AppColors.primary,
-            ),
+            const Icon(Icons.verified, size: 20, color: AppColors.primary),
           ],
         ),
         const SizedBox(height: 6),
@@ -96,10 +88,7 @@ class ProjectOverviewHeader extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 3,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
@@ -163,14 +152,16 @@ class ProjectQuickTabRow extends StatelessWidget {
                   ),
                   child: Text(
                     labels[index],
-                    style: AppTextStyles.labelMd(
-                      color: isSelected
-                          ? AppColors.onPrimaryContainer
-                          : AppColors.onSurfaceVariant,
-                    ).copyWith(
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
-                    ),
+                    style:
+                        AppTextStyles.labelMd(
+                          color: isSelected
+                              ? AppColors.onPrimaryContainer
+                              : AppColors.onSurfaceVariant,
+                        ).copyWith(
+                          fontWeight: isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
                   ),
                 ),
               ),
@@ -288,9 +279,7 @@ class ProjectVelocityCard extends StatelessWidget {
                     ),
                   ),
                 if (fraction < 1.0)
-                  Spacer(
-                    flex: ((1.0 - fraction) * 100).round().clamp(1, 100),
-                  ),
+                  Spacer(flex: ((1.0 - fraction) * 100).round().clamp(1, 100)),
               ],
             ),
           ),
@@ -326,174 +315,180 @@ class ProjectMetricsBento extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceContainer,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'TASKS',
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainer,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'TASKS',
+                        style: AppTextStyles.labelSm(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.task_alt,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    '${project.totalTasks}',
+                    style: AppTextStyles.headlineMd(),
+                  ),
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.tertiary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusDefault,
+                      ),
+                    ),
+                    child: Text(
+                      '${project.doneTasks} Done',
+                      style: AppTextStyles.labelSm(color: AppColors.tertiary),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusDefault,
+                      ),
+                    ),
+                    child: Text(
+                      '${project.pendingTasks} Pending',
                       style: AppTextStyles.labelSm(
                         color: AppColors.onSurfaceVariant,
                       ),
                     ),
-                    const Icon(
-                      Icons.task_alt,
-                      size: 16,
-                      color: AppColors.primary,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  '${project.totalTasks}',
-                  style: AppTextStyles.headlineMd(),
-                ),
-                const SizedBox(height: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
                   ),
-                  decoration: BoxDecoration(
-                    color: AppColors.tertiary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusDefault),
-                  ),
-                  child: Text(
-                    '${project.doneTasks} Done',
-                    style: AppTextStyles.labelSm(color: AppColors.tertiary),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusDefault),
-                  ),
-                  child: Text(
-                    '${project.pendingTasks} Pending',
-                    style: AppTextStyles.labelSm(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceContainer,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'TEAM',
-                      style: AppTextStyles.labelSm(
-                        color: AppColors.onSurfaceVariant,
+          const SizedBox(width: 10),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainer,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'TEAM',
+                        style: AppTextStyles.labelSm(
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.group_outlined,
-                      size: 16,
-                      color: AppColors.secondary,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  '${project.memberCount}',
-                  style: AppTextStyles.headlineMd(),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                StackedAvatarGroup(
-                  initials: project.memberInitials,
-                  extraBadge: project.extraMembersBadge.isNotEmpty
-                      ? project.extraMembersBadge
-                      : null,
-                  avatarSize: 22,
-                ),
-              ],
+                      const Icon(
+                        Icons.group_outlined,
+                        size: 16,
+                        color: AppColors.secondary,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    '${project.memberCount}',
+                    style: AppTextStyles.headlineMd(),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  StackedAvatarGroup(
+                    initials: project.memberInitials,
+                    extraBadge: project.extraMembersBadge.isNotEmpty
+                        ? project.extraMembersBadge
+                        : null,
+                    avatarSize: 22,
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceContainer,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'TARGET',
-                      style: AppTextStyles.labelSm(
-                        color: AppColors.onSurfaceVariant,
+          const SizedBox(width: 10),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainer,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'TARGET',
+                        style: AppTextStyles.labelSm(
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.flag_outlined,
-                      size: 16,
-                      color: AppColors.tertiary,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  project.daysLeftLabel.replaceAll(' left', ''),
-                  style: AppTextStyles.headlineMd(),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.check_circle,
-                      size: 12,
-                      color: AppColors.tertiary,
-                    ),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        'On cadence',
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.labelSm(color: AppColors.tertiary),
+                      const Icon(
+                        Icons.flag_outlined,
+                        size: 16,
+                        color: AppColors.tertiary,
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    project.daysLeftLabel.replaceAll(' left', ''),
+                    style: AppTextStyles.headlineMd(),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.check_circle,
+                        size: 12,
+                        color: AppColors.tertiary,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          'On cadence',
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.labelSm(
+                            color: AppColors.tertiary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
       ),
     );
   }

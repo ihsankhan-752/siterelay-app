@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/auth_controller.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../utils/validators.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
-import '../../../widgets/text_fields/app_text_field.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/auth_controller.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../utils/validators.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../widgets/text_fields/app_text_field.dart';
 import '../widgets/project_form_fields.dart';
 
-/// Create new project workspace screen (`siterelay_create_project`).
 class CreateProjectScreen extends StatefulWidget {
   const CreateProjectScreen({super.key});
 
@@ -58,16 +57,16 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _isSubmitting = true);
 
-    final leadName = context.read<AuthController>().currentUser?.fullName ??
-        'Alex Morgan';
+    final leadName =
+        context.read<AuthController>().currentUser?.fullName ?? 'Alex Morgan';
     final created = context.read<ProjectController>().createProject(
-          name: _nameController.text,
-          description: _descController.text,
-          startDateLabel: _startDateController.text,
-          endDateLabel: _endDateController.text,
-          hasCustomBanner: _hasCustomBanner,
-          leadName: leadName,
-        );
+      name: _nameController.text,
+      description: _descController.text,
+      startDateLabel: _startDateController.text,
+      endDateLabel: _endDateController.text,
+      hasCustomBanner: _hasCustomBanner,
+      leadName: leadName,
+    );
 
     if (!mounted) return;
     setState(() => _isSubmitting = false);
@@ -76,10 +75,9 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       ..showSnackBar(
         SnackBar(content: Text('Project "${created.name}" created')),
       );
-    Navigator.of(context).pushReplacementNamed(
-      AppRoutes.projectOverview,
-      arguments: created.id,
-    );
+    Navigator.of(
+      context,
+    ).pushReplacementNamed(AppRoutes.projectOverview, arguments: created.id);
   }
 
   @override
@@ -96,10 +94,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Create Project',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Create Project', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -272,7 +267,9 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                               width: 30,
                               height: 30,
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.14),
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.14,
+                                ),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
@@ -336,10 +333,7 @@ class _CreateProjectDropzone extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const _CreateProjectDropzone({
-    required this.isSelected,
-    required this.onTap,
-  });
+  const _CreateProjectDropzone({required this.isSelected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -410,8 +404,9 @@ class _CreateProjectDropzone extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLowest
-                      .withValues(alpha: 0.8),
+                  color: AppColors.surfaceContainerLowest.withValues(
+                    alpha: 0.8,
+                  ),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                 ),
                 child: Text(

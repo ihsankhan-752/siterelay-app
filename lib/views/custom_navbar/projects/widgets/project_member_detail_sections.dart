@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/buttons/primary_button.dart';
 
-/// Profile identity card on `siterelay_project_member_details`.
 class ProjectMemberProfileCard extends StatelessWidget {
   final ProjectMemberPreviewModel member;
   final VoidCallback onCopyEmail;
@@ -270,7 +269,9 @@ class ProjectMemberStatsGrid extends StatelessWidget {
                         ),
                         child: Text(
                           '${member.inProgressTasksCount} in-prog',
-                          style: AppTextStyles.labelSm(color: AppColors.primary),
+                          style: AppTextStyles.labelSm(
+                            color: AppColors.primary,
+                          ),
                         ),
                       ),
                       Container(
@@ -386,13 +387,12 @@ class ProjectMemberActivityCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(
-                    Icons.history,
-                    size: 18,
-                    color: AppColors.primary,
-                  ),
+                  const Icon(Icons.history, size: 18, color: AppColors.primary),
                   const SizedBox(width: 6),
-                  Text('Recent Project Activity', style: AppTextStyles.labelLg()),
+                  Text(
+                    'Recent Project Activity',
+                    style: AppTextStyles.labelLg(),
+                  ),
                 ],
               ),
               InkWell(
@@ -538,8 +538,9 @@ class ProjectMemberGovernanceSection extends StatelessWidget {
             children: [
               Text(
                 'PROJECT GOVERNANCE',
-                style: AppTextStyles.labelSm(color: AppColors.outline)
-                    .copyWith(letterSpacing: 0.8),
+                style: AppTextStyles.labelSm(
+                  color: AppColors.outline,
+                ).copyWith(letterSpacing: 0.8),
               ),
               Text(
                 'PM / Admin Scope',
@@ -577,7 +578,10 @@ class ProjectMemberGovernanceSection extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Change Project Role', style: AppTextStyles.labelLg()),
+                        Text(
+                          'Change Project Role',
+                          style: AppTextStyles.labelLg(),
+                        ),
                         const SizedBox(height: 2),
                         Text(
                           'Currently ${member.projectRoleTitle} • Shift access tier',
@@ -829,7 +833,9 @@ class _ProjectMemberRoleSheetState extends State<ProjectMemberRoleSheet> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  isCurrent ? '${entry.$2} (Current)' : entry.$2,
+                                  isCurrent
+                                      ? '${entry.$2} (Current)'
+                                      : entry.$2,
                                   style: AppTextStyles.labelLg(),
                                 ),
                                 Text(

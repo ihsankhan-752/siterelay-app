@@ -2,12 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../widgets/buttons/primary_button.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../widgets/buttons/primary_button.dart';
 
-/// Hero empty state card + optional quick setup drawer matching `siterelay_project_empty`.
 class ProjectEmptyHeroCard extends StatelessWidget {
   final bool quickDrawerOpen;
   final TextEditingController codenameController;
@@ -287,8 +286,9 @@ class ProjectEmptyGuidanceSection extends StatelessWidget {
           children: [
             Text(
               'ONBOARDING ARCHITECTURE',
-              style: AppTextStyles.labelSm(color: AppColors.onSurfaceVariant)
-                  .copyWith(letterSpacing: 0.8),
+              style: AppTextStyles.labelSm(
+                color: AppColors.onSurfaceVariant,
+              ).copyWith(letterSpacing: 0.8),
             ),
             Text(
               'SITERELAY v2.4',
@@ -316,9 +316,7 @@ class ProjectEmptyGuidanceSection extends StatelessWidget {
                     height: 24,
                     decoration: BoxDecoration(
                       color: AppColors.secondaryContainer,
-                      borderRadius: BorderRadius.circular(
-                        AppSpacing.radiusMd,
-                      ),
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                     ),
                     child: const Icon(
                       Icons.help_center_outlined,
@@ -477,8 +475,9 @@ class _GuidanceRow extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: AppTextStyles.labelMd(color: AppColors.onSurface)
-                    .copyWith(fontWeight: FontWeight.w600),
+                style: AppTextStyles.labelMd(
+                  color: AppColors.onSurface,
+                ).copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 2),
               Text(

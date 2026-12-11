@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/project_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/project_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
 
-/// Concentric shield hero section for `siterelay_project_access_restricted`.
 class RestrictedShieldHero extends StatelessWidget {
   final String companyName;
 
@@ -107,8 +106,9 @@ class RestrictedShieldHero extends StatelessWidget {
               const TextSpan(text: 'You are an active member of '),
               TextSpan(
                 text: companyName,
-                style: AppTextStyles.labelMd(color: AppColors.onSurface)
-                    .copyWith(fontWeight: FontWeight.w700),
+                style: AppTextStyles.labelMd(
+                  color: AppColors.onSurface,
+                ).copyWith(fontWeight: FontWeight.w700),
               ),
               const TextSpan(
                 text:
@@ -122,7 +122,6 @@ class RestrictedShieldHero extends StatelessWidget {
   }
 }
 
-/// Deployment scope & project lead persona card on `siterelay_project_access_restricted`.
 class RestrictedScopeCard extends StatelessWidget {
   final ProjectModel project;
 
@@ -143,8 +142,9 @@ class RestrictedScopeCard extends StatelessWidget {
             children: [
               Text(
                 'DEPLOYMENT SCOPE',
-                style: AppTextStyles.labelSm(color: AppColors.outline)
-                    .copyWith(letterSpacing: 0.8),
+                style: AppTextStyles.labelSm(
+                  color: AppColors.outline,
+                ).copyWith(letterSpacing: 0.8),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -240,9 +240,7 @@ class RestrictedScopeCard extends StatelessWidget {
                       ),
                       child: Text(
                         project.leadInitials,
-                        style: AppTextStyles.labelLg(
-                          color: AppColors.primary,
-                        ),
+                        style: AppTextStyles.labelLg(color: AppColors.primary),
                       ),
                     ),
                     const Positioned(
