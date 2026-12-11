@@ -10,10 +10,9 @@ import '../../../utils/validators.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
-import '../../projects/widgets/project_form_fields.dart';
+import '../../custom_navbar/projects/widgets/project_form_fields.dart';
 import '../widgets/progress_report_review_widgets.dart';
 
-/// Request Revision screen matching `siterelay_request_revision`.
 class RequestRevisionScreen extends StatefulWidget {
   final String? reportId;
 
@@ -80,19 +79,17 @@ class _RequestRevisionScreenState extends State<RequestRevisionScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     context.read<ProgressReportController>().requestRevision(
-          reportId: report.id,
-          flaggedSections: _flaggedSections.toList(),
-          reasonTag: _selectedReason,
-          feedback: _feedbackController.text.trim(),
-          deadlineLabel: _deadlineLabel,
-        );
+      reportId: report.id,
+      flaggedSections: _flaggedSections.toList(),
+      reasonTag: _selectedReason,
+      feedback: _feedbackController.text.trim(),
+      deadlineLabel: _deadlineLabel,
+    );
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text('Revision request sent for ${report.code}'),
-        ),
+        SnackBar(content: Text('Revision request sent for ${report.code}')),
       );
     Navigator.of(context).pop();
   }
@@ -100,7 +97,8 @@ class _RequestRevisionScreenState extends State<RequestRevisionScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ProgressReportController>();
-    final report = (widget.reportId != null
+    final report =
+        (widget.reportId != null
             ? controller.getById(widget.reportId!)
             : null) ??
         controller.selectedReport;
@@ -112,7 +110,9 @@ class _RequestRevisionScreenState extends State<RequestRevisionScreen> {
           child: Column(
             children: [
               AppTopBar(title: 'Request Revision', showBackButton: true),
-              Expanded(child: Center(child: Text('Progress report unavailable'))),
+              Expanded(
+                child: Center(child: Text('Progress report unavailable')),
+              ),
             ],
           ),
         ),
@@ -169,8 +169,9 @@ class _RequestRevisionScreenState extends State<RequestRevisionScreen> {
                       RichText(
                         text: TextSpan(
                           text: 'Flagged Sections ',
-                          style: AppTextStyles.labelMd(color: AppColors.onSurface)
-                              .copyWith(fontWeight: FontWeight.w600),
+                          style: AppTextStyles.labelMd(
+                            color: AppColors.onSurface,
+                          ).copyWith(fontWeight: FontWeight.w600),
                           children: [
                             TextSpan(
                               text: '*',
@@ -198,8 +199,9 @@ class _RequestRevisionScreenState extends State<RequestRevisionScreen> {
                       const SizedBox(height: AppSpacing.lg),
                       Text(
                         'Revision Reason',
-                        style: AppTextStyles.labelMd(color: AppColors.onSurface)
-                            .copyWith(fontWeight: FontWeight.w600),
+                        style: AppTextStyles.labelMd(
+                          color: AppColors.onSurface,
+                        ).copyWith(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       RevisionReasonChipRow(
@@ -212,8 +214,9 @@ class _RequestRevisionScreenState extends State<RequestRevisionScreen> {
                       RichText(
                         text: TextSpan(
                           text: 'Reviewer Feedback ',
-                          style: AppTextStyles.labelMd(color: AppColors.onSurface)
-                              .copyWith(fontWeight: FontWeight.w600),
+                          style: AppTextStyles.labelMd(
+                            color: AppColors.onSurface,
+                          ).copyWith(fontWeight: FontWeight.w600),
                           children: [
                             TextSpan(
                               text: '*',
