@@ -13,7 +13,6 @@ import '../../../widgets/cards/app_surface_card.dart';
 import '../../../widgets/text_fields/app_text_field.dart';
 import '../widgets/auth_error_banner.dart';
 import '../widgets/auth_header_bar.dart';
-import '../widgets/cluster_assignment_banner.dart';
 import '../widgets/password_strength_meter.dart';
 import '../widgets/terms_agreement_tile.dart';
 
@@ -28,47 +27,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
   final _fullNameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _passwordController = TextEditingController(text: 'RelayOps#2024');
+  final _passwordController = TextEditingController(text: 'test#2024');
   final _confirmPasswordController = TextEditingController(
     text: 'RelayOps#2024',
   );
 
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-
-  @override
-  void dispose() {
-    _fullNameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _confirmPasswordController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _handleRegister(AuthController authController) async {
-    authController.clearError();
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-
-    final success = await authController.register(
-      fullName: _fullNameController.text,
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
-
-    if (!mounted || !success || authController.currentUser == null) return;
-
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(AppRoutes.mainShell, (route) => false);
-  }
-
-  void _showPolicyNotice(String title) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$title preview will open in the Settings module.'),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -218,8 +183,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     TermsAgreementTile(
                       accepted: authController.acceptedTerms,
                       onToggle: authController.toggleAcceptedTerms,
-                      onTermsTap: () => _showPolicyNotice('Terms of Service'),
-                      onPrivacyTap: () => _showPolicyNotice('Privacy Policy'),
+                      onTermsTap: () {},
+                      onPrivacyTap: () {},
                     ),
                     if (authController.errorMessage != null) ...[
                       const SizedBox(height: AppSpacing.md),
@@ -230,13 +195,18 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       title: 'Create Account',
                       leadingIcon: Icons.how_to_reg_outlined,
                       isLoading: authController.isLoading,
-                      onPressed: () => _handleRegister(authController),
+                      onPressed: () {
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                          AppRoutes.mainShell,
+                          (route) => false,
+                        );
+                      },
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              const ClusterAssignmentBanner(),
+
               const SizedBox(height: AppSpacing.xl),
               Center(
                 child: Wrap(

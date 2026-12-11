@@ -9,12 +9,10 @@ import '../../../controllers/auth_controller.dart';
 import '../../../utils/validators.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/text_fields/app_text_field.dart';
-import '../widgets/auth_divider.dart';
 import '../widgets/auth_error_banner.dart';
 import '../widgets/auth_header_bar.dart';
 import '../widgets/forgot_password_dialog.dart';
 import '../widgets/remember_me_checkbox.dart';
-import '../widgets/social_auth_row.dart';
 
 /// User sign-in screen (`siterelay_login`).
 class LoginScreen extends StatefulWidget {
@@ -31,42 +29,6 @@ class _LoginScreenState extends State<LoginScreen> {
   );
   final _passwordController = TextEditingController(text: 'SuperSecret2024!');
   bool _obscurePassword = true;
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _handleSignIn(AuthController authController) async {
-    authController.clearError();
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-
-    final success = await authController.login(
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
-
-    if (!mounted || !success || authController.currentUser == null) return;
-
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(AppRoutes.mainShell, (route) => false);
-  }
-
-  Future<void> _handleProviderSignIn(
-    AuthController authController,
-    String provider,
-  ) async {
-    authController.clearError();
-    final success = await authController.signInWithProvider(provider);
-    if (!mounted || !success || authController.currentUser == null) return;
-
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(AppRoutes.mainShell, (route) => false);
-  }
 
   void _openForgotPasswordDialog(AuthController authController) {
     showDialog<void>(
@@ -95,8 +57,9 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AuthHeaderBar(),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.xxl),
+              const AuthHeaderBar(isBackBtnRequired: false),
+              const SizedBox(height: AppSpacing.xxl + 30),
               Text('Welcome Back', style: AppTextStyles.headlineLg()),
               const SizedBox(height: 6),
               Text(
@@ -130,7 +93,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       autofillHints: const [AutofillHints.password],
                       validator: Validators.password,
                       onChanged: (_) => authController.clearError(),
-                      onFieldSubmitted: (_) => _handleSignIn(authController),
                       suffixIcon: IconButton(
                         tooltip: 'Toggle password visibility',
                         onPressed: () {
@@ -175,32 +137,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: AppSpacing.sm),
                       AuthErrorBanner(message: authController.errorMessage!),
                     ],
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.lg + 20),
                     PrimaryButton(
                       title: 'Sign In',
                       trailingIcon: Icons.arrow_forward,
                       height: AppSpacing.inputHeight,
                       isLoading: authController.isLoading,
-                      onPressed: () => _handleSignIn(authController),
+                      onPressed: () {
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                          AppRoutes.mainShell,
+                          (route) => false,
+                        );
+                      },
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: AppSpacing.xl + 4),
-              const AuthDivider(),
-              const SizedBox(height: AppSpacing.xl),
-              SocialAuthRow(
-                onGoogleTap: authController.isLoading
-                    ? null
-                    : () => _handleProviderSignIn(authController, 'Google'),
-                onEnterpriseSsoTap: authController.isLoading
-                    ? null
-                    : () => _handleProviderSignIn(
-                        authController,
-                        'Enterprise SSO',
-                      ),
-              ),
-              const SizedBox(height: AppSpacing.xxl),
               Center(
                 child: Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -233,29 +186,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(
-                      color: AppColors.tertiary,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    'ALL SYSTEMS OPERATIONAL',
-                    style: AppTextStyles.dataMono(
-                      fontSize: 10,
-                      color: AppColors.onSurfaceVariant,
-                      letterSpacing: 0.8,
-                    ),
-                  ),
-                ],
               ),
             ],
           ),
