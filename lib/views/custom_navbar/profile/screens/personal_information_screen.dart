@@ -2,16 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/personal_info_widgets.dart';
 
-/// Personal Information details screen matching `siterelay_personal_information`.
 class PersonalInformationScreen extends StatelessWidget {
   const PersonalInformationScreen({super.key});
 
@@ -76,8 +75,9 @@ class PersonalInformationScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(
                             AppSpacing.radiusLg,
                           ),
-                          onTap: () => Navigator.of(context)
-                              .pushNamed(AppRoutes.editProfile),
+                          onTap: () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.editProfile),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 10,

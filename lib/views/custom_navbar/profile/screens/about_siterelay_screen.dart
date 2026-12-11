@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../widgets/brand/site_relay_logo_mark.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../widgets/brand/site_relay_logo_mark.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/profile_overview_widgets.dart';
 
-/// About SiteRelay screen matching `siterelay_about_siterelay`.
 class AboutSiteRelayScreen extends StatefulWidget {
   const AboutSiteRelayScreen({super.key});
 
@@ -185,9 +184,8 @@ class _AboutSiteRelayScreenState extends State<AboutSiteRelayScreen> {
                             ),
                           ),
                         ),
-                        onTap: () => _showGovernanceNotice(
-                          'Release Notes v2.4.0',
-                        ),
+                        onTap: () =>
+                            _showGovernanceNotice('Release Notes v2.4.0'),
                       ),
                     ],
                   ),

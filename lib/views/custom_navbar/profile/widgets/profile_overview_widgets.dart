@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/profile_settings_model.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/profile_settings_model.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
 
-/// User hero identity card on `siterelay_user_profile`.
 class ProfileHeroCard extends StatefulWidget {
   final ProfileSettingsModel profile;
   final VoidCallback onEditProfile;
@@ -139,11 +138,7 @@ class _ProfileHeroCardState extends State<ProfileHeroCard> {
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(
-                Icons.verified,
-                size: 18,
-                color: AppColors.primary,
-              ),
+              const Icon(Icons.verified, size: 18, color: AppColors.primary),
             ],
           ),
           const SizedBox(height: 2),
@@ -154,7 +149,9 @@ class _ProfileHeroCardState extends State<ProfileHeroCard> {
                   widget.profile.email,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
+                  style: AppTextStyles.bodySm(
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),
@@ -326,10 +323,7 @@ class _ProfileMetricTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              Text(
-                value,
-                style: AppTextStyles.headlineMd(color: valueColor),
-              ),
+              Text(value, style: AppTextStyles.headlineMd(color: valueColor)),
               const SizedBox(width: 6),
               Text(
                 unit,

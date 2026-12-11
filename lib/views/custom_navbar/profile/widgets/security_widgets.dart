@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/profile_settings_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/profile_settings_model.dart';
 
-/// Security health shield overview card matching `siterelay_security_settings`.
 class SecurityHealthOverviewCard extends StatelessWidget {
   final bool mfaEnabled;
 
@@ -153,7 +152,6 @@ class _SecurityTelemetryPill extends StatelessWidget {
   }
 }
 
-/// Active device session row inside `SecuritySettingsScreen`.
 class SecurityDeviceSessionTile extends StatelessWidget {
   final DeviceSessionModel session;
 
@@ -231,7 +229,9 @@ class SecurityDeviceSessionTile extends StatelessWidget {
                   session.locationAndClient,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
+                  style: AppTextStyles.bodySm(
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -416,11 +416,7 @@ class SecurityDirectiveButtonTile extends StatelessWidget {
                 ),
               ],
               const SizedBox(width: 6),
-              Icon(
-                trailingIcon,
-                size: 20,
-                color: AppColors.onSurfaceVariant,
-              ),
+              Icon(trailingIcon, size: 20, color: AppColors.onSurfaceVariant),
             ],
           ),
         ),

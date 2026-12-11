@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/profile_secondary_widgets.dart';
 
-/// Account Deactivation Confirmation screen matching `siterelay_account_deactivation_confirmation`.
 class AccountDeactivationScreen extends StatefulWidget {
   const AccountDeactivationScreen({super.key});
 
@@ -209,8 +208,8 @@ class _AccountDeactivationScreenState extends State<AccountDeactivationScreen> {
                               _isPhraseMatched
                                   ? 'MATCHED'
                                   : _verifyController.text.isNotEmpty
-                                      ? 'MISMATCH'
-                                      : 'PENDING',
+                                  ? 'MISMATCH'
+                                  : 'PENDING',
                               style: AppTextStyles.labelSm(
                                 color: _isPhraseMatched
                                     ? AppColors.tertiary
@@ -288,7 +287,9 @@ class _AccountDeactivationScreenState extends State<AccountDeactivationScreen> {
                                 size: 20,
                                 color: isReadyPreview
                                     ? AppColors.errorSoft
-                                    : AppColors.errorSoft.withValues(alpha: 0.45),
+                                    : AppColors.errorSoft.withValues(
+                                        alpha: 0.45,
+                                      ),
                               ),
                               const SizedBox(width: 8),
                               Text(
@@ -296,8 +297,9 @@ class _AccountDeactivationScreenState extends State<AccountDeactivationScreen> {
                                 style: AppTextStyles.labelLg(
                                   color: isReadyPreview
                                       ? AppColors.errorSoft
-                                      : AppColors.errorSoft
-                                          .withValues(alpha: 0.45),
+                                      : AppColors.errorSoft.withValues(
+                                          alpha: 0.45,
+                                        ),
                                 ),
                               ),
                               const SizedBox(width: 8),

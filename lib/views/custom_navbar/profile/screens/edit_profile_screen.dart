@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/auth_controller.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../utils/validators.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/auth_controller.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../utils/validators.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 
-/// Edit Profile screen matching `siterelay_edit_profile`.
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -52,13 +51,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final nextTitle = _jobTitleController.text.trim();
 
     context.read<ProfileController>().updateProfile(
-          fullName: nextName,
-          jobTitle: nextTitle,
-        );
+      fullName: nextName,
+      jobTitle: nextTitle,
+    );
     context.read<AuthController>().updateCurrentUserDisplay(
-          fullName: nextName,
-          role: nextTitle,
-        );
+      fullName: nextName,
+      role: nextTitle,
+    );
 
     setState(() => _showSuccessBanner = true);
     await Future<void>.delayed(const Duration(milliseconds: 900));

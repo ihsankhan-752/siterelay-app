@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../controllers/project_controller.dart';
-import '../../../controllers/task_controller.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../controllers/project_controller.dart';
+import '../../../../controllers/task_controller.dart';
 import '../widgets/profile_overview_widgets.dart';
 import '../widgets/profile_secondary_widgets.dart';
 
-/// Main User Profile screen rendered in BottomNav tab 4 (`siterelay_user_profile`).
 class UserProfileScreen extends StatelessWidget {
   final bool showBackButton;
 
@@ -32,14 +31,18 @@ class UserProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final profile = context.watch<ProfileController>().profile;
-    final companiesCount =
-        context.select<CompanyController, int>((c) => c.companies.length);
-    final projectsCount =
-        context.select<ProjectController, int>((p) => p.projects.length);
-    final assignedTasks =
-        context.select<TaskController, int>((t) => t.myAssignedCount);
-    final completedTasks =
-        context.select<TaskController, int>((t) => t.myCompletedCount);
+    final companiesCount = context.select<CompanyController, int>(
+      (c) => c.companies.length,
+    );
+    final projectsCount = context.select<ProjectController, int>(
+      (p) => p.projects.length,
+    );
+    final assignedTasks = context.select<TaskController, int>(
+      (t) => t.myAssignedCount,
+    );
+    final completedTasks = context.select<TaskController, int>(
+      (t) => t.myCompletedCount,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.surface,
@@ -81,30 +84,34 @@ class UserProfileScreen extends StatelessWidget {
                         icon: Icons.person_outline,
                         title: 'Personal Information',
                         subtitle: 'Name, email, and identity',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.personalInformation),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.personalInformation),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.tune,
                         title: 'Account Settings',
                         subtitle: 'Preferences, language, appearance',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.accountSettings),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.accountSettings),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.verified_user_outlined,
                         title: 'Security Settings',
                         subtitle: 'Password, MFA & sessions',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.securitySettings),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.securitySettings),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.notifications_outlined,
                         title: 'Notification Preferences',
                         subtitle: 'Task updates & email digests',
                         showDivider: false,
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.notificationPreferences),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.notificationPreferences),
                       ),
                     ],
                   ),
@@ -116,16 +123,18 @@ class UserProfileScreen extends StatelessWidget {
                         icon: Icons.help_outline,
                         title: 'Help & Support',
                         subtitle: 'FAQs, guides & contact team',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.helpSupport),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.helpSupport),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.info_outline,
                         title: 'About SiteRelay',
                         subtitle: 'Version 2.4.0 • Enterprise',
                         showDivider: false,
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.aboutSiteRelay),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.aboutSiteRelay),
                       ),
                     ],
                   ),
@@ -185,9 +194,7 @@ class _UserProfileHeaderBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface.withValues(alpha: 0.9),
         border: Border(
-          bottom: BorderSide(
-            color: AppColors.white.withValues(alpha: 0.04),
-          ),
+          bottom: BorderSide(color: AppColors.white.withValues(alpha: 0.04)),
         ),
       ),
       child: Row(

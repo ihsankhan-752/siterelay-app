@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/profile_settings_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/profile_settings_model.dart';
 
-/// Top identity overview card matching `siterelay_personal_information`.
 class PersonalInfoOverviewCard extends StatelessWidget {
   final ProfileSettingsModel profile;
   final ValueChanged<String> onCopied;
@@ -366,11 +365,7 @@ class PersonalInfoFieldRow extends StatelessWidget {
                 ),
               )
             else if (trailingIcon != null)
-              Icon(
-                trailingIcon,
-                size: 18,
-                color: AppColors.outlineVariant,
-              ),
+              Icon(trailingIcon, size: 18, color: AppColors.outlineVariant),
           ],
         ),
       ),

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../models/profile_settings_model.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../models/profile_settings_model.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/appearance_widgets.dart';
 
-/// Appearance Settings screen matching `siterelay_appearance_settings`.
 class AppearanceSettingsScreen extends StatefulWidget {
   const AppearanceSettingsScreen({super.key});
 
@@ -46,10 +45,10 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
   }
 
   String _modeName(AppAppearanceMode mode) => switch (mode) {
-        AppAppearanceMode.dark => 'Dark',
-        AppAppearanceMode.light => 'Light',
-        AppAppearanceMode.system => 'System',
-      };
+    AppAppearanceMode.dark => 'Dark',
+    AppAppearanceMode.light => 'Light',
+    AppAppearanceMode.system => 'System',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +59,7 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Appearance Settings',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Appearance Settings', showBackButton: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -78,10 +74,7 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'THEME SELECTION',
-                        style: AppTextStyles.labelLg(),
-                      ),
+                      Text('THEME SELECTION', style: AppTextStyles.labelLg()),
                       Row(
                         children: [
                           Container(
@@ -166,12 +159,14 @@ class _AppearanceSettingsScreenState extends State<AppearanceSettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
+
                   PrimaryButton(
                     title: _appliedFeedback
                         ? 'Theme Applied'
                         : 'Apply $activeLabel Mode',
-                    leadingIcon:
-                        _appliedFeedback ? Icons.check : Icons.done_all,
+                    leadingIcon: _appliedFeedback
+                        ? Icons.check
+                        : Icons.done_all,
                     backgroundColor: _appliedFeedback
                         ? AppColors.tertiary
                         : AppColors.primary,

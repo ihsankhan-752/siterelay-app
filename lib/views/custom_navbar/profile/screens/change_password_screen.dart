@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../utils/validators.dart';
-import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
-import '../../../widgets/text_fields/app_text_field.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../utils/validators.dart';
+import '../../../../widgets/buttons/primary_button.dart';
+import '../../../../widgets/buttons/secondary_button.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../widgets/text_fields/app_text_field.dart';
 import '../widgets/profile_secondary_widgets.dart';
 
-/// Change Password screen matching `siterelay_change_password`.
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
 
@@ -123,6 +122,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xl),
+
                       AppTextField(
                         label: 'Current Password',
                         hintText: 'Enter current password',
@@ -172,8 +172,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         obscureText: _hideNew,
                         prefixIcon: Icons.key_outlined,
                         suffixIcon: IconButton(
-                          onPressed: () =>
-                              setState(() => _hideNew = !_hideNew),
+                          onPressed: () => setState(() => _hideNew = !_hideNew),
                           icon: Icon(
                             _hideNew
                                 ? Icons.visibility_outlined

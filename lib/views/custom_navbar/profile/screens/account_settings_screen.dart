@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/profile_overview_widgets.dart';
 import '../widgets/profile_secondary_widgets.dart';
 
-/// Account Settings hub screen matching `siterelay_account_settings`.
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
 
@@ -126,16 +125,18 @@ class AccountSettingsScreen extends StatelessWidget {
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Personal Information',
                         subtitle: '${profile.fullName} • ${profile.email}',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.personalInformation),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.personalInformation),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.key_outlined,
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Change Password',
                         subtitle: profile.lastPasswordRotationLabel,
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.changePassword),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.changePassword),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.verified_user,
@@ -168,8 +169,9 @@ class AccountSettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.securitySettings),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.securitySettings),
                       ),
                     ],
                   ),
@@ -200,8 +202,9 @@ class AccountSettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.appearanceSettings),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.appearanceSettings),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.public,
@@ -224,8 +227,9 @@ class AccountSettingsScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                         ),
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.notificationPreferences),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.notificationPreferences),
                       ),
                     ],
                   ),
@@ -240,24 +244,27 @@ class AccountSettingsScreen extends StatelessWidget {
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Help Center & Runbooks',
                         trailingIcon: Icons.open_in_new,
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.helpSupport),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.helpSupport),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.forum_outlined,
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Contact Support',
                         subtitle: 'Avg. response 4 mins',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.helpSupport),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.helpSupport),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.policy_outlined,
                         iconColor: AppColors.onSurfaceVariant,
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Privacy Policy',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.aboutSiteRelay),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.aboutSiteRelay),
                       ),
                       ProfileMenuRowTile(
                         icon: Icons.description_outlined,
@@ -265,8 +272,9 @@ class AccountSettingsScreen extends StatelessWidget {
                         iconBgColor: AppColors.surfaceContainerLow,
                         title: 'Terms & Conditions',
                         showDivider: false,
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.aboutSiteRelay),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.aboutSiteRelay),
                       ),
                     ],
                   ),
@@ -282,7 +290,8 @@ class AccountSettingsScreen extends StatelessWidget {
                         ),
                         title: 'Deactivate Account',
                         titleColor: AppColors.errorSoft,
-                        subtitle: 'Revoke clusters, tokens, and active rotations',
+                        subtitle:
+                            'Revoke clusters, tokens, and active rotations',
                         trailingIconColor: AppColors.errorSoft,
                         showDivider: false,
                         trailingBadge: Container(
@@ -303,8 +312,9 @@ class AccountSettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.accountDeactivation),
+                        onTap: () => Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.accountDeactivation),
                       ),
                     ],
                   ),

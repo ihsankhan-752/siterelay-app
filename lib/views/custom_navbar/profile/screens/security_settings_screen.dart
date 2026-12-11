@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/profile_controller.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/profile_controller.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/security_widgets.dart';
 
-/// Security Settings screen matching `siterelay_security_settings`.
 class SecuritySettingsScreen extends StatelessWidget {
   const SecuritySettingsScreen({super.key});
 
@@ -105,8 +104,9 @@ class SecuritySettingsScreen extends StatelessWidget {
                     iconColor: AppColors.primary,
                     title: 'Master Passphrase',
                     subtitle: profile.lastPasswordRotationLabel,
-                    onTap: () => Navigator.of(context)
-                        .pushNamed(AppRoutes.changePassword),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.changePassword),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   SecurityDirectiveButtonTile(
@@ -144,7 +144,9 @@ class SecuritySettingsScreen extends StatelessWidget {
                           Text(
                             'DEVICE SESSIONS',
                             style: AppTextStyles.labelLg(
-                              color: AppColors.onSurface.withValues(alpha: 0.85),
+                              color: AppColors.onSurface.withValues(
+                                alpha: 0.85,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),

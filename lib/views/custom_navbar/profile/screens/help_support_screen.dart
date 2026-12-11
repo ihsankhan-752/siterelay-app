@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../widgets/badges/telemetry_status_pill.dart';
-import '../../../widgets/navigation/app_top_bar.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../widgets/badges/telemetry_status_pill.dart';
+import '../../../../widgets/navigation/app_top_bar.dart';
 import '../widgets/profile_secondary_widgets.dart';
 
-/// Help & Support screen matching `siterelay_help_support`.
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
 
@@ -121,8 +120,9 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                   SupportQuickActionCard(
                     icon: Icons.chat_bubble,
                     iconColor: AppColors.primary,
-                    iconBgColor:
-                        AppColors.secondaryContainer.withValues(alpha: 0.4),
+                    iconBgColor: AppColors.secondaryContainer.withValues(
+                      alpha: 0.4,
+                    ),
                     title: 'Contact Support',
                     subtitle: 'Instant on-call engineer assistance',
                     statusBadge: const TelemetryStatusPill(
@@ -147,7 +147,9 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                   SupportQuickActionCard(
                     icon: Icons.bug_report_outlined,
                     iconColor: AppColors.errorSoft,
-                    iconBgColor: AppColors.errorContainer.withValues(alpha: 0.3),
+                    iconBgColor: AppColors.errorContainer.withValues(
+                      alpha: 0.3,
+                    ),
                     title: 'Report a Problem',
                     subtitle: 'Submit ticket or diagnostic telemetry',
                     footerLeft: Row(
@@ -248,7 +250,9 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                         ),
                         child: Text(
                           '${_faqs.length} guides',
-                          style: AppTextStyles.labelSm(color: AppColors.outline),
+                          style: AppTextStyles.labelSm(
+                            color: AppColors.outline,
+                          ),
                         ),
                       ),
                     ],

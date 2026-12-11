@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_routes.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../controllers/auth_controller.dart';
-import '../../../controllers/company_controller.dart';
-import '../../../controllers/profile_controller.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_routes.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../controllers/auth_controller.dart';
+import '../../../../controllers/company_controller.dart';
+import '../../../../controllers/profile_controller.dart';
 
-/// Live password strength meter & complexity checklist (`siterelay_change_password`).
 class PasswordStrengthCard extends StatelessWidget {
   final String password;
 
@@ -61,9 +60,9 @@ class PasswordStrengthCard extends StatelessWidget {
                   ),
                   Text(
                     strengthLabel,
-                    style: AppTextStyles.labelMd(color: strengthColor).copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: AppTextStyles.labelMd(
+                      color: strengthColor,
+                    ).copyWith(fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -126,8 +125,9 @@ class PasswordStrengthCard extends StatelessWidget {
                       text: TextSpan(
                         text: rule.$1,
                         style: AppTextStyles.bodySm(
-                          color:
-                              rule.$2 ? AppColors.onSurface : AppColors.outline,
+                          color: rule.$2
+                              ? AppColors.onSurface
+                              : AppColors.outline,
                         ),
                         children: [
                           if (rule.$3 != null)
@@ -318,10 +318,7 @@ class SupportFaqAccordionTile extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
-                    child: Text(
-                      question,
-                      style: AppTextStyles.labelLg(),
-                    ),
+                    child: Text(question, style: AppTextStyles.labelLg()),
                   ),
                   Icon(
                     isExpanded ? Icons.expand_less : Icons.expand_more,
@@ -349,7 +346,9 @@ class SupportFaqAccordionTile extends StatelessWidget {
                 ),
                 child: Text(
                   answer,
-                  style: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
+                  style: AppTextStyles.bodySm(
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),
@@ -430,10 +429,9 @@ class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
     await Future<void>.delayed(const Duration(milliseconds: 550));
     if (!mounted) return;
     context.read<AuthController>().signOut();
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.login,
-      (route) => false,
-    );
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
   }
 
   @override
@@ -706,7 +704,8 @@ class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
             child: FilledButton(
               onPressed: _isSigningOut
                   ? null
-                  : (widget.onDismiss ?? () => Navigator.of(context).maybePop()),
+                  : (widget.onDismiss ??
+                        () => Navigator.of(context).maybePop()),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.surfaceContainer,
                 foregroundColor: AppColors.onSurface,

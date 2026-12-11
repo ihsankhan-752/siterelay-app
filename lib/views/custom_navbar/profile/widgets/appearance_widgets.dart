@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_spacing.dart';
-import '../../../constants/app_text_styles.dart';
-import '../../../models/profile_settings_model.dart';
+import '../../../../constants/app_colors.dart';
+import '../../../../constants/app_spacing.dart';
+import '../../../../constants/app_text_styles.dart';
+import '../../../../models/profile_settings_model.dart';
 
-/// Interactive theme selection card with miniature UI preview matching `siterelay_appearance_settings`.
 class AppearanceThemeOptionCard extends StatelessWidget {
   final AppAppearanceMode mode;
   final String title;
@@ -292,24 +291,25 @@ class _ThemeMiniPreview extends StatelessWidget {
                       .asMap()
                       .entries
                       .map((e) {
-                    final color = e.key == 4
-                        ? (isDark
-                            ? AppColors.primary
-                            : AppColors.onPrimaryFixedVariant)
-                        : e.key == 3
+                        final color = e.key == 4
+                            ? (isDark
+                                  ? AppColors.primary
+                                  : AppColors.onPrimaryFixedVariant)
+                            : e.key == 3
                             ? AppColors.primaryContainer.withValues(alpha: 0.5)
                             : barBg;
-                    return Expanded(
-                      child: Container(
-                        height: e.value,
-                        margin: const EdgeInsets.only(right: 4),
-                        decoration: BoxDecoration(
-                          color: color,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                        return Expanded(
+                          child: Container(
+                            height: e.value,
+                            margin: const EdgeInsets.only(right: 4),
+                            decoration: BoxDecoration(
+                              color: color,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                        );
+                      })
+                      .toList(),
                 ),
               ),
               const SizedBox(width: 8),
@@ -348,12 +348,7 @@ class BrandAccentSpectrumCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const swatches = [
       ('Action', Icons.bolt, AppColors.primary, AppColors.onPrimary),
-      (
-        'Nominal',
-        Icons.check_circle,
-        AppColors.tertiary,
-        AppColors.onTertiary,
-      ),
+      ('Nominal', Icons.check_circle, AppColors.tertiary, AppColors.onTertiary),
       (
         'Metric',
         Icons.query_stats,

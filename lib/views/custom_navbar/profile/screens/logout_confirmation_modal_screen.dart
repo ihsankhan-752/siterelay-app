@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/app_colors.dart';
+import '../../../../constants/app_colors.dart';
 import '../widgets/profile_secondary_widgets.dart';
 
-/// Route-accessible modal wrapper for `siterelay_logout_confirmation`.
 class LogoutConfirmationModalScreen extends StatelessWidget {
   const LogoutConfirmationModalScreen({super.key});
 
