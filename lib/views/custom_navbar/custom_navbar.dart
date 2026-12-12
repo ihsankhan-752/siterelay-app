@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:siterelay/views/custom_navbar/profile/screens/user_profile_screen.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/projects_list_screen.dart';
+import 'package:siterelay/views/custom_navbar/projects/screens/projects_main_screen.dart';
 import 'package:siterelay/views/custom_navbar/tasks/screens/all_tasks_screen.dart';
 
 import '../../constants/app_colors.dart';
@@ -26,7 +26,7 @@ class CustomNavBar extends StatelessWidget {
         index: currentIndex,
         children: const [
           HomeDashboardScreen(),
-          ProjectsListScreen(),
+          ProjectMainScreen(),
           AllTasksScreen(),
           UserProfileScreen(),
         ],
