@@ -41,7 +41,6 @@ class HomeDashboardScreen extends StatelessWidget {
             onNotificationsTap: () {
               Navigator.of(context).pushNamed(AppRoutes.notifications);
             },
-            onProfileTap: () => navController.setTab(3),
           ),
           Expanded(
             child: SingleChildScrollView(
