@@ -9,7 +9,6 @@ import '../../../../controllers/navigation_controller.dart';
 import '../../../../controllers/notification_controller.dart';
 import '../../../../controllers/project_controller.dart';
 import '../../../../widgets/navigation/app_top_bar.dart';
-import '../widgets/dashboard_activity_card.dart';
 import '../widgets/dashboard_metrics_grid.dart';
 import '../widgets/dashboard_project_card.dart';
 import '../widgets/dashboard_section_header.dart';
@@ -118,15 +117,6 @@ class HomeDashboardScreen extends StatelessWidget {
                         },
                       ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  const DashboardSectionHeader(
-                    title: 'Recent Activity',
-                    trailingIcon: Icons.history,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  DashboardActivityCard(
-                    items: dashboardController.recentActivity,
                   ),
                 ],
               ),
