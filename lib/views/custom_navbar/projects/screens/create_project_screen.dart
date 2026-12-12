@@ -6,14 +6,13 @@ import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
 import '../../../../controllers/auth_controller.dart';
-import '../../../../controllers/company_controller.dart';
 import '../../../../controllers/project_controller.dart';
 import '../../../../utils/validators.dart';
-import '../../../../widgets/badges/telemetry_status_pill.dart';
 import '../../../../widgets/buttons/primary_button.dart';
 import '../../../../widgets/buttons/secondary_button.dart';
 import '../../../../widgets/navigation/app_top_bar.dart';
 import '../../../../widgets/text_fields/app_text_field.dart';
+import '../widgets/create_project_dropzone_widget.dart';
 import '../widgets/project_form_fields.dart';
 
 class CreateProjectScreen extends StatefulWidget {
@@ -82,13 +81,6 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final companyName = context.select<CompanyController, String>(
-      (c) => c.activeCompany.name.toUpperCase(),
-    );
-    final leadName = context.select<AuthController, String>(
-      (c) => c.currentUser?.fullName ?? 'Alex Morgan',
-    );
-
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: SafeArea(
@@ -108,17 +100,6 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TelemetryStatusPill(
-                        label: '$companyName • WORKSPACE PROJECT',
-                        dotColor: AppColors.tertiary,
-                        textColor: AppColors.onSurfaceVariant,
-                        backgroundColor: AppColors.surfaceContainerHigh,
-                        useMonospace: false,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                      ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
                         'Create New Project',
@@ -132,7 +113,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      _CreateProjectDropzone(
+                      CreateProjectDropzoneWidget(
                         isSelected: _hasCustomBanner,
                         onTap: () {
                           setState(() => _hasCustomBanner = !_hasCustomBanner);
@@ -197,112 +178,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Text('Project Status', style: AppTextStyles.labelLg()),
-                      const SizedBox(height: 6),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceContainer,
-                          borderRadius: BorderRadius.circular(
-                            AppSpacing.radiusXl,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      width: 10,
-                                      height: 10,
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.secondary,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Planning (Default)',
-                                      style: AppTextStyles.labelLg(),
-                                    ),
-                                  ],
-                                ),
-                                const Icon(
-                                  Icons.tune,
-                                  size: 20,
-                                  color: AppColors.onSurfaceVariant,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 18),
-                              child: Text(
-                                'New projects start in Planning phase until tasks are assigned and scheduled.',
-                                style: AppTextStyles.bodySm(
-                                  color: AppColors.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(
-                            AppSpacing.radiusXl,
-                          ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 30,
-                              height: 30,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(
-                                  alpha: 0.14,
-                                ),
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.verified_user_outlined,
-                                size: 17,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Project Creator Assignment',
-                                    style: AppTextStyles.labelMd(
-                                      color: AppColors.onSurface,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    'You ($leadName) will automatically become the initial Project Manager for this project.',
-                                    style: AppTextStyles.bodySm(
-                                      color: AppColors.onSurfaceVariant,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
+                      const SizedBox(height: AppSpacing.xxl + 20),
+
                       PrimaryButton(
                         title: 'Create Project',
                         trailingIcon: Icons.arrow_forward,
@@ -310,111 +187,15 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                         height: AppSpacing.inputHeight,
                         onPressed: _submit,
                       ),
-                      const SizedBox(height: AppSpacing.sm),
+                      const SizedBox(height: AppSpacing.lg),
                       SecondaryButton(
                         title: 'Cancel',
-                        backgroundColor: AppColors.transparent,
+                        titleColor: AppColors.black,
+                        backgroundColor: AppColors.googleRed,
                         foregroundColor: AppColors.onSurfaceVariant,
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                     ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CreateProjectDropzone extends StatelessWidget {
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _CreateProjectDropzone({required this.isSelected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.surfaceContainer,
-      borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        onTap: onTap,
-        child: Stack(
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.xl,
-              ),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                border: Border.all(
-                  color: isSelected
-                      ? AppColors.primary.withValues(alpha: 0.6)
-                      : AppColors.transparent,
-                ),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? AppColors.primary
-                          : AppColors.surfaceContainerHigh,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                    ),
-                    child: Icon(
-                      isSelected
-                          ? Icons.check_circle_outline
-                          : Icons.add_photo_alternate_outlined,
-                      size: 26,
-                      color: isSelected
-                          ? AppColors.onPrimary
-                          : AppColors.primary,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    isSelected
-                        ? 'Telemetry Cover Selected'
-                        : 'Upload Project Icon / Banner',
-                    style: AppTextStyles.labelLg(),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'SVG, PNG or JPG (max 2MB) • 16:9 or square recommended',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.bodySm(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              top: 8,
-              right: 8,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLowest.withValues(
-                    alpha: 0.8,
-                  ),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                ),
-                child: Text(
-                  isSelected ? 'Attached' : 'Optional',
-                  style: AppTextStyles.labelSm(
-                    color: isSelected
-                        ? AppColors.tertiary
-                        : AppColors.onSurfaceVariant,
                   ),
                 ),
               ),

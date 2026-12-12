@@ -4,7 +4,6 @@ import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/app_text_styles.dart';
 
-/// Secondary surface button for alternative actions (e.g., existing account, SSO).
 class SecondaryButton extends StatelessWidget {
   final String title;
   final VoidCallback? onPressed;
@@ -12,6 +11,7 @@ class SecondaryButton extends StatelessWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
   final Color? borderColor;
+  final Color? titleColor;
   final double height;
   final bool expand;
 
@@ -25,6 +25,7 @@ class SecondaryButton extends StatelessWidget {
     this.borderColor,
     this.height = AppSpacing.secondaryButtonHeight,
     this.expand = true,
+    this.titleColor,
   });
 
   @override
@@ -52,15 +53,12 @@ class SecondaryButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (leading != null) ...[
-              leading!,
-              const SizedBox(width: 10),
-            ],
+            if (leading != null) ...[leading!, const SizedBox(width: 10)],
             Flexible(
               child: Text(
                 title,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.labelLg(color: fg),
+                style: AppTextStyles.labelLg(color: titleColor ?? fg),
               ),
             ),
           ],
