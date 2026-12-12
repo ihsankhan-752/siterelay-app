@@ -4,7 +4,6 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
 
-/// Toggle switch row inside Notification Preferences sections.
 class NotificationPreferenceTile extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -60,10 +59,7 @@ class NotificationPreferenceTile extends StatelessWidget {
                     runSpacing: 4,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Text(
-                        title,
-                        style: AppTextStyles.labelLg(),
-                      ),
+                      Text(title, style: AppTextStyles.labelLg()),
                       if (badgeLabel != null)
                         Container(
                           padding: const EdgeInsets.symmetric(

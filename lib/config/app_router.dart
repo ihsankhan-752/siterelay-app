@@ -47,7 +47,6 @@ import '../views/custom_navbar/tasks/screens/project_tasks_empty_screen.dart';
 import '../views/custom_navbar/tasks/screens/task_details_screen.dart';
 import '../views/custom_navbar/tasks/screens/task_filters_modal_screen.dart';
 import '../views/custom_navbar/tasks/screens/update_task_status_modal_screen.dart';
-import '../views/notifications/screens/notification_details_screen.dart';
 import '../views/notifications/screens/notification_preferences_screen.dart';
 import '../views/notifications/screens/notifications_empty_screen.dart';
 import '../views/notifications/screens/notifications_screen.dart';
@@ -88,13 +87,6 @@ class AppRouter {
 
       case AppRoutes.notificationsEmpty:
         return _buildRoute(const NotificationsEmptyScreen());
-
-      case AppRoutes.notificationDetails:
-        return _buildRoute(
-          NotificationDetailsScreen(
-            notificationId: settings.arguments as String?,
-          ),
-        );
 
       case AppRoutes.notificationPreferences:
         return _buildRoute(const NotificationPreferencesScreen());

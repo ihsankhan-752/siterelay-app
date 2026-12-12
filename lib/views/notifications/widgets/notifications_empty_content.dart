@@ -7,7 +7,6 @@ import '../../../widgets/badges/telemetry_status_pill.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/buttons/secondary_button.dart';
 
-/// Shared empty state content matching `siterelay_notifications_empty/code.html`.
 class NotificationsEmptyContent extends StatelessWidget {
   final VoidCallback onBackToDashboard;
   final VoidCallback onNotificationSettings;
@@ -168,11 +167,7 @@ class NotificationsEmptyContent extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         SecondaryButton(
           title: 'Notification Settings',
-          leading: const Icon(
-            Icons.tune,
-            size: 18,
-            color: AppColors.primary,
-          ),
+          leading: const Icon(Icons.tune, size: 18, color: AppColors.primary),
           backgroundColor: AppColors.surfaceContainer,
           foregroundColor: AppColors.primary,
           height: 44,
