@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:siterelay/views/custom_navbar/projects/project_members/widgets/submit_assignment_ftn.dart';
+import 'package:siterelay/widgets/text_fields/search_text_field_add_project_members.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_routes.dart';
@@ -42,49 +44,6 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
         _selectedIds.add(id);
       }
     });
-  }
-
-  void _submitAssignment(
-    BuildContext context,
-    ProjectController controller,
-    ProjectModel project,
-    List<EligibleCompanyMember> candidates,
-  ) {
-    final chosen = candidates
-        .where(
-          (c) =>
-              _selectedIds.contains(c.id) &&
-              !controller.isMemberInProject(project.id, c.email),
-        )
-        .toList();
-
-    if (chosen.isEmpty) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(
-            content: Text('Select at least one eligible company member.'),
-          ),
-        );
-      return;
-    }
-
-    controller.addMembersToProject(
-      projectId: project.id,
-      selected: chosen,
-      role: _selectedRole,
-    );
-
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            'Added ${chosen.length} ${chosen.length == 1 ? 'member' : 'members'} to ${project.name}',
-          ),
-        ),
-      );
-    Navigator.of(context).pop();
   }
 
   @override
@@ -170,44 +129,9 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  TextField(
-                    controller: _searchController,
-                    onChanged: (value) => setState(() => _searchQuery = value),
-                    style: AppTextStyles.bodyMd(),
-                    decoration: InputDecoration(
-                      hintText: 'Search company members by name or email...',
-                      hintStyle: AppTextStyles.bodyMd(color: AppColors.outline),
-                      filled: true,
-                      fillColor: AppColors.surfaceContainer,
-                      prefixIcon: const Icon(
-                        Icons.search,
-                        size: 20,
-                        color: AppColors.outline,
-                      ),
-                      suffixIcon: _searchQuery.isNotEmpty
-                          ? IconButton(
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() => _searchQuery = '');
-                              },
-                              icon: const Icon(
-                                Icons.close,
-                                size: 18,
-                                color: AppColors.outline,
-                              ),
-                            )
-                          : null,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppSpacing.radiusXl,
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                    ),
+                  SearchTextFieldAddProjectMember(
+                    searchQuery: _searchQuery,
+                    searchController: _searchController,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   Row(
@@ -406,7 +330,7 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                     backgroundColor: AppColors.primaryContainer,
                     foregroundColor: AppColors.onPrimaryContainer,
                     height: AppSpacing.inputHeight,
-                    onPressed: () => _submitAssignment(
+                    onPressed: () => submitAssignment(
                       context,
                       controller,
                       project,

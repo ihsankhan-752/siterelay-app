@@ -12,7 +12,7 @@ import '../../../../../widgets/buttons/primary_button.dart';
 import '../../../../../widgets/buttons/secondary_button.dart';
 import '../../../../../widgets/navigation/app_top_bar.dart';
 import '../../../../../widgets/text_fields/app_text_field.dart';
-import '../../widgets/project_form_fields.dart';
+import '../widgets/project_form_fields.dart';
 import 'widgets/create_project_dropzone_widget.dart';
 
 class CreateProjectScreen extends StatefulWidget {

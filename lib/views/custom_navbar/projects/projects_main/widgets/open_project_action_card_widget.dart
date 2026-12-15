@@ -6,7 +6,7 @@ import '../../../../../../constants/app_routes.dart';
 import '../../../../../../constants/app_spacing.dart';
 import '../../../../../../controllers/project_controller.dart';
 import '../../../../../../models/project_model.dart';
-import '../../../widgets/project_card_actions_sheet_widget.dart';
+import '../../widgets/project_card_actions_sheet_widget.dart';
 
 void openProjectCardActionsWidget(BuildContext context, ProjectModel project) {
   final controller = context.read<ProjectController>();

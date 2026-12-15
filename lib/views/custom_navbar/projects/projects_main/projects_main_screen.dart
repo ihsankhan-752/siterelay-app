@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/projects_main/widgets/open_project_action_card_widget.dart';
+import 'package:siterelay/views/custom_navbar/projects/projects_main/widgets/open_project_action_card_widget.dart';
 import 'package:siterelay/widgets/text_fields/project_search_text_field.dart';
 
 import '../../../../../constants/app_colors.dart';
@@ -9,7 +9,7 @@ import '../../../../../constants/app_spacing.dart';
 import '../../../../../constants/app_text_styles.dart';
 import '../../../../../controllers/company_controller.dart';
 import '../../../../../controllers/project_controller.dart';
-import '../../widgets/filter_and_option_sheet_widget.dart';
+import '../widgets/filter_and_option_sheet_widget.dart';
 import 'widgets/empty_projects_match_card_project_main_screen.dart';
 import 'widgets/project_list_card.dart';
 import 'widgets/project_status_filter_row.dart';

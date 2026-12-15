@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/empty_project_overview_widget.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/open_option_sheet_overview_screen.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/project_activity_snapshot_card_widget.dart';
+import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/empty_project_overview_widget.dart';
+import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/open_option_sheet_overview_screen.dart';
+import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/project_activity_snapshot_card_widget.dart';
 
 import '../../../../../constants/app_colors.dart';
 import '../../../../../constants/app_routes.dart';
@@ -14,8 +14,8 @@ import '../../../../../models/project_model.dart';
 import '../../../../../widgets/buttons/primary_button.dart';
 import '../../../../../widgets/buttons/secondary_button.dart';
 import '../../../../../widgets/navigation/app_top_bar.dart';
-import '../../widgets/project_overview_details.dart';
-import '../../widgets/project_overview_sections.dart';
+import '../widgets/project_overview_details.dart';
+import '../widgets/project_overview_sections.dart';
 
 class ProjectOverviewScreen extends StatefulWidget {
   final String? projectId;

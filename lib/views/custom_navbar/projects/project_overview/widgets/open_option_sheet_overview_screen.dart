@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/project_overview_more_sheet_widget.dart';
+import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/project_overview_more_sheet_widget.dart';
 
 import '../../../../../../constants/app_colors.dart';
 import '../../../../../../constants/app_routes.dart';

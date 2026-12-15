@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:siterelay/views/custom_navbar/profile/screens/user_profile_screen.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/projects_main/projects_main_screen.dart';
+import 'package:siterelay/views/custom_navbar/projects/projects_main/projects_main_screen.dart';
 import 'package:siterelay/views/custom_navbar/tasks/screens/all_tasks_screen.dart';
 
 import '../../constants/app_colors.dart';
