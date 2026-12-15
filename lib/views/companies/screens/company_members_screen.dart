@@ -39,6 +39,7 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
 
   void _openQuickInviteSheet(BuildContext context) {
     final controller = context.read<CompanyController>();
+
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -93,6 +94,7 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
     CompanyMemberModel member,
   ) {
     final controller = context.read<CompanyController>();
+
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surfaceContainer,
@@ -105,10 +107,9 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
         member: member,
         onViewDetails: () {
           Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(
-            AppRoutes.memberDetails,
-            arguments: member.id,
-          );
+          Navigator.of(
+            context,
+          ).pushNamed(AppRoutes.memberDetails, arguments: member.id);
         },
         onToggleSuspend: () {
           Navigator.of(sheetContext).pop();
@@ -157,9 +158,9 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
                   _CompanyMembersSummaryHeader(
                     company: company,
                     onPendingTap: () {
-                      Navigator.of(context).pushNamed(
-                        AppRoutes.pendingInvitations,
-                      );
+                      Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.pendingInvitations);
                     },
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -347,9 +348,7 @@ class _ScaleUnitBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppSpacing.radiusXxl),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
       ),
       child: Row(
         children: [
@@ -374,10 +373,7 @@ class _ScaleUnitBanner extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Scale your SRE unit',
-                    style: AppTextStyles.labelLg(),
-                  ),
+                  Text('Scale your SRE unit', style: AppTextStyles.labelLg()),
                   const SizedBox(height: 2),
                   Text(
                     'Invite responders to $companyShortName',
@@ -394,6 +390,7 @@ class _ScaleUnitBanner extends StatelessWidget {
               backgroundColor: AppColors.primaryContainer,
               foregroundColor: AppColors.onPrimaryContainer,
               elevation: 0,
+              minimumSize: const Size(0, 44),
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,
                 vertical: 10,
@@ -404,8 +401,9 @@ class _ScaleUnitBanner extends StatelessWidget {
             ),
             child: Text(
               '+ Invite',
-              style: AppTextStyles.labelMd(color: AppColors.onPrimaryContainer)
-                  .copyWith(fontWeight: FontWeight.w700),
+              style: AppTextStyles.labelMd(
+                color: AppColors.onPrimaryContainer,
+              ).copyWith(fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -555,7 +553,10 @@ class _MembersMoreSheet extends StatelessWidget {
                 Icons.person_add_outlined,
                 color: AppColors.primary,
               ),
-              title: Text('Invite Member (Full Form)', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Invite Member (Full Form)',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onInviteFullScreen,
             ),
             ListTile(
@@ -563,7 +564,10 @@ class _MembersMoreSheet extends StatelessWidget {
                 Icons.mark_email_unread_outlined,
                 color: AppColors.secondary,
               ),
-              title: Text('Pending Invitations', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Pending Invitations',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onOpenPendingInvitations,
             ),
             ListTile(
@@ -571,7 +575,10 @@ class _MembersMoreSheet extends StatelessWidget {
                 Icons.layers_clear_outlined,
                 color: AppColors.tertiary,
               ),
-              title: Text('Preview Empty States', style: AppTextStyles.labelLg()),
+              title: Text(
+                'Preview Empty States',
+                style: AppTextStyles.labelLg(),
+              ),
               onTap: onPreviewEmptyStates,
             ),
           ],
@@ -607,7 +614,10 @@ class _MemberQuickActionsSheet extends StatelessWidget {
                 Icons.badge_outlined,
                 color: AppColors.primary,
               ),
-              title: Text('View Member Details', style: AppTextStyles.labelLg()),
+              title: Text(
+                'View Member Details',
+                style: AppTextStyles.labelLg(),
+              ),
               subtitle: Text(
                 member.email,
                 style: AppTextStyles.bodySm(color: AppColors.outline),

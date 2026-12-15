@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:siterelay/views/custom_navbar/projects/projects_main/widgets/open_project_action_card_widget.dart';
 import 'package:siterelay/widgets/text_fields/project_search_text_field.dart';
 
@@ -7,9 +6,9 @@ import '../../../../../constants/app_colors.dart';
 import '../../../../../constants/app_routes.dart';
 import '../../../../../constants/app_spacing.dart';
 import '../../../../../constants/app_text_styles.dart';
-import '../../../../../controllers/company_controller.dart';
-import '../../../../../controllers/project_controller.dart';
-import '../widgets/filter_and_option_sheet_widget.dart';
+import '../../../../../models/project_model.dart';
+import '../../../../../utils/lists/app_lists.dart';
+import 'widgets/filter_and_option_sheet_widget.dart';
 import 'widgets/empty_projects_match_card_project_main_screen.dart';
 import 'widgets/project_list_card.dart';
 import 'widgets/project_status_filter_row.dart';
@@ -25,15 +24,82 @@ class ProjectMainScreen extends StatefulWidget {
 }
 
 class _ProjectMainScreenState extends State<ProjectMainScreen> {
-  late final TextEditingController _searchController;
+  final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
+  final List<ProjectModel> _projects = List<ProjectModel>.from(
+    AppLists.projects,
+  );
 
-  @override
-  void initState() {
-    super.initState();
-    _searchController = TextEditingController(
-      text: context.read<ProjectController>().searchQuery,
+  String _searchQuery = '';
+  ProjectStatusFilter _statusFilter = ProjectStatusFilter.all;
+
+  List<ProjectModel> get _filteredProjects {
+    final query = _searchQuery.trim().toLowerCase();
+    return _projects.where((project) {
+      if (project.status == ProjectLifecycleStatus.archived) {
+        return false;
+      }
+
+      final matchesFilter = switch (_statusFilter) {
+        ProjectStatusFilter.all => true,
+        ProjectStatusFilter.planning =>
+          project.status == ProjectLifecycleStatus.planning,
+        ProjectStatusFilter.active =>
+          project.status == ProjectLifecycleStatus.active,
+        ProjectStatusFilter.completed =>
+          project.status == ProjectLifecycleStatus.completed,
+        ProjectStatusFilter.onHold =>
+          project.status == ProjectLifecycleStatus.onHold,
+      };
+
+      final matchesQuery =
+          query.isEmpty ||
+          project.name.toLowerCase().contains(query) ||
+          project.description.toLowerCase().contains(query) ||
+          project.leadName.toLowerCase().contains(query) ||
+          project.code.toLowerCase().contains(query);
+
+      return matchesFilter && matchesQuery;
+    }).toList();
+  }
+
+  int _countByStatus(ProjectStatusFilter filter) {
+    final visible = _projects.where(
+      (p) => p.status != ProjectLifecycleStatus.archived,
     );
+    return switch (filter) {
+      ProjectStatusFilter.all => visible.length,
+      ProjectStatusFilter.planning =>
+        visible
+            .where((p) => p.status == ProjectLifecycleStatus.planning)
+            .length,
+      ProjectStatusFilter.active =>
+        visible.where((p) => p.status == ProjectLifecycleStatus.active).length,
+      ProjectStatusFilter.completed =>
+        visible
+            .where((p) => p.status == ProjectLifecycleStatus.completed)
+            .length,
+      ProjectStatusFilter.onHold =>
+        visible.where((p) => p.status == ProjectLifecycleStatus.onHold).length,
+    };
+  }
+
+  void _resetFilters() {
+    _searchController.clear();
+    setState(() {
+      _searchQuery = '';
+      _statusFilter = ProjectStatusFilter.all;
+    });
+  }
+
+  void _archiveProject(String projectId) {
+    final index = _projects.indexWhere((p) => p.id == projectId);
+    if (index == -1) return;
+    setState(() {
+      _projects[index] = _projects[index].copyWith(
+        status: ProjectLifecycleStatus.archived,
+      );
+    });
   }
 
   @override
@@ -45,12 +111,8 @@ class _ProjectMainScreenState extends State<ProjectMainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final projectController = context.watch<ProjectController>();
-    final companyName = context.select<CompanyController, String>(
-      (c) => c.activeCompany.shortName,
-    );
-    final projects = projectController.filteredProjects;
-    final totalCount = projectController.countByStatus(ProjectStatusFilter.all);
+    final projects = _filteredProjects;
+    final totalCount = _countByStatus(ProjectStatusFilter.all);
 
     return Scaffold(
       backgroundColor: AppColors.surface,
@@ -58,18 +120,21 @@ class _ProjectMainScreenState extends State<ProjectMainScreen> {
         onPressed: () {
           Navigator.of(context).pushNamed(AppRoutes.createProject);
         },
-        child: Icon(Icons.add),
+        child: const Icon(Icons.add),
       ),
       body: SafeArea(
-        bottom: !widget.showBackButton ? false : true,
+        bottom: widget.showBackButton,
         child: Column(
           children: [
             ProjectsListHeaderMainScreen(
-              companyName: companyName,
+              companyName: 'Acme Corp',
               showBackButton: widget.showBackButton,
               onSearchIconTap: () => _searchFocusNode.requestFocus(),
-              onFilterTap: () =>
-                  openFilterAndOptionsSheet(context, _searchController),
+              onFilterTap: () => openFilterAndOptionsSheet(
+                context,
+                _searchController,
+                onResetFilters: _resetFilters,
+              ),
             ),
             Expanded(
               child: ListView(
@@ -84,25 +149,22 @@ class _ProjectMainScreenState extends State<ProjectMainScreen> {
                   ProjectSearchTextField(
                     searchController: _searchController,
                     searchFocusNode: _searchFocusNode,
-                    projectController: projectController,
+                    searchQuery: _searchQuery,
+                    onChanged: (value) => setState(() => _searchQuery = value),
+                    onClear: () => setState(() => _searchQuery = ''),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   ProjectStatusFilterRow(
-                    activeFilter: projectController.statusFilter,
-                    countForFilter: projectController.countByStatus,
-                    onFilterChanged: projectController.setStatusFilter,
+                    activeFilter: _statusFilter,
+                    countForFilter: _countByStatus,
+                    onFilterChanged: (filter) =>
+                        setState(() => _statusFilter = filter),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   if (projects.isEmpty)
                     EmptyProjectsMatchCardProjectMainScreen(
                       hasTotalProjects: totalCount > 0,
-                      onResetFilters: () {
-                        _searchController.clear();
-                        projectController.setSearchQuery('');
-                        projectController.setStatusFilter(
-                          ProjectStatusFilter.all,
-                        );
-                      },
+                      onResetFilters: _resetFilters,
                       onOpenEmptyShowcase: () {
                         Navigator.of(context).pushNamed(AppRoutes.projectEmpty);
                       },
@@ -114,14 +176,16 @@ class _ProjectMainScreenState extends State<ProjectMainScreen> {
                         child: ProjectListCard(
                           project: project,
                           onTap: () {
-                            projectController.selectProject(project.id);
                             Navigator.of(context).pushNamed(
                               AppRoutes.projectOverview,
                               arguments: project.id,
                             );
                           },
-                          onMoreTap: () =>
-                              openProjectCardActionsWidget(context, project),
+                          onMoreTap: () => openProjectCardActionsWidget(
+                            context,
+                            project,
+                            onArchiveProject: () => _archiveProject(project.id),
+                          ),
                         ),
                       ),
                     ),

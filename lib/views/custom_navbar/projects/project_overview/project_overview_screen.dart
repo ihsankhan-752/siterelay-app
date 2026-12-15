@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/empty_project_overview_widget.dart';
 import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/open_option_sheet_overview_screen.dart';
 import 'package:siterelay/views/custom_navbar/projects/project_overview/widgets/project_activity_snapshot_card_widget.dart';
@@ -8,14 +7,14 @@ import '../../../../../constants/app_colors.dart';
 import '../../../../../constants/app_routes.dart';
 import '../../../../../constants/app_spacing.dart';
 import '../../../../../constants/app_text_styles.dart';
-import '../../../../../controllers/navigation_controller.dart';
-import '../../../../../controllers/project_controller.dart';
 import '../../../../../models/project_model.dart';
+import '../../../../../utils/lists/app_lists.dart';
 import '../../../../../widgets/buttons/primary_button.dart';
 import '../../../../../widgets/buttons/secondary_button.dart';
 import '../../../../../widgets/navigation/app_top_bar.dart';
-import '../widgets/project_overview_details.dart';
-import '../widgets/project_overview_sections.dart';
+import '../../custom_navbar.dart';
+import 'widgets/project_overview_details.dart';
+import 'widgets/project_overview_sections.dart';
 
 class ProjectOverviewScreen extends StatefulWidget {
   final String? projectId;
@@ -36,20 +35,24 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
       ).pushNamed(AppRoutes.projectTasksEmpty, arguments: project.id);
       return;
     }
-    context.read<NavigationController>().setTab(2);
+    CustomNavBar.setTab(2);
     Navigator.of(context).popUntil(
       (route) => route.settings.name == AppRoutes.mainShell || route.isFirst,
     );
   }
 
+  ProjectModel? _resolveProject() {
+    if (AppLists.projects.isEmpty) return null;
+    if (widget.projectId == null) return AppLists.projects.first;
+    for (final project in AppLists.projects) {
+      if (project.id == widget.projectId) return project;
+    }
+    return AppLists.projects.first;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final controller = context.watch<ProjectController>();
-    final project =
-        (widget.projectId != null
-            ? controller.getById(widget.projectId!)
-            : null) ??
-        controller.selectedProject;
+    final project = _resolveProject();
 
     if (project == null) {
       return EmptyProjectOverviewWidget();

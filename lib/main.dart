@@ -7,7 +7,6 @@ import 'constants/app_theme.dart';
 import 'controllers/auth_controller.dart';
 import 'controllers/company_controller.dart';
 import 'controllers/dashboard_controller.dart';
-import 'controllers/navigation_controller.dart';
 import 'controllers/notification_controller.dart';
 import 'controllers/profile_controller.dart';
 import 'controllers/progress_report_controller.dart';
@@ -28,9 +27,6 @@ class SiteRelayApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<AuthController>(create: (_) => AuthController()),
-        ChangeNotifierProvider<NavigationController>(
-          create: (_) => NavigationController(),
-        ),
         ChangeNotifierProvider<DashboardController>(
           create: (_) => DashboardController(),
         ),

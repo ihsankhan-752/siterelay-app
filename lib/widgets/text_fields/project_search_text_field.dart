@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:siterelay/controllers/project_controller.dart';
 
 import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
@@ -8,12 +7,17 @@ import '../../constants/app_text_styles.dart';
 class ProjectSearchTextField extends StatelessWidget {
   final TextEditingController searchController;
   final FocusNode searchFocusNode;
-  final ProjectController projectController;
+  final String searchQuery;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onClear;
+
   const ProjectSearchTextField({
     super.key,
     required this.searchController,
     required this.searchFocusNode,
-    required this.projectController,
+    required this.searchQuery,
+    required this.onChanged,
+    required this.onClear,
   });
 
   @override
@@ -21,7 +25,7 @@ class ProjectSearchTextField extends StatelessWidget {
     return TextField(
       controller: searchController,
       focusNode: searchFocusNode,
-      onChanged: projectController.setSearchQuery,
+      onChanged: onChanged,
       style: AppTextStyles.bodyMd(),
       decoration: InputDecoration(
         hintText: 'Search projects by name, tag or manager...',
@@ -33,11 +37,11 @@ class ProjectSearchTextField extends StatelessWidget {
           size: 20,
           color: AppColors.outline,
         ),
-        suffixIcon: projectController.searchQuery.isNotEmpty
+        suffixIcon: searchQuery.isNotEmpty
             ? IconButton(
                 onPressed: () {
                   searchController.clear();
-                  projectController.setSearchQuery('');
+                  onClear();
                 },
                 icon: const Icon(
                   Icons.close,

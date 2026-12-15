@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_routes.dart';
 import '../models/project_model.dart';
-import '../views/auth/screens/login_screen.dart';
-import '../views/auth/screens/onboarding_screen.dart';
-import '../views/auth/screens/registration_screen.dart';
-import '../views/auth/screens/splash_screen.dart';
-import '../views/auth/screens/welcome_screen.dart';
+import '../views/auth/login/login_screen.dart';
+import '../views/auth/registration/registration_screen.dart';
+import '../views/intro/onboarding/onboarding_screen.dart';
+import '../views/intro/splash/splash_screen.dart';
+import '../views/intro/welcome/welcome_screen.dart';
 import '../views/companies/screens/company_empty_states_screen.dart';
 import '../views/companies/screens/company_members_screen.dart';
 import '../views/companies/screens/company_overview_screen.dart';
-import '../views/companies/screens/company_selector_screen.dart';
+import '../views/companies/company_selector/company_selector_screen.dart';
 import '../views/companies/screens/create_company_screen.dart';
 import '../views/companies/screens/edit_company_screen.dart';
 import '../views/companies/screens/invite_member_screen.dart';
@@ -32,11 +32,11 @@ import '../views/custom_navbar/projects/create_project/create_project_screen.dar
 import '../views/custom_navbar/projects/project_members/add_project_member_screen.dart';
 import '../views/custom_navbar/projects/project_overview/project_overview_screen.dart';
 import '../views/custom_navbar/projects/projects_main/projects_main_screen.dart';
-import '../views/custom_navbar/projects/screens/edit_project_screen.dart';
-import '../views/custom_navbar/projects/screens/project_access_restricted_screen.dart';
-import '../views/custom_navbar/projects/screens/project_empty_screen.dart';
-import '../views/custom_navbar/projects/screens/project_member_details_screen.dart';
-import '../views/custom_navbar/projects/screens/project_members_screen.dart';
+import '../views/custom_navbar/projects/edit_project/edit_project_screen.dart';
+import '../views/custom_navbar/projects/project_access_restricted/project_access_restricted_screen.dart';
+import '../views/custom_navbar/projects/project_empty/project_empty_screen.dart';
+import '../views/custom_navbar/projects/project_member_details/project_member_details_screen.dart';
+import '../views/custom_navbar/projects/project_members/project_members_screen.dart';
 import '../views/custom_navbar/tasks/screens/all_tasks_screen.dart';
 import '../views/custom_navbar/tasks/screens/assign_task_screen.dart';
 import '../views/custom_navbar/tasks/screens/create_task_screen.dart';
@@ -80,7 +80,9 @@ class AppRouter {
         return _buildRoute(const RegistrationScreen());
 
       case AppRoutes.mainShell:
-        return _buildRoute(const CustomNavBar());
+        return _buildRoute(
+          CustomNavBar(initialIndex: (settings.arguments as int?) ?? 0),
+        );
 
       case AppRoutes.notifications:
         return _buildRoute(const NotificationsScreen());

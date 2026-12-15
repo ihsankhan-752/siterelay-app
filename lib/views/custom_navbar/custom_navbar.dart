@@ -1,124 +1,103 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:siterelay/views/custom_navbar/profile/screens/user_profile_screen.dart';
-import 'package:siterelay/views/custom_navbar/projects/projects_main/projects_main_screen.dart';
-import 'package:siterelay/views/custom_navbar/tasks/screens/all_tasks_screen.dart';
 
 import '../../constants/app_colors.dart';
-import '../../constants/app_spacing.dart';
-import '../../constants/app_text_styles.dart';
-import '../../controllers/navigation_controller.dart';
-import 'dashboard/screens/home_dashboard_screen.dart';
+import 'dashboard/home_dashboard/home_dashboard_screen.dart';
+import 'profile/screens/user_profile_screen.dart';
+import 'projects/projects_main/projects_main_screen.dart';
+import 'tasks/screens/all_tasks_screen.dart';
+import 'widgets/bottom_nav_item.dart';
 
-class CustomNavBar extends StatelessWidget {
-  const CustomNavBar({super.key});
+class CustomNavBar extends StatefulWidget {
+  final int initialIndex;
+
+  const CustomNavBar({super.key, this.initialIndex = 0});
+
+  static final ValueNotifier<int> selectedTabIndex = ValueNotifier<int>(0);
+
+  static void setTab(int index) {
+    if (index < 0 || index > 3) return;
+    selectedTabIndex.value = index;
+  }
 
   @override
-  Widget build(BuildContext context) {
-    final currentIndex = context.select<NavigationController, int>(
-      (controller) => controller.currentIndex,
-    );
-    final navController = context.read<NavigationController>();
-
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      body: IndexedStack(
-        index: currentIndex,
-        children: const [
-          HomeDashboardScreen(),
-          ProjectMainScreen(),
-          AllTasksScreen(),
-          UserProfileScreen(),
-        ],
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface.withValues(alpha: 0.96),
-          border: Border(
-            top: BorderSide(color: AppColors.white.withValues(alpha: 0.05)),
-          ),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 64,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _BottomNavItem(
-                  icon: Icons.dashboard_outlined,
-                  activeIcon: Icons.dashboard,
-                  label: 'Home',
-                  isActive: currentIndex == 0,
-                  onTap: () => navController.setTab(0),
-                ),
-                _BottomNavItem(
-                  icon: Icons.folder_outlined,
-                  activeIcon: Icons.folder,
-                  label: 'Projects',
-                  isActive: currentIndex == 1,
-                  onTap: () => navController.setTab(1),
-                ),
-                _BottomNavItem(
-                  icon: Icons.task_alt_outlined,
-                  activeIcon: Icons.task_alt,
-                  label: 'Tasks',
-                  isActive: currentIndex == 2,
-                  onTap: () => navController.setTab(2),
-                ),
-                _BottomNavItem(
-                  icon: Icons.account_circle_outlined,
-                  activeIcon: Icons.account_circle,
-                  label: 'Profile',
-                  isActive: currentIndex == 3,
-                  onTap: () => navController.setTab(3),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  State<CustomNavBar> createState() => _CustomNavBarState();
 }
 
-class _BottomNavItem extends StatelessWidget {
-  final IconData icon;
-  final IconData activeIcon;
-  final String label;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  const _BottomNavItem({
-    required this.icon,
-    required this.activeIcon,
-    required this.label,
-    required this.isActive,
-    required this.onTap,
-  });
+class _CustomNavBarState extends State<CustomNavBar> {
+  @override
+  void initState() {
+    super.initState();
+    CustomNavBar.selectedTabIndex.value = widget.initialIndex;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final color = isActive ? AppColors.primary : AppColors.onSurfaceVariant;
-    return InkWell(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: 64, minHeight: 48),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(isActive ? activeIcon : icon, size: 24, color: color),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              style: AppTextStyles.labelSm(color: color).copyWith(
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
+    return ValueListenableBuilder<int>(
+      valueListenable: CustomNavBar.selectedTabIndex,
+      builder: (context, currentIndex, _) {
+        return Scaffold(
+          backgroundColor: AppColors.surface,
+          body: IndexedStack(
+            index: currentIndex,
+            children: [
+              HomeDashboardScreen(
+                onViewAllTasksTap: () => CustomNavBar.setTab(2),
+                onViewAllProjectsTap: () => CustomNavBar.setTab(1),
+              ),
+              const ProjectMainScreen(),
+              const AllTasksScreen(),
+              const UserProfileScreen(),
+            ],
+          ),
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              color: AppColors.surface.withValues(alpha: 0.96),
+              border: Border(
+                top: BorderSide(color: AppColors.white.withValues(alpha: 0.05)),
               ),
             ),
-          ],
-        ),
-      ),
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: 64,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    BottomNavItem(
+                      icon: Icons.dashboard_outlined,
+                      activeIcon: Icons.dashboard,
+                      label: 'Home',
+                      isActive: currentIndex == 0,
+                      onTap: () => CustomNavBar.setTab(0),
+                    ),
+                    BottomNavItem(
+                      icon: Icons.folder_outlined,
+                      activeIcon: Icons.folder,
+                      label: 'Projects',
+                      isActive: currentIndex == 1,
+                      onTap: () => CustomNavBar.setTab(1),
+                    ),
+                    BottomNavItem(
+                      icon: Icons.task_alt_outlined,
+                      activeIcon: Icons.task_alt,
+                      label: 'Tasks',
+                      isActive: currentIndex == 2,
+                      onTap: () => CustomNavBar.setTab(2),
+                    ),
+                    BottomNavItem(
+                      icon: Icons.account_circle_outlined,
+                      activeIcon: Icons.account_circle,
+                      label: 'Profile',
+                      isActive: currentIndex == 3,
+                      onTap: () => CustomNavBar.setTab(3),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

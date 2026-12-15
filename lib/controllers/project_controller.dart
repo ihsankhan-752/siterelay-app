@@ -3,11 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../models/project_model.dart';
 import '../services/mock_project_service.dart';
 
-/// Filter options shown in Projects List matching `siterelay_projects_list`.
-enum ProjectStatusFilter { all, planning, active, completed, onHold }
-
-/// Filter chips shown on `siterelay_project_members`.
-enum ProjectMemberRoleFilter { all, managers, workers, clients }
+export '../models/project_model.dart'
+    show ProjectMemberRoleFilter, ProjectStatusFilter;
 
 /// Frontend-only state controller for Module 4 Project Management.
 class ProjectController extends ChangeNotifier {

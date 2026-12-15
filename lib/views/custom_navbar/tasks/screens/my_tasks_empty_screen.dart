@@ -6,11 +6,11 @@ import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
 import '../../../../controllers/company_controller.dart';
-import '../../../../controllers/navigation_controller.dart';
 import '../../../../controllers/project_controller.dart';
 import '../../../../controllers/task_controller.dart';
 import '../../../../models/task_model.dart';
 import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../custom_navbar.dart';
 import '../widgets/tasks_empty_widgets.dart';
 
 class MyTasksEmptyScreen extends StatelessWidget {
@@ -42,7 +42,7 @@ class MyTasksEmptyScreen extends StatelessWidget {
                     MyTasksEmptyHeroCard(
                       companyName: companyShortName,
                       onExploreProjects: () {
-                        context.read<NavigationController>().setTab(1);
+                        CustomNavBar.setTab(1);
                         Navigator.of(context).popUntil(
                           (route) =>
                               route.settings.name == AppRoutes.mainShell ||
@@ -53,7 +53,7 @@ class MyTasksEmptyScreen extends StatelessWidget {
                         final taskCtrl = context.read<TaskController>();
                         taskCtrl.resetFilters();
                         taskCtrl.setStatusFilter(TaskStatus.completed);
-                        context.read<NavigationController>().setTab(2);
+                        CustomNavBar.setTab(2);
                         Navigator.of(context).popUntil(
                           (route) =>
                               route.settings.name == AppRoutes.mainShell ||

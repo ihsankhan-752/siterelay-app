@@ -1,6 +1,12 @@
 /// Lifecycle state for a SiteRelay project workspace.
 enum ProjectLifecycleStatus { planning, active, completed, onHold, archived }
 
+/// Filter options shown in Projects List matching `siterelay_projects_list`.
+enum ProjectStatusFilter { all, planning, active, completed, onHold }
+
+/// Filter chips shown on `siterelay_project_members`.
+enum ProjectMemberRoleFilter { all, managers, workers, clients }
+
 /// Project-scoped member role displayed in Project Overview & Batch 2.
 enum ProjectMemberRole { admin, worker, client }
 
