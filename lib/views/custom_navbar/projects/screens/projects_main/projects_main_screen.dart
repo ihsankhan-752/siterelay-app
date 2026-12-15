@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:siterelay/views/custom_navbar/projects/screens/projects_main/widgets/open_project_action_card_widget.dart';
 import 'package:siterelay/widgets/text_fields/project_search_text_field.dart';
 
-import '../../../../constants/app_colors.dart';
-import '../../../../constants/app_routes.dart';
-import '../../../../constants/app_spacing.dart';
-import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/company_controller.dart';
-import '../../../../controllers/project_controller.dart';
-import '../../../../models/project_model.dart';
-import '../widgets/empty_projects_match_card_project_main_screen.dart';
-import '../widgets/filter_and_option_sheet_widget.dart';
-import '../widgets/project_card_actions_sheet_widget.dart';
-import '../widgets/project_list_card.dart';
-import '../widgets/project_status_filter_row.dart';
-import '../widgets/projects_list_header_main_screen.dart';
+import '../../../../../constants/app_colors.dart';
+import '../../../../../constants/app_routes.dart';
+import '../../../../../constants/app_spacing.dart';
+import '../../../../../constants/app_text_styles.dart';
+import '../../../../../controllers/company_controller.dart';
+import '../../../../../controllers/project_controller.dart';
+import '../../widgets/filter_and_option_sheet_widget.dart';
+import 'widgets/empty_projects_match_card_project_main_screen.dart';
+import 'widgets/project_list_card.dart';
+import 'widgets/project_status_filter_row.dart';
+import 'widgets/projects_list_header_main_screen.dart';
 
 class ProjectMainScreen extends StatefulWidget {
   final bool showBackButton;
@@ -42,43 +41,6 @@ class _ProjectMainScreenState extends State<ProjectMainScreen> {
     _searchController.dispose();
     _searchFocusNode.dispose();
     super.dispose();
-  }
-
-  void _openProjectCardActions(BuildContext context, ProjectModel project) {
-    final controller = context.read<ProjectController>();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.surfaceContainer,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppSpacing.radiusXxl),
-        ),
-      ),
-      builder: (sheetContext) => ProjectCardActionsSheetWidget(
-        project: project,
-        onViewOverview: () {
-          Navigator.of(sheetContext).pop();
-          controller.selectProject(project.id);
-          Navigator.of(
-            context,
-          ).pushNamed(AppRoutes.projectOverview, arguments: project.id);
-        },
-        onEditProject: () {
-          Navigator.of(sheetContext).pop();
-          controller.selectProject(project.id);
-          Navigator.of(
-            context,
-          ).pushNamed(AppRoutes.editProject, arguments: project.id);
-        },
-        onArchiveProject: () {
-          Navigator.of(sheetContext).pop();
-          controller.archiveProject(project.id);
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text('${project.name} archived')));
-        },
-      ),
-    );
   }
 
   @override
@@ -159,7 +121,7 @@ class _ProjectMainScreenState extends State<ProjectMainScreen> {
                             );
                           },
                           onMoreTap: () =>
-                              _openProjectCardActions(context, project),
+                              openProjectCardActionsWidget(context, project),
                         ),
                       ),
                     ),

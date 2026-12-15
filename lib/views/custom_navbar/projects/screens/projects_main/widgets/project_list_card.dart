@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../constants/app_colors.dart';
-import '../../../../constants/app_spacing.dart';
-import '../../../../constants/app_text_styles.dart';
-import '../../../../models/project_model.dart';
-import '../../../../widgets/avatars/stacked_avatar_group.dart';
+import '../../../../../../constants/app_colors.dart';
+import '../../../../../../constants/app_spacing.dart';
+import '../../../../../../constants/app_text_styles.dart';
+import '../../../../../../models/project_model.dart';
+import '../../../../../../widgets/avatars/stacked_avatar_group.dart';
 
 class ProjectListCard extends StatelessWidget {
   final ProjectModel project;

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/empty_project_overview_widget.dart';
+import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/open_option_sheet_overview_screen.dart';
 import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/project_activity_snapshot_card_widget.dart';
-import 'package:siterelay/views/custom_navbar/projects/screens/project_overview/widgets/project_overview_more_sheet_widget.dart';
 
 import '../../../../../constants/app_colors.dart';
 import '../../../../../constants/app_routes.dart';
@@ -28,52 +29,6 @@ class ProjectOverviewScreen extends StatefulWidget {
 class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
   int _activeTab = 0;
 
-  void _openOptionsSheet(BuildContext context, ProjectModel project) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.surfaceContainer,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppSpacing.radiusXxl),
-        ),
-      ),
-      builder: (sheetContext) => ProjectOverviewMoreSheetWidget(
-        onEdit: () {
-          Navigator.of(sheetContext).pop();
-          Navigator.of(
-            context,
-          ).pushNamed(AppRoutes.editProject, arguments: project.id);
-        },
-        onCreateNew: () {
-          Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(AppRoutes.createProject);
-        },
-        onPreviewEmpty: () {
-          Navigator.of(sheetContext).pop();
-          Navigator.of(context).pushNamed(AppRoutes.projectEmpty);
-        },
-        onPreviewRestricted: () {
-          Navigator.of(sheetContext).pop();
-          Navigator.of(
-            context,
-          ).pushNamed(AppRoutes.projectAccessRestricted, arguments: project.id);
-        },
-        onPreviewTasksEmpty: () {
-          Navigator.of(sheetContext).pop();
-          Navigator.of(
-            context,
-          ).pushNamed(AppRoutes.projectTasksEmpty, arguments: project.id);
-        },
-        onOpenProgressReports: () {
-          Navigator.of(sheetContext).pop();
-          Navigator.of(
-            context,
-          ).pushNamed(AppRoutes.progressReports, arguments: project.id);
-        },
-      ),
-    );
-  }
-
   void _goToTasksTab(BuildContext context, ProjectModel project) {
     if (project.totalTasks == 0) {
       Navigator.of(
@@ -97,43 +52,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
         controller.selectedProject;
 
     if (project == null) {
-      return Scaffold(
-        backgroundColor: AppColors.surface,
-        body: SafeArea(
-          child: Column(
-            children: [
-              const AppTopBar(title: 'Project Overview', showBackButton: true),
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'No project selected',
-                        style: AppTextStyles.headlineSm(),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(
-                            context,
-                          ).pushReplacementNamed(AppRoutes.projectEmpty);
-                        },
-                        child: Text(
-                          'Open Empty State Guide',
-                          style: AppTextStyles.labelLg(
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+      return EmptyProjectOverviewWidget();
     }
 
     return Scaffold(
@@ -144,7 +63,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen> {
             AppTopBar(
               title: 'Project Overview',
               showBackButton: true,
-              onMoreTap: () => _openOptionsSheet(context, project),
+              onMoreTap: () => openOptionsSheetOverviewScreen(context, project),
             ),
             Expanded(
               child: SingleChildScrollView(
