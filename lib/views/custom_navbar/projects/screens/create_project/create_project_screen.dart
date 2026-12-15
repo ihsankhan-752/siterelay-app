@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../constants/app_colors.dart';
-import '../../../../constants/app_routes.dart';
-import '../../../../constants/app_spacing.dart';
-import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/auth_controller.dart';
-import '../../../../controllers/project_controller.dart';
-import '../../../../utils/validators.dart';
-import '../../../../widgets/buttons/primary_button.dart';
-import '../../../../widgets/buttons/secondary_button.dart';
-import '../../../../widgets/navigation/app_top_bar.dart';
-import '../../../../widgets/text_fields/app_text_field.dart';
-import '../widgets/create_project_dropzone_widget.dart';
-import '../widgets/project_form_fields.dart';
+import '../../../../../constants/app_colors.dart';
+import '../../../../../constants/app_routes.dart';
+import '../../../../../constants/app_spacing.dart';
+import '../../../../../constants/app_text_styles.dart';
+import '../../../../../controllers/auth_controller.dart';
+import '../../../../../controllers/project_controller.dart';
+import '../../../../../utils/validators.dart';
+import '../../../../../widgets/buttons/primary_button.dart';
+import '../../../../../widgets/buttons/secondary_button.dart';
+import '../../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../../widgets/text_fields/app_text_field.dart';
+import '../../widgets/project_form_fields.dart';
+import 'widgets/create_project_dropzone_widget.dart';
 
 class CreateProjectScreen extends StatefulWidget {
   const CreateProjectScreen({super.key});

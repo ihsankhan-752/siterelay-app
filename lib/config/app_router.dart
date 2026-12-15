@@ -29,7 +29,7 @@ import '../views/custom_navbar/profile/screens/personal_information_screen.dart'
 import '../views/custom_navbar/profile/screens/security_settings_screen.dart';
 import '../views/custom_navbar/profile/screens/user_profile_screen.dart';
 import '../views/custom_navbar/projects/screens/add_project_member_screen.dart';
-import '../views/custom_navbar/projects/screens/create_project_screen.dart';
+import '../views/custom_navbar/projects/screens/create_project/create_project_screen.dart';
 import '../views/custom_navbar/projects/screens/edit_project_screen.dart';
 import '../views/custom_navbar/projects/screens/project_access_restricted_screen.dart';
 import '../views/custom_navbar/projects/screens/project_empty_screen.dart';
