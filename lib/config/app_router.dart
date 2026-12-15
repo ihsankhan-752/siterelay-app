@@ -35,7 +35,7 @@ import '../views/custom_navbar/projects/screens/project_access_restricted_screen
 import '../views/custom_navbar/projects/screens/project_empty_screen.dart';
 import '../views/custom_navbar/projects/screens/project_member_details_screen.dart';
 import '../views/custom_navbar/projects/screens/project_members_screen.dart';
-import '../views/custom_navbar/projects/screens/project_overview_screen.dart';
+import '../views/custom_navbar/projects/screens/project_overview/project_overview_screen.dart';
 import '../views/custom_navbar/projects/screens/projects_main_screen.dart';
 import '../views/custom_navbar/tasks/screens/all_tasks_screen.dart';
 import '../views/custom_navbar/tasks/screens/assign_task_screen.dart';
