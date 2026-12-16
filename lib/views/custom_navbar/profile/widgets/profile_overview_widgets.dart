@@ -235,7 +235,7 @@ class ProfileMetricsGrid extends StatelessWidget {
       mainAxisSpacing: AppSpacing.sm,
       childAspectRatio: 1.55,
       children: [
-        _ProfileMetricTile(
+        ProfileMetricTile(
           label: 'COMPANIES',
           icon: Icons.domain,
           iconColor: AppColors.primary,
@@ -243,7 +243,7 @@ class ProfileMetricsGrid extends StatelessWidget {
           unit: 'joined',
           valueColor: AppColors.onSurface,
         ),
-        _ProfileMetricTile(
+        ProfileMetricTile(
           label: 'PROJECTS',
           icon: Icons.folder_outlined,
           iconColor: AppColors.primary,
@@ -251,7 +251,7 @@ class ProfileMetricsGrid extends StatelessWidget {
           unit: 'active',
           valueColor: AppColors.onSurface,
         ),
-        _ProfileMetricTile(
+        ProfileMetricTile(
           label: 'TASKS',
           icon: Icons.pending_actions_outlined,
           iconColor: AppColors.secondary,
@@ -259,7 +259,7 @@ class ProfileMetricsGrid extends StatelessWidget {
           unit: 'assigned',
           valueColor: AppColors.secondary,
         ),
-        _ProfileMetricTile(
+        ProfileMetricTile(
           label: 'COMPLETED',
           icon: Icons.task_alt,
           iconColor: AppColors.tertiary,
@@ -272,7 +272,7 @@ class ProfileMetricsGrid extends StatelessWidget {
   }
 }
 
-class _ProfileMetricTile extends StatelessWidget {
+class ProfileMetricTile extends StatelessWidget {
   final String label;
   final IconData icon;
   final Color iconColor;
@@ -280,7 +280,8 @@ class _ProfileMetricTile extends StatelessWidget {
   final String unit;
   final Color valueColor;
 
-  const _ProfileMetricTile({
+  const ProfileMetricTile({
+    super.key,
     required this.label,
     required this.icon,
     required this.iconColor,

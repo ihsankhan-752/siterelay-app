@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/auth_controller.dart';
-import '../../../../controllers/company_controller.dart';
-import '../../../../controllers/profile_controller.dart';
+import '../../../../utils/lists/app_lists.dart';
 
 class PasswordStrengthCard extends StatelessWidget {
   final String password;
@@ -410,6 +407,17 @@ class DeactivationConsequenceTile extends StatelessWidget {
   }
 }
 
+void showLogoutConfirmationSheet(BuildContext context) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.transparent,
+    builder: (sheetContext) => LogoutConfirmationSheet(
+      onDismiss: () => Navigator.of(sheetContext).pop(),
+    ),
+  );
+}
+
 /// Logout confirmation modal sheet matching `siterelay_logout_confirmation`.
 class LogoutConfirmationSheet extends StatefulWidget {
   final VoidCallback? onDismiss;
@@ -428,7 +436,6 @@ class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
     setState(() => _isSigningOut = true);
     await Future<void>.delayed(const Duration(milliseconds: 550));
     if (!mounted) return;
-    context.read<AuthController>().signOut();
     Navigator.of(
       context,
     ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
@@ -436,10 +443,10 @@ class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = context.watch<ProfileController>().profile;
-    final companyShort = context.select<CompanyController, String>(
-      (c) => c.activeCompany.shortName,
-    );
+    final profile = AppLists.userProfile;
+    final companyShort = AppLists.companies.isNotEmpty
+        ? AppLists.companies.first.shortName
+        : 'Acme Corp';
 
     return Container(
       decoration: const BoxDecoration(

@@ -4,58 +4,59 @@ import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/app_text_styles.dart';
 
-class SearchTextFieldAddProjectMember extends StatefulWidget {
-  String searchQuery;
+class SearchTextFieldAddProjectMember extends StatelessWidget {
+  final String searchQuery;
   final TextEditingController searchController;
-  SearchTextFieldAddProjectMember({
+  final ValueChanged<String> onChanged;
+  final VoidCallback onClear;
+
+  const SearchTextFieldAddProjectMember({
     super.key,
     required this.searchQuery,
     required this.searchController,
+    required this.onChanged,
+    required this.onClear,
   });
 
   @override
-  State<SearchTextFieldAddProjectMember> createState() =>
-      _SearchTextFieldAddProjectMemberState();
-}
-
-class _SearchTextFieldAddProjectMemberState
-    extends State<SearchTextFieldAddProjectMember> {
-  @override
   Widget build(BuildContext context) {
     return TextField(
-      controller: widget.searchController,
-      onChanged: (value) => setState(() => widget.searchQuery = value),
+      controller: searchController,
+      onChanged: onChanged,
       style: AppTextStyles.bodyMd(),
       decoration: InputDecoration(
-        hintText: 'Search company members by name or email...',
-        hintStyle: AppTextStyles.bodyMd(color: AppColors.outline),
-        filled: true,
-        fillColor: AppColors.surfaceContainer,
+        hintText: 'Filter members by name or email...',
+        hintStyle: AppTextStyles.bodyMd(color: AppColors.onSurfaceVariant),
         prefixIcon: const Icon(
           Icons.search,
+          color: AppColors.onSurfaceVariant,
           size: 20,
-          color: AppColors.outline,
         ),
-        suffixIcon: widget.searchQuery.isNotEmpty
+        suffixIcon: searchQuery.isNotEmpty
             ? IconButton(
-                onPressed: () {
-                  widget.searchController.clear();
-                  setState(() => widget.searchQuery = '');
-                },
+                onPressed: onClear,
                 icon: const Icon(
                   Icons.close,
+                  color: AppColors.onSurfaceVariant,
                   size: 18,
-                  color: AppColors.outline,
                 ),
               )
             : null,
+        filled: true,
+        fillColor: AppColors.surfaceContainerLowest,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
-          vertical: 14,
+          vertical: AppSpacing.sm + 4,
         ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-          borderSide: BorderSide.none,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          borderSide: BorderSide(
+            color: AppColors.outlineVariant.withValues(alpha: 0.25),
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          borderSide: const BorderSide(color: AppColors.primary),
         ),
       ),
     );

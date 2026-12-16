@@ -51,27 +51,27 @@ class TaskMarkdownEditor extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _ToolbarIconButton(
+          MarkdownToolbarIconButton(
             icon: Icons.format_bold,
             tooltip: 'Bold',
             onTap: () => _insertMarkdown('**bold**'),
           ),
-          _ToolbarIconButton(
+          MarkdownToolbarIconButton(
             icon: Icons.format_italic,
             tooltip: 'Italic',
             onTap: () => _insertMarkdown('_italic_'),
           ),
-          _ToolbarIconButton(
+          MarkdownToolbarIconButton(
             icon: Icons.code,
             tooltip: 'Inline code',
             onTap: () => _insertMarkdown('`code`'),
           ),
-          _ToolbarIconButton(
+          MarkdownToolbarIconButton(
             icon: Icons.format_list_bulleted,
             tooltip: 'List',
             onTap: () => _insertMarkdown('\n- '),
           ),
-          _ToolbarIconButton(
+          MarkdownToolbarIconButton(
             icon: Icons.terminal,
             tooltip: 'Snippet',
             onTap: () => _insertMarkdown('\n```\n\n```'),
@@ -144,33 +144,6 @@ class TaskMarkdownEditor extends StatelessWidget {
         const SizedBox(height: 6),
         if (toolbarOnTop) ...[toolbar, field] else ...[field, toolbar],
       ],
-    );
-  }
-}
-
-class _ToolbarIconButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-
-  const _ToolbarIconButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusDefault),
-        child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: Icon(icon, size: 17, color: AppColors.onSurfaceVariant),
-        ),
-      ),
     );
   }
 }
@@ -405,6 +378,34 @@ class TaskGovernancePolicyCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class MarkdownToolbarIconButton extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  const MarkdownToolbarIconButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusDefault),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Icon(icon, size: 17, color: AppColors.onSurfaceVariant),
+        ),
       ),
     );
   }

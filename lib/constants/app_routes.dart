@@ -8,7 +8,6 @@ abstract final class AppRoutes {
   static const String mainShell = '/home';
   static const String notifications = '/notifications';
   static const String notificationsEmpty = '/notifications/empty';
-  static const String notificationDetails = '/notifications/details';
   static const String notificationPreferences = '/notifications/preferences';
   static const String companySelector = '/companies/selector';
   static const String companyOverview = '/companies/overview';

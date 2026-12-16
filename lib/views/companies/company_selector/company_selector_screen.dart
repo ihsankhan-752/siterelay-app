@@ -50,6 +50,28 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
     super.dispose();
   }
 
+  void _onSearchChanged(String value) {
+    setState(() => _searchQuery = value);
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() => _searchQuery = '');
+  }
+
+  void _selectCompany(CompanyModel company) {
+    setState(() => _activeCompanyId = company.id);
+    Navigator.of(context).pushReplacementNamed(AppRoutes.companyOverview);
+  }
+
+  void _openCreateCompany() {
+    Navigator.of(context).pushNamed(AppRoutes.createCompany);
+  }
+
+  void _dismissSelector() {
+    Navigator.of(context).maybePop();
+  }
+
   void _acceptIncomingInvite(CompanyInviteModel invite) {
     final newCompany = CompanyModel(
       id: 'comp-${invite.id}',
@@ -89,17 +111,6 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(const SnackBar(content: Text('Invitation declined.')));
-  }
-
-  Future<void> _openJoinInviteDialog(BuildContext context) async {
-    final code = await showDialog<String>(
-      context: context,
-      builder: (_) => const JoinInviteCodeDialog(),
-    );
-    if (!context.mounted || code == null) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Invite code "$code" verified (mock mode).')),
-    );
   }
 
   @override
@@ -169,7 +180,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                             shape: const CircleBorder(),
                             child: InkWell(
                               customBorder: const CircleBorder(),
-                              onTap: () => Navigator.of(context).maybePop(),
+                              onTap: _dismissSelector,
                               child: const SizedBox(
                                 width: 36,
                                 height: 36,
@@ -186,8 +197,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                       const SizedBox(height: AppSpacing.lg),
                       TextField(
                         controller: _searchController,
-                        onChanged: (value) =>
-                            setState(() => _searchQuery = value),
+                        onChanged: _onSearchChanged,
                         style: AppTextStyles.bodyMd(),
                         decoration: InputDecoration(
                           hintText: 'Search companies or organizations...',
@@ -200,10 +210,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                           ),
                           suffixIcon: _searchController.text.isNotEmpty
                               ? IconButton(
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    setState(() => _searchQuery = '');
-                                  },
+                                  onPressed: _clearSearch,
                                   icon: const Icon(
                                     Icons.cancel,
                                     size: 18,
@@ -264,12 +271,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                             child: CompanySelectorTile(
                               company: company,
                               isSelected: company.id == _activeCompanyId,
-                              onTap: () {
-                                setState(() => _activeCompanyId = company.id);
-                                Navigator.of(context).pushReplacementNamed(
-                                  AppRoutes.companyOverview,
-                                );
-                              },
+                              onTap: () => _selectCompany(company),
                             ),
                           ),
                         ),
@@ -278,11 +280,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                         title: 'Create New Company',
                         leadingIcon: Icons.add_circle_outline,
                         height: AppSpacing.inputHeight,
-                        onPressed: () {
-                          Navigator.of(
-                            context,
-                          ).pushNamed(AppRoutes.createCompany);
-                        },
+                        onPressed: _openCreateCompany,
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       SecondaryButton(
@@ -294,7 +292,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                         ),
                         backgroundColor: AppColors.surfaceContainerLow,
                         foregroundColor: AppColors.onSurface,
-                        onPressed: () => _openJoinInviteDialog(context),
+                        onPressed: () => showJoinInviteCodeDialog(context),
                       ),
                     ],
                   ),

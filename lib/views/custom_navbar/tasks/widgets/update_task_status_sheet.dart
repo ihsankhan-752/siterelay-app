@@ -1,23 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/task_controller.dart';
 import '../../../../models/task_model.dart';
 import '../../../../widgets/badges/telemetry_status_pill.dart';
 import '../../../../widgets/buttons/primary_button.dart';
 import '../../../../widgets/buttons/secondary_button.dart';
 
+void showUpdateTaskStatusModal(
+  BuildContext context,
+  TaskModel task, {
+  required ValueChanged<TaskStatus> onStatusChanged,
+}) {
+  final messenger = ScaffoldMessenger.of(context);
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppSpacing.radiusXxl),
+      ),
+    ),
+    builder: (sheetContext) => SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.screenMargin,
+          AppSpacing.lg,
+          AppSpacing.screenMargin,
+          AppSpacing.lg + MediaQuery.of(sheetContext).viewInsets.bottom,
+        ),
+        child: UpdateTaskStatusSheet(
+          task: task,
+          onStatusChanged: onStatusChanged,
+          onSaved: () {
+            Navigator.of(sheetContext).pop();
+            messenger
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(content: Text('${task.code} status updated')),
+              );
+          },
+        ),
+      ),
+    ),
+  );
+}
+
 class UpdateTaskStatusSheet extends StatefulWidget {
   final TaskModel task;
   final VoidCallback onSaved;
+  final ValueChanged<TaskStatus>? onStatusChanged;
 
   const UpdateTaskStatusSheet({
     super.key,
     required this.task,
     required this.onSaved,
+    this.onStatusChanged,
   });
 
   @override
@@ -40,6 +80,10 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
     super.dispose();
   }
 
+  void _selectStatus(TaskStatus status) {
+    setState(() => _selectedStatus = status);
+  }
+
   void _insertSnippet(String text) {
     final current = _noteController.text;
     final next = current.isEmpty ? '$text: ' : '$current • $text';
@@ -47,6 +91,15 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
       _noteController.text = next;
       _noteController.selection = TextSelection.collapsed(offset: next.length);
     });
+  }
+
+  void _handleSave() {
+    widget.onStatusChanged?.call(_selectedStatus);
+    widget.onSaved();
+  }
+
+  void _handleCancel() {
+    Navigator.of(context).pop();
   }
 
   @override
@@ -254,7 +307,7 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
               borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
               child: InkWell(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                onTap: () => setState(() => _selectedStatus = entry.$1),
+                onTap: () => _selectStatus(entry.$1),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   child: Row(
@@ -390,17 +443,17 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _QuickNoteTag(
+                    QuickNoteTag(
                       label: '+ QA Verified',
                       onTap: () => _insertSnippet('QA Passed'),
                     ),
                     const SizedBox(width: 6),
-                    _QuickNoteTag(
+                    QuickNoteTag(
                       label: '+ Cluster Block',
                       onTap: () => _insertSnippet('Blocked by cluster'),
                     ),
                     const SizedBox(width: 6),
-                    _QuickNoteTag(
+                    QuickNoteTag(
                       label: '+ Ready Staging',
                       onTap: () => _insertSnippet('Ready for Staging'),
                     ),
@@ -437,14 +490,7 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
           title: 'Save Changes',
           leadingIcon: Icons.check,
           height: AppSpacing.inputHeight,
-          onPressed: () {
-            context.read<TaskController>().updateStatus(
-              widget.task.id,
-              _selectedStatus,
-              note: _noteController.text,
-            );
-            widget.onSaved();
-          },
+          onPressed: _handleSave,
         ),
         const SizedBox(height: AppSpacing.xs + 2),
         SecondaryButton(
@@ -452,18 +498,18 @@ class _UpdateTaskStatusSheetState extends State<UpdateTaskStatusSheet> {
           backgroundColor: AppColors.surfaceContainerLow,
           foregroundColor: AppColors.onSurfaceVariant,
           height: 44,
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: _handleCancel,
         ),
       ],
     );
   }
 }
 
-class _QuickNoteTag extends StatelessWidget {
+class QuickNoteTag extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _QuickNoteTag({required this.label, required this.onTap});
+  const QuickNoteTag({super.key, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

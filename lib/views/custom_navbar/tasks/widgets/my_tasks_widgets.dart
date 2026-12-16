@@ -4,6 +4,8 @@ import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
 import '../../../../models/task_model.dart';
+import '../../../../utils/lists/app_lists.dart';
+import 'my_tasks_summary_tile.dart';
 
 class MyTasksProfileBanner extends StatelessWidget {
   final String userName;
@@ -99,6 +101,7 @@ class MyTasksProfileBanner extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.surfaceContainer,
               foregroundColor: AppColors.primary,
+              minimumSize: const Size(0, 44),
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               shape: RoundedRectangleBorder(
@@ -139,7 +142,7 @@ class MyTasksSummaryGrid extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _MyTasksSummaryTile(
+              child: MyTasksSummaryTile(
                 title: 'Assigned',
                 count: assignedCount,
                 subtitle: 'Active assignments',
@@ -151,7 +154,7 @@ class MyTasksSummaryGrid extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
-              child: _MyTasksSummaryTile(
+              child: MyTasksSummaryTile(
                 title: 'In Progress',
                 count: inProgressCount,
                 subtitle: 'Active execution',
@@ -168,7 +171,7 @@ class MyTasksSummaryGrid extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _MyTasksSummaryTile(
+              child: MyTasksSummaryTile(
                 title: 'Due Soon',
                 count: dueSoonCount,
                 subtitle: 'Urgent turnaround',
@@ -181,7 +184,7 @@ class MyTasksSummaryGrid extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
-              child: _MyTasksSummaryTile(
+              child: MyTasksSummaryTile(
                 title: 'Completed',
                 count: completedCount,
                 subtitle: 'Closed this sprint',
@@ -193,93 +196,6 @@ class MyTasksSummaryGrid extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _MyTasksSummaryTile extends StatelessWidget {
-  final String title;
-  final int count;
-  final String subtitle;
-  final IconData icon;
-  final Color iconBg;
-  final Color accentColor;
-  final Color? countColor;
-  final Color? dotColor;
-
-  const _MyTasksSummaryTile({
-    required this.title,
-    required this.count,
-    required this.subtitle,
-    required this.icon,
-    required this.iconBg,
-    required this.accentColor,
-    this.countColor,
-    this.dotColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: AppTextStyles.labelMd(color: AppColors.onSurfaceVariant),
-              ),
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                ),
-                child: Icon(icon, size: 18, color: accentColor),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            '$count',
-            style: AppTextStyles.headlineLg(color: countColor ?? accentColor),
-          ),
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              if (dotColor != null) ...[
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: dotColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Expanded(
-                child: Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.labelSm(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }
@@ -299,17 +215,10 @@ class MyTasksFocusAreaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const areas = [
-      'All Focus Areas',
-      'Telemetry Engine',
-      'Cloud Migration',
-      'Mobile v2.0',
-    ];
-
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
-        children: areas.map((area) {
+        children: AppLists.myTasksFocusAreas.map((area) {
           final isSelected = activeArea == area;
           final showBadge = area == 'All Focus Areas';
           return Padding(

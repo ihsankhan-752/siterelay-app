@@ -1,58 +1,135 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/auth_controller.dart';
-import '../../../../controllers/task_controller.dart';
 import '../../../../models/task_model.dart';
+import '../../../../utils/lists/app_lists.dart';
 import 'my_tasks_widgets.dart';
 
-class MyTasksContent extends StatelessWidget {
+class MyTasksContent extends StatefulWidget {
   final VoidCallback onOpenEmptyState;
 
   const MyTasksContent({super.key, required this.onOpenEmptyState});
 
   @override
-  Widget build(BuildContext context) {
-    final controller = context.watch<TaskController>();
-    final userName = context.select<AuthController, String>(
-      (auth) => auth.currentUser?.fullName ?? 'Alex Morgan',
-    );
+  State<MyTasksContent> createState() => _MyTasksContentState();
+}
 
-    final todayTasks = controller.myTasksForBucket(TaskScheduleBucket.today);
-    final upcomingTasks = controller.myTasksForBucket(
-      TaskScheduleBucket.upcoming,
-    );
-    final overdueTasks = controller.myTasksForBucket(
-      TaskScheduleBucket.overdue,
-    );
+class _MyTasksContentState extends State<MyTasksContent> {
+  final List<TaskModel> _tasks = List<TaskModel>.from(AppLists.tasks);
+  String _focusAreaFilter = 'All Focus Areas';
+
+  List<TaskModel> get _myTasks {
+    return _tasks.where((task) {
+      if (!task.isAssignedToCurrentUser) return false;
+      if (_focusAreaFilter == 'All Focus Areas') return true;
+      return task.focusAreaTag == _focusAreaFilter;
+    }).toList();
+  }
+
+  List<TaskModel> _myTasksForBucket(TaskScheduleBucket bucket) {
+    return _myTasks.where((task) => task.bucket == bucket).toList();
+  }
+
+  int get _myAssignedCount =>
+      _tasks.where((t) => t.isAssignedToCurrentUser && !t.isCompleted).length;
+
+  int get _myInProgressCount => _tasks
+      .where(
+        (t) => t.isAssignedToCurrentUser && t.status == TaskStatus.inProgress,
+      )
+      .length;
+
+  int get _myDueSoonCount => _tasks
+      .where(
+        (t) =>
+            t.isAssignedToCurrentUser &&
+            !t.isCompleted &&
+            (t.isDueUrgent || t.isOverdue),
+      )
+      .length;
+
+  int get _myCompletedCount =>
+      34 +
+      _tasks.where((t) => t.isAssignedToCurrentUser && t.isCompleted).length;
+
+  void _onFocusAreaSelected(String area) {
+    setState(() => _focusAreaFilter = area);
+  }
+
+  void _openCreateTask() {
+    Navigator.of(context).pushNamed(AppRoutes.createTask);
+  }
+
+  void _openTaskDetails(String taskId) {
+    Navigator.of(context).pushNamed(AppRoutes.taskDetails, arguments: taskId);
+  }
+
+  void _toggleComplete(String taskId) {
+    final index = _tasks.indexWhere((t) => t.id == taskId);
+    if (index == -1) return;
+    final current = _tasks[index];
+    setState(() {
+      _tasks[index] = current.copyWith(
+        status: current.isCompleted
+            ? TaskStatus.inProgress
+            : TaskStatus.completed,
+      );
+    });
+  }
+
+  void _handleToggle(TaskModel task) {
+    final willComplete = !task.isCompleted;
+    _toggleComplete(task.id);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            willComplete
+                ? 'Task ${task.code} completed! Great work.'
+                : 'Task ${task.code} reopened.',
+          ),
+          action: SnackBarAction(
+            label: 'Undo',
+            textColor: AppColors.primary,
+            onPressed: () => _toggleComplete(task.id),
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final myTasks = _myTasks;
+    final todayTasks = _myTasksForBucket(TaskScheduleBucket.today);
+    final upcomingTasks = _myTasksForBucket(TaskScheduleBucket.upcoming);
+    final overdueTasks = _myTasksForBucket(TaskScheduleBucket.overdue);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyTasksProfileBanner(
-          userName: userName,
-          onNewTask: () =>
-              Navigator.of(context).pushNamed(AppRoutes.createTask),
+          userName: 'Alex Morgan',
+          onNewTask: _openCreateTask,
         ),
         const SizedBox(height: AppSpacing.xl),
         MyTasksSummaryGrid(
-          assignedCount: controller.myAssignedCount,
-          inProgressCount: controller.myInProgressCount,
-          dueSoonCount: controller.myDueSoonCount,
-          completedCount: controller.myCompletedCount,
+          assignedCount: _myAssignedCount,
+          inProgressCount: _myInProgressCount,
+          dueSoonCount: _myDueSoonCount,
+          completedCount: _myCompletedCount,
         ),
         const SizedBox(height: AppSpacing.xl),
         MyTasksFocusAreaRow(
-          activeArea: controller.focusAreaFilter,
-          totalCount: controller.myTasks.length,
-          onSelected: controller.setFocusAreaFilter,
+          activeArea: _focusAreaFilter,
+          totalCount: myTasks.length,
+          onSelected: _onFocusAreaSelected,
         ),
         const SizedBox(height: AppSpacing.xl),
-        if (controller.myTasks.isEmpty)
+        if (myTasks.isEmpty)
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(AppSpacing.xl),
@@ -68,7 +145,7 @@ class MyTasksContent extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 TextButton(
-                  onPressed: onOpenEmptyState,
+                  onPressed: widget.onOpenEmptyState,
                   child: Text(
                     'Preview My Tasks Empty State →',
                     style: AppTextStyles.labelLg(color: AppColors.primary),
@@ -94,14 +171,8 @@ class MyTasksContent extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: MyTaskItemCard(
                   task: task,
-                  onToggleComplete: () =>
-                      _handleToggle(context, controller, task),
-                  onTap: () {
-                    controller.selectTask(task.id);
-                    Navigator.of(
-                      context,
-                    ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
-                  },
+                  onToggleComplete: () => _handleToggle(task),
+                  onTap: () => _openTaskDetails(task.id),
                 ),
               ),
             ),
@@ -122,14 +193,8 @@ class MyTasksContent extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: MyTaskItemCard(
                   task: task,
-                  onToggleComplete: () =>
-                      _handleToggle(context, controller, task),
-                  onTap: () {
-                    controller.selectTask(task.id);
-                    Navigator.of(
-                      context,
-                    ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
-                  },
+                  onToggleComplete: () => _handleToggle(task),
+                  onTap: () => _openTaskDetails(task.id),
                 ),
               ),
             ),
@@ -151,14 +216,8 @@ class MyTasksContent extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: MyTaskItemCard(
                   task: task,
-                  onToggleComplete: () =>
-                      _handleToggle(context, controller, task),
-                  onTap: () {
-                    controller.selectTask(task.id);
-                    Navigator.of(
-                      context,
-                    ).pushNamed(AppRoutes.taskDetails, arguments: task.id);
-                  },
+                  onToggleComplete: () => _handleToggle(task),
+                  onTap: () => _openTaskDetails(task.id),
                 ),
               ),
             ),
@@ -166,30 +225,5 @@ class MyTasksContent extends StatelessWidget {
         ],
       ],
     );
-  }
-
-  void _handleToggle(
-    BuildContext context,
-    TaskController controller,
-    TaskModel task,
-  ) {
-    final willComplete = !task.isCompleted;
-    controller.toggleComplete(task.id);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            willComplete
-                ? 'Task ${task.code} completed! Great work.'
-                : 'Task ${task.code} reopened.',
-          ),
-          action: SnackBarAction(
-            label: 'Undo',
-            textColor: AppColors.primary,
-            onPressed: () => controller.toggleComplete(task.id),
-          ),
-        ),
-      );
   }
 }

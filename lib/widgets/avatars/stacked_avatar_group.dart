@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/app_colors.dart';
-import '../../constants/app_text_styles.dart';
+import 'avatar_chip.dart';
 
 /// Reusable overlapping team initials avatar stack used in project cards.
 class StackedAvatarGroup extends StatelessWidget {
@@ -36,7 +36,7 @@ class StackedAvatarGroup extends StatelessWidget {
       child: Stack(
         children: List.generate(items.length, (index) {
           final isExtra = extraBadge != null && index == items.length - 1;
-          return _AvatarChip(
+          return AvatarChip(
             left: index * step,
             size: avatarSize,
             label: items[index],
@@ -65,46 +65,5 @@ class StackedAvatarGroup extends StatelessWidget {
     if (isExtra) return AppColors.onSurfaceVariant;
     if (index % 3 == 2) return AppColors.onSecondaryContainer;
     return AppColors.onSurface;
-  }
-}
-
-class _AvatarChip extends StatelessWidget {
-  final double left;
-  final double size;
-  final String label;
-  final Color ringColor;
-  final Color backgroundColor;
-  final Color textColor;
-
-  const _AvatarChip({
-    required this.left,
-    required this.size,
-    required this.label,
-    required this.ringColor,
-    required this.backgroundColor,
-    required this.textColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      left: left,
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          shape: BoxShape.circle,
-          border: Border.all(color: ringColor, width: 2),
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.labelSm(
-            color: textColor,
-          ).copyWith(fontSize: 9.5, fontWeight: FontWeight.w700),
-        ),
-      ),
-    );
   }
 }

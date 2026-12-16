@@ -7,6 +7,17 @@ import '../../../../utils/validators.dart';
 import '../../../../widgets/buttons/primary_button.dart';
 import '../../../../widgets/text_fields/app_text_field.dart';
 
+Future<void> showJoinInviteCodeDialog(BuildContext context) async {
+  final code = await showDialog<String>(
+    context: context,
+    builder: (_) => const JoinInviteCodeDialog(),
+  );
+  if (!context.mounted || code == null) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text('Invite code "$code" verified (mock mode).')),
+  );
+}
+
 /// Modal dialog for joining a company workspace with an invite code.
 class JoinInviteCodeDialog extends StatefulWidget {
   const JoinInviteCodeDialog({super.key});

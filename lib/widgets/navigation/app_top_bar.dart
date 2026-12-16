@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/app_text_styles.dart';
+import 'notification_bell_button.dart';
 
 /// Shared top bar supporting both tab-shell headers and stack screen headers.
 class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
@@ -83,7 +84,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           ...?trailingActions,
           if (onNotificationsTap != null)
-            _NotificationBellButton(
+            NotificationBellButton(
               unreadCount: unreadNotificationCount,
               onTap: onNotificationsTap!,
             ),
@@ -119,47 +120,6 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
           ],
         ],
       ),
-    );
-  }
-}
-
-class _NotificationBellButton extends StatelessWidget {
-  final int unreadCount;
-  final VoidCallback onTap;
-
-  const _NotificationBellButton({
-    required this.unreadCount,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        IconButton(
-          onPressed: onTap,
-          icon: const Icon(
-            Icons.notifications_none_outlined,
-            size: 22,
-            color: AppColors.onSurfaceVariant,
-          ),
-          constraints: const BoxConstraints(minWidth: 42, minHeight: 42),
-        ),
-        if (unreadCount > 0)
-          Positioned(
-            right: 8,
-            top: 8,
-            child: Container(
-              width: 8,
-              height: 8,
-              decoration: const BoxDecoration(
-                color: AppColors.tertiary,
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

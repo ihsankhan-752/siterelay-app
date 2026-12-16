@@ -1,3 +1,20 @@
+/// Filter options for the Notifications inbox.
+enum NotificationFilter { all, unread }
+
+/// Preference toggle keys for notification settings.
+enum NotificationPreferenceKey {
+  inAppPush,
+  emailDigest,
+  criticalDispatch,
+  taskAssigned,
+  taskStatusChanged,
+  projectUpdates,
+  companyInvitations,
+  upcomingDeadlines,
+  generalAnnouncements,
+  nightShiftSuppression,
+}
+
 /// Category type for notification styling and icon selection.
 enum NotificationType {
   taskAssigned,

@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:siterelay/views/custom_navbar/projects/project_members/widgets/submit_assignment_ftn.dart';
-import 'package:siterelay/widgets/text_fields/search_text_field_add_project_members.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/company_controller.dart';
-import '../../../../controllers/project_controller.dart';
 import '../../../../models/project_model.dart';
+import '../../../../utils/lists/app_lists.dart';
 import '../../../../widgets/buttons/primary_button.dart';
 import '../../../../widgets/buttons/secondary_button.dart';
 import '../../../../widgets/navigation/app_top_bar.dart';
+import '../../../../widgets/text_fields/search_text_field_add_project_members.dart';
 import '../widgets/add_project_member_widgets.dart';
+import 'widgets/submit_assignment_ftn.dart';
 
 class AddProjectMemberScreen extends StatefulWidget {
   final String? projectId;
@@ -36,6 +34,57 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
     super.dispose();
   }
 
+  ProjectModel? _resolveProject() {
+    if (AppLists.projects.isEmpty) return null;
+    if (widget.projectId == null) return AppLists.projects.first;
+    for (final project in AppLists.projects) {
+      if (project.id == widget.projectId) return project;
+    }
+    return AppLists.projects.first;
+  }
+
+  List<EligibleCompanyMember> _filteredCandidates() {
+    final query = _searchQuery.trim().toLowerCase();
+    if (query.isEmpty) return AppLists.eligibleCompanyMembers;
+    return AppLists.eligibleCompanyMembers.where((candidate) {
+      return candidate.fullName.toLowerCase().contains(query) ||
+          candidate.email.toLowerCase().contains(query) ||
+          candidate.companyRoleSubtitle.toLowerCase().contains(query);
+    }).toList();
+  }
+
+  ProjectMemberPreviewModel? _existingMemberFor(
+    ProjectModel project,
+    String email,
+  ) {
+    final normalized = email.toLowerCase();
+    for (final member in project.members) {
+      if (member.email.toLowerCase() == normalized) {
+        return member;
+      }
+    }
+    return null;
+  }
+
+  void _onSearchChanged(String value) {
+    setState(() => _searchQuery = value);
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() => _searchQuery = '');
+  }
+
+  void _selectRole(ProjectMemberRole role) {
+    setState(() => _selectedRole = role);
+  }
+
+  void _selectWorkerRole() => _selectRole(ProjectMemberRole.worker);
+
+  void _selectClientRole() => _selectRole(ProjectMemberRole.client);
+
+  void _selectAdminRole() => _selectRole(ProjectMemberRole.admin);
+
   void _toggleSelection(String id) {
     setState(() {
       if (_selectedIds.contains(id)) {
@@ -46,17 +95,34 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
     });
   }
 
+  void _openCompanyMembers() {
+    Navigator.of(context).pushNamed(AppRoutes.companyMembers);
+  }
+
+  void _handleSubmit(
+    ProjectModel project,
+    List<EligibleCompanyMember> candidates,
+  ) {
+    final existingEmails = project.members
+        .map((m) => m.email.toLowerCase())
+        .toSet();
+    submitAssignment(
+      context: context,
+      selectedIds: _selectedIds,
+      selectedRole: _selectedRole,
+      candidates: candidates,
+      existingEmails: existingEmails,
+    );
+  }
+
+  void _cancel() => Navigator.of(context).pop();
+
   @override
   Widget build(BuildContext context) {
-    final controller = context.watch<ProjectController>();
-    final companyShortName = context.select<CompanyController, String>(
-      (c) => c.activeCompany.shortName,
-    );
-    final project =
-        (widget.projectId != null
-            ? controller.getById(widget.projectId!)
-            : null) ??
-        controller.selectedProject;
+    final project = _resolveProject();
+    final companyShortName = AppLists.companies.isNotEmpty
+        ? AppLists.companies.first.shortName
+        : 'Acme Corp';
 
     if (project == null) {
       return const Scaffold(
@@ -72,12 +138,9 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
       );
     }
 
-    final candidates = controller.getEligibleCandidates(
-      project.id,
-      _searchQuery,
-    );
+    final candidates = _filteredCandidates();
     final availableCount = candidates
-        .where((c) => !controller.isMemberInProject(project.id, c.email))
+        .where((c) => _existingMemberFor(project, c.email) == null)
         .length;
 
     return Scaffold(
@@ -132,6 +195,8 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                   SearchTextFieldAddProjectMember(
                     searchQuery: _searchQuery,
                     searchController: _searchController,
+                    onChanged: _onSearchChanged,
+                    onClear: _clearSearch,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   Row(
@@ -168,9 +233,7 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                     description:
                         'Can view project tasks, update assigned work, log telemetry relays, and leave comments.',
                     isSelected: _selectedRole == ProjectMemberRole.worker,
-                    onTap: () {
-                      setState(() => _selectedRole = ProjectMemberRole.worker);
-                    },
+                    onTap: _selectWorkerRole,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   ProjectRoleOptionCard(
@@ -180,9 +243,7 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                     description:
                         'Read-only access to milestones, task summaries, and release notes without edit capabilities.',
                     isSelected: _selectedRole == ProjectMemberRole.client,
-                    onTap: () {
-                      setState(() => _selectedRole = ProjectMemberRole.client);
-                    },
+                    onTap: _selectClientRole,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   ProjectRoleOptionCard(
@@ -194,9 +255,7 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                         'Full project administration: manage sprint milestones, assign tasks, and invite/remove members.',
                     extraNote: 'Requires Admin / PM clearance',
                     isSelected: _selectedRole == ProjectMemberRole.admin,
-                    onTap: () {
-                      setState(() => _selectedRole = ProjectMemberRole.admin);
-                    },
+                    onTap: _selectAdminRole,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   Row(
@@ -241,12 +300,8 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   ...candidates.map((candidate) {
-                    final alreadyInProject = controller.isMemberInProject(
-                      project.id,
-                      candidate.email,
-                    );
-                    final existingRole = controller.roleTitleInProject(
-                      project.id,
+                    final existing = _existingMemberFor(
+                      project,
                       candidate.email,
                     );
                     return Padding(
@@ -254,8 +309,8 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                       child: EligibleMemberSelectTile(
                         candidate: candidate,
                         isSelected: _selectedIds.contains(candidate.id),
-                        alreadyInProject: alreadyInProject,
-                        existingProjectRoleTitle: existingRole,
+                        alreadyInProject: existing != null,
+                        existingProjectRoleTitle: existing?.projectRoleTitle,
                         onTap: () => _toggleSelection(candidate.id),
                       ),
                     );
@@ -305,11 +360,7 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                               ),
                               const SizedBox(height: 4),
                               InkWell(
-                                onTap: () {
-                                  Navigator.of(
-                                    context,
-                                  ).pushNamed(AppRoutes.companyMembers);
-                                },
+                                onTap: _openCompanyMembers,
                                 child: Text(
                                   'Open Company Members →',
                                   style: AppTextStyles.labelSm(
@@ -330,19 +381,14 @@ class _AddProjectMemberScreenState extends State<AddProjectMemberScreen> {
                     backgroundColor: AppColors.primaryContainer,
                     foregroundColor: AppColors.onPrimaryContainer,
                     height: AppSpacing.inputHeight,
-                    onPressed: () => submitAssignment(
-                      context,
-                      controller,
-                      project,
-                      candidates,
-                    ),
+                    onPressed: () => _handleSubmit(project, candidates),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   SecondaryButton(
                     title: 'Cancel',
                     backgroundColor: AppColors.transparent,
                     foregroundColor: AppColors.onSurfaceVariant,
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: _cancel,
                   ),
                 ],
               ),

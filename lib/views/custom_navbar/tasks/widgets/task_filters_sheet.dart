@@ -1,15 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../controllers/project_controller.dart';
-import '../../../../controllers/task_controller.dart';
+import '../../../../models/project_model.dart';
 import '../../../../models/task_model.dart';
+import '../../../../utils/lists/app_lists.dart';
 import '../../../../widgets/badges/telemetry_status_pill.dart';
 import '../../../../widgets/buttons/primary_button.dart';
 import '../../../../widgets/buttons/secondary_button.dart';
+import 'task_filter_chip_pill.dart';
+import 'task_filter_section_card.dart';
+
+void showTaskFiltersModal(BuildContext context) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppSpacing.radiusXxl),
+      ),
+    ),
+    builder: (sheetContext) => SafeArea(
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.85,
+        minChildSize: 0.5,
+        maxChildSize: 0.94,
+        builder: (_, scrollController) => SingleChildScrollView(
+          controller: scrollController,
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screenMargin,
+            AppSpacing.md,
+            AppSpacing.screenMargin,
+            AppSpacing.xxl,
+          ),
+          child: TaskFiltersSheet(
+            onApplied: () => Navigator.of(sheetContext).pop(),
+          ),
+        ),
+      ),
+    ),
+  );
+}
 
 class TaskFiltersSheet extends StatefulWidget {
   final VoidCallback onApplied;
@@ -21,22 +55,11 @@ class TaskFiltersSheet extends StatefulWidget {
 }
 
 class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
-  late Set<TaskStatus> _statuses;
-  late Set<TaskPriority> _priorities;
+  Set<TaskStatus> _statuses = {};
+  Set<TaskPriority> _priorities = {};
   String? _projectId;
   String? _assigneeFilter;
-  late String _dueDateFilter;
-
-  @override
-  void initState() {
-    super.initState();
-    final ctrl = context.read<TaskController>();
-    _statuses = Set<TaskStatus>.from(ctrl.statusFilters);
-    _priorities = Set<TaskPriority>.from(ctrl.priorityFilters);
-    _projectId = ctrl.projectFilterId;
-    _assigneeFilter = ctrl.assigneeFilter;
-    _dueDateFilter = ctrl.dueDateFilter;
-  }
+  String _dueDateFilter = 'Anytime';
 
   void _resetAll() {
     setState(() {
@@ -58,7 +81,91 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
     return count;
   }
 
-  void _pickProject(BuildContext context, ProjectController projectCtrl) {
+  ProjectModel? _resolveProject(String id) {
+    for (final project in AppLists.projects) {
+      if (project.id == id) return project;
+    }
+    return null;
+  }
+
+  int _countMatches() {
+    return AppLists.tasks.where((task) {
+      final matchesStatus =
+          _statuses.isEmpty || _statuses.contains(task.status);
+      final matchesPriority =
+          _priorities.isEmpty || _priorities.contains(task.priority);
+      final matchesProject =
+          _projectId == null || task.projectId == _projectId;
+      final matchesAssignee = switch (_assigneeFilter) {
+        null => true,
+        '__me__' => task.isAssignedToCurrentUser,
+        '__unassigned__' => task.isUnassigned,
+        _ =>
+          task.assigneeId == _assigneeFilter ||
+          (task.assigneeName?.toLowerCase() == _assigneeFilter!.toLowerCase()),
+      };
+      final matchesDue = switch (_dueDateFilter) {
+        'Today' => task.bucket == TaskScheduleBucket.today || task.isDueUrgent,
+        'This Week' =>
+          task.bucket == TaskScheduleBucket.today ||
+          task.bucket == TaskScheduleBucket.upcoming,
+        'Overdue' => task.isOverdue || task.bucket == TaskScheduleBucket.overdue,
+        _ => true,
+      };
+      return matchesStatus &&
+          matchesPriority &&
+          matchesProject &&
+          matchesAssignee &&
+          matchesDue;
+    }).length;
+  }
+
+  void _clearStatuses() {
+    setState(() => _statuses.clear());
+  }
+
+  void _toggleStatus(TaskStatus status) {
+    setState(() {
+      if (_statuses.contains(status)) {
+        _statuses.remove(status);
+      } else {
+        _statuses.add(status);
+      }
+    });
+  }
+
+  void _clearPriorities() {
+    setState(() => _priorities.clear());
+  }
+
+  void _togglePriority(TaskPriority priority) {
+    setState(() {
+      if (_priorities.contains(priority)) {
+        _priorities.remove(priority);
+      } else {
+        _priorities.add(priority);
+      }
+    });
+  }
+
+  void _clearProject() {
+    setState(() => _projectId = null);
+  }
+
+  void _selectProject(BuildContext sheetContext, String projectId) {
+    setState(() => _projectId = projectId);
+    Navigator.of(sheetContext).pop();
+  }
+
+  void _setAssigneeFilter(String? assignee) {
+    setState(() => _assigneeFilter = assignee);
+  }
+
+  void _setDueDateFilter(String option) {
+    setState(() => _dueDateFilter = option);
+  }
+
+  void _pickProject() {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surfaceContainer,
@@ -75,17 +182,14 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
             children: [
               Text('Filter by Project', style: AppTextStyles.headlineSm()),
               const SizedBox(height: AppSpacing.md),
-              ...projectCtrl.projects.map(
+              ...AppLists.projects.map(
                 (p) => ListTile(
                   leading: const Icon(
                     Icons.folder_outlined,
                     color: AppColors.primary,
                   ),
                   title: Text(p.name, style: AppTextStyles.labelLg()),
-                  onTap: () {
-                    setState(() => _projectId = p.id);
-                    Navigator.of(sheetContext).pop();
-                  },
+                  onTap: () => _selectProject(sheetContext, p.id),
                 ),
               ),
             ],
@@ -97,19 +201,10 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final taskController = context.watch<TaskController>();
-    final projectController = context.watch<ProjectController>();
     final selectedProject = _projectId != null
-        ? projectController.getById(_projectId!)
+        ? _resolveProject(_projectId!)
         : null;
-
-    final matchCount = taskController.countMatchesForPreset(
-      statuses: _statuses,
-      priorities: _priorities,
-      projectId: _projectId,
-      assigneeFilter: _assigneeFilter,
-      dueDateFilter: _dueDateFilter,
-    );
+    final matchCount = _countMatches();
 
     const statusOptions = [
       (TaskStatus.todo, 'To Do'),
@@ -124,8 +219,6 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
       (TaskPriority.medium, 'Medium', AppColors.primary),
       (TaskPriority.low, 'Low', AppColors.outline),
     ];
-
-    const dueOptions = ['Anytime', 'Today', 'This Week', 'Overdue'];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +273,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        _FilterSectionCard(
+        TaskFilterSectionCard(
           icon: Icons.donut_large,
           iconColor: AppColors.primary,
           title: 'Filter by Status',
@@ -189,33 +282,25 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
             spacing: AppSpacing.xs + 2,
             runSpacing: AppSpacing.xs + 2,
             children: [
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'All',
                 isSelected: _statuses.isEmpty,
-                onTap: () => setState(() => _statuses.clear()),
+                onTap: _clearStatuses,
               ),
               ...statusOptions.map((entry) {
                 final selected = _statuses.contains(entry.$1);
-                return _FilterChipPill(
+                return TaskFilterChipPill(
                   label: entry.$2,
                   isSelected: selected,
                   showCheck: true,
-                  onTap: () {
-                    setState(() {
-                      if (selected) {
-                        _statuses.remove(entry.$1);
-                      } else {
-                        _statuses.add(entry.$1);
-                      }
-                    });
-                  },
+                  onTap: () => _toggleStatus(entry.$1),
                 );
               }),
             ],
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _FilterSectionCard(
+        TaskFilterSectionCard(
           icon: Icons.flag_outlined,
           iconColor: AppColors.tertiary,
           title: 'Filter by Priority',
@@ -226,14 +311,14 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
             spacing: AppSpacing.xs + 2,
             runSpacing: AppSpacing.xs + 2,
             children: [
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'All Priorities',
                 isSelected: _priorities.isEmpty,
-                onTap: () => setState(() => _priorities.clear()),
+                onTap: _clearPriorities,
               ),
               ...priorityOptions.map((entry) {
                 final selected = _priorities.contains(entry.$1);
-                return _FilterChipPill(
+                return TaskFilterChipPill(
                   label: entry.$2,
                   dotColor: entry.$3,
                   isSelected: selected,
@@ -243,22 +328,14 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                   selectedTextColor: entry.$1 == TaskPriority.urgent
                       ? AppColors.onErrorContainer
                       : AppColors.onSurface,
-                  onTap: () {
-                    setState(() {
-                      if (selected) {
-                        _priorities.remove(entry.$1);
-                      } else {
-                        _priorities.add(entry.$1);
-                      }
-                    });
-                  },
+                  onTap: () => _togglePriority(entry.$1),
                 );
               }),
             ],
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _FilterSectionCard(
+        TaskFilterSectionCard(
           icon: Icons.folder_open,
           iconColor: AppColors.primary,
           title: 'Filter by Project',
@@ -294,7 +371,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                       ),
                       const SizedBox(width: 6),
                       InkWell(
-                        onTap: () => setState(() => _projectId = null),
+                        onTap: _clearProject,
                         child: const Icon(
                           Icons.close,
                           size: 14,
@@ -306,7 +383,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                 ),
               InkWell(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                onTap: () => _pickProject(context, projectController),
+                onTap: _pickProject,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -335,7 +412,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _FilterSectionCard(
+        TaskFilterSectionCard(
           icon: Icons.group_outlined,
           iconColor: AppColors.primary,
           title: 'Filter by Assignee',
@@ -350,38 +427,38 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
             spacing: AppSpacing.xs + 2,
             runSpacing: AppSpacing.xs + 2,
             children: [
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'Anyone',
                 isSelected: _assigneeFilter == null,
-                onTap: () => setState(() => _assigneeFilter = null),
+                onTap: () => _setAssigneeFilter(null),
               ),
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'Assigned to Me',
                 icon: Icons.person_outline,
                 isSelected: _assigneeFilter == '__me__',
-                onTap: () => setState(() => _assigneeFilter = '__me__'),
+                onTap: () => _setAssigneeFilter('__me__'),
               ),
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'Unassigned',
                 icon: Icons.person_off_outlined,
                 isSelected: _assigneeFilter == '__unassigned__',
-                onTap: () => setState(() => _assigneeFilter = '__unassigned__'),
+                onTap: () => _setAssigneeFilter('__unassigned__'),
               ),
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'David Kim',
                 isSelected: _assigneeFilter == 'pm-3',
-                onTap: () => setState(() => _assigneeFilter = 'pm-3'),
+                onTap: () => _setAssigneeFilter('pm-3'),
               ),
-              _FilterChipPill(
+              TaskFilterChipPill(
                 label: 'Sarah Chen',
                 isSelected: _assigneeFilter == 'pm-2',
-                onTap: () => setState(() => _assigneeFilter = 'pm-2'),
+                onTap: () => _setAssigneeFilter('pm-2'),
               ),
             ],
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _FilterSectionCard(
+        TaskFilterSectionCard(
           icon: Icons.calendar_month,
           iconColor: AppColors.primary,
           title: 'Filter by Due Date',
@@ -395,7 +472,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                   borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
                 ),
                 child: Row(
-                  children: dueOptions.map((option) {
+                  children: AppLists.taskDueFilterOptions.map((option) {
                     final active = _dueDateFilter == option;
                     return Expanded(
                       child: Material(
@@ -409,7 +486,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
                           borderRadius: BorderRadius.circular(
                             AppSpacing.radiusLg,
                           ),
-                          onTap: () => setState(() => _dueDateFilter = option),
+                          onTap: () => _setDueDateFilter(option),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             child: Text(
@@ -549,16 +626,7 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
               : 'Apply Filters ($matchCount)',
           trailingIcon: Icons.arrow_forward,
           height: AppSpacing.inputHeight,
-          onPressed: () {
-            taskController.applyAdvancedFilters(
-              statuses: _statuses,
-              priorities: _priorities,
-              projectId: _projectId,
-              assigneeFilter: _assigneeFilter,
-              dueDateFilter: _dueDateFilter,
-            );
-            widget.onApplied();
-          },
+          onPressed: widget.onApplied,
         ),
         const SizedBox(height: AppSpacing.sm),
         SecondaryButton(
@@ -569,138 +637,6 @@ class _TaskFiltersSheetState extends State<TaskFiltersSheet> {
           onPressed: _resetAll,
         ),
       ],
-    );
-  }
-}
-
-class _FilterSectionCard extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String badgeText;
-  final Widget child;
-
-  const _FilterSectionCard({
-    required this.icon,
-    required this.iconColor,
-    required this.title,
-    required this.badgeText,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(icon, size: 18, color: iconColor),
-                  const SizedBox(width: 6),
-                  Text(title, style: AppTextStyles.labelLg()),
-                ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppColors.primaryContainer.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-                ),
-                child: Text(
-                  badgeText,
-                  style: AppTextStyles.labelSm(
-                    color: AppColors.primaryFixedDim,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-class _FilterChipPill extends StatelessWidget {
-  final String label;
-  final bool isSelected;
-  final bool showCheck;
-  final IconData? icon;
-  final Color? dotColor;
-  final Color? selectedColor;
-  final Color? selectedTextColor;
-  final VoidCallback onTap;
-
-  const _FilterChipPill({
-    required this.label,
-    required this.isSelected,
-    this.showCheck = false,
-    this.icon,
-    this.dotColor,
-    this.selectedColor,
-    this.selectedTextColor,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final bg = isSelected
-        ? (selectedColor ?? AppColors.primaryContainer)
-        : AppColors.surfaceContainerHigh;
-    final fg = isSelected
-        ? (selectedTextColor ?? AppColors.onPrimaryContainer)
-        : AppColors.onSurfaceVariant;
-
-    return Material(
-      color: bg,
-      borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (isSelected && showCheck) ...[
-                Icon(Icons.check, size: 14, color: fg),
-                const SizedBox(width: 5),
-              ] else if (icon != null) ...[
-                Icon(icon, size: 14, color: fg),
-                const SizedBox(width: 5),
-              ] else if (dotColor != null) ...[
-                Container(
-                  width: 7,
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: dotColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: AppTextStyles.labelMd(color: fg).copyWith(
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

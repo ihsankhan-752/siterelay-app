@@ -305,14 +305,14 @@ class CompanyEmptyInvitesCard extends StatelessWidget {
               child: const Row(
                 children: [
                   Expanded(
-                    child: _DiagnosticBox(
+                    child: DiagnosticBox(
                       label: 'DISPATCH LOG',
                       value: '0 Active',
                     ),
                   ),
                   SizedBox(width: AppSpacing.xs),
                   Expanded(
-                    child: _DiagnosticBox(
+                    child: DiagnosticBox(
                       label: 'AUTO-EXPIRE',
                       value: '72 Hours',
                     ),
@@ -349,11 +349,11 @@ class CompanyEmptyInvitesCard extends StatelessWidget {
   }
 }
 
-class _DiagnosticBox extends StatelessWidget {
+class DiagnosticBox extends StatelessWidget {
   final String label;
   final String value;
 
-  const _DiagnosticBox({required this.label, required this.value});
+  const DiagnosticBox({super.key, required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../../constants/app_colors.dart';
 import '../../../../../constants/app_routes.dart';
 import '../../../../../constants/app_spacing.dart';
 import '../../../../../constants/app_text_styles.dart';
-import '../../../../../controllers/auth_controller.dart';
-import '../../../../../controllers/project_controller.dart';
+import '../../../../../utils/lists/app_lists.dart';
 import '../../../../../utils/validators.dart';
 import '../../../../../widgets/buttons/primary_button.dart';
 import '../../../../../widgets/buttons/secondary_button.dart';
@@ -40,6 +38,20 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     super.dispose();
   }
 
+  void _toggleBanner() {
+    setState(() => _hasCustomBanner = !_hasCustomBanner);
+  }
+
+  void _onDescriptionChanged(String _) {
+    setState(() {});
+  }
+
+  Future<void> _pickStartDate() =>
+      _pickDate(_startDateController, DateTime(2024, 11, 1));
+
+  Future<void> _pickEndDate() =>
+      _pickDate(_endDateController, DateTime(2024, 12, 31));
+
   Future<void> _pickDate(TextEditingController target, DateTime initial) async {
     final picked = await showDatePicker(
       context: context,
@@ -52,31 +64,36 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     }
   }
 
+  String? _validateProjectName(String? value) =>
+      Validators.requiredField(value, fieldName: 'Project name');
+
+  String? _validateStartDate(String? value) =>
+      Validators.requiredField(value, fieldName: 'Start date');
+
+  String? _validateEndDate(String? value) =>
+      Validators.requiredField(value, fieldName: 'Target end date');
+
+  void _cancel() => Navigator.of(context).pop();
+
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _isSubmitting = true);
 
-    final leadName =
-        context.read<AuthController>().currentUser?.fullName ?? 'Alex Morgan';
-    final created = context.read<ProjectController>().createProject(
-      name: _nameController.text,
-      description: _descController.text,
-      startDateLabel: _startDateController.text,
-      endDateLabel: _endDateController.text,
-      hasCustomBanner: _hasCustomBanner,
-      leadName: leadName,
-    );
+    final projectName = _nameController.text.trim();
+    final targetProjectId = AppLists.projects.isNotEmpty
+        ? AppLists.projects.first.id
+        : null;
 
     if (!mounted) return;
     setState(() => _isSubmitting = false);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text('Project "${created.name}" created')),
+        SnackBar(content: Text('Project "$projectName" created')),
       );
     Navigator.of(
       context,
-    ).pushReplacementNamed(AppRoutes.projectOverview, arguments: created.id);
+    ).pushReplacementNamed(AppRoutes.projectOverview, arguments: targetProjectId);
   }
 
   @override
@@ -115,9 +132,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                       const SizedBox(height: AppSpacing.lg),
                       CreateProjectDropzoneWidget(
                         isSelected: _hasCustomBanner,
-                        onTap: () {
-                          setState(() => _hasCustomBanner = !_hasCustomBanner);
-                        },
+                        onTap: _toggleBanner,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       AppTextField(
@@ -132,15 +147,12 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                         controller: _nameController,
                         prefixIcon: Icons.folder_outlined,
                         fillColor: AppColors.surfaceContainer,
-                        validator: (value) => Validators.requiredField(
-                          value,
-                          fieldName: 'Project name',
-                        ),
+                        validator: _validateProjectName,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       ProjectDescriptionField(
                         controller: _descController,
-                        onChanged: (_) => setState(() {}),
+                        onChanged: _onDescriptionChanged,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       Row(
@@ -150,14 +162,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                               label: 'Start Date',
                               controller: _startDateController,
                               icon: Icons.calendar_today,
-                              onPickDate: () => _pickDate(
-                                _startDateController,
-                                DateTime(2024, 11, 1),
-                              ),
-                              validator: (value) => Validators.requiredField(
-                                value,
-                                fieldName: 'Start date',
-                              ),
+                              onPickDate: _pickStartDate,
+                              validator: _validateStartDate,
                             ),
                           ),
                           const SizedBox(width: AppSpacing.md),
@@ -166,20 +172,13 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                               label: 'Target End Date',
                               controller: _endDateController,
                               icon: Icons.event_available_outlined,
-                              onPickDate: () => _pickDate(
-                                _endDateController,
-                                DateTime(2024, 12, 31),
-                              ),
-                              validator: (value) => Validators.requiredField(
-                                value,
-                                fieldName: 'Target end date',
-                              ),
+                              onPickDate: _pickEndDate,
+                              validator: _validateEndDate,
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.xxl + 20),
-
                       PrimaryButton(
                         title: 'Create Project',
                         trailingIcon: Icons.arrow_forward,
@@ -193,7 +192,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                         titleColor: AppColors.black,
                         backgroundColor: AppColors.googleRed,
                         foregroundColor: AppColors.onSurfaceVariant,
-                        onPressed: () => Navigator.of(context).pop(),
+                        onPressed: _cancel,
                       ),
                     ],
                   ),

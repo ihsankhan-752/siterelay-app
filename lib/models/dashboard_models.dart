@@ -68,26 +68,3 @@ class DashboardProjectItem {
     required this.memberCount,
   });
 }
-
-/// Recent activity item for the Home Dashboard stream.
-class DashboardActivityItem {
-  final String id;
-  final String actorName;
-  final String actionVerb;
-  final String targetName;
-  final String trailingText;
-  final String timeAgo;
-  final IconData icon;
-  final bool isPositive;
-
-  const DashboardActivityItem({
-    required this.id,
-    required this.actorName,
-    required this.actionVerb,
-    required this.targetName,
-    required this.trailingText,
-    required this.timeAgo,
-    required this.icon,
-    required this.isPositive,
-  });
-}

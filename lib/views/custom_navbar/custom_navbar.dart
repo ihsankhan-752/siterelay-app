@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../constants/app_colors.dart';
 import 'dashboard/home_dashboard/home_dashboard_screen.dart';
-import 'profile/screens/user_profile_screen.dart';
+import 'profile/user_profile/user_profile_screen.dart';
 import 'projects/projects_main/projects_main_screen.dart';
-import 'tasks/screens/all_tasks_screen.dart';
+import 'tasks/all_tasks/all_tasks_screen.dart';
 import 'widgets/bottom_nav_item.dart';
 
 class CustomNavBar extends StatefulWidget {
