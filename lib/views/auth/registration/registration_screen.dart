@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:siterelay/controllers/auth_controller.dart';
+import 'package:siterelay/utils/custom_msg.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
@@ -108,7 +111,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       fillColor: AppColors.surfaceContainer,
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.name],
-                      validator: Validators.fullName,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     AppTextField(
@@ -124,7 +126,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
-                      validator: Validators.email,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     AppTextField(
@@ -135,7 +136,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       fillColor: AppColors.surfaceContainer,
                       obscureText: _obscurePassword,
                       textInputAction: TextInputAction.next,
-                      validator: Validators.password,
                       onChanged: (_) => setState(() {}),
                       suffixIcon: IconButton(
                         tooltip: 'Toggle password visibility',
@@ -162,10 +162,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       fillColor: AppColors.surfaceContainer,
                       obscureText: _obscureConfirmPassword,
                       textInputAction: TextInputAction.done,
-                      validator: (value) => Validators.confirmPassword(
-                        value,
-                        _passwordController.text,
-                      ),
+
                       suffixIcon: IconButton(
                         tooltip: 'Toggle confirm password visibility',
                         onPressed: () {
@@ -192,13 +189,41 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       onPrivacyTap: () {},
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    PrimaryButton(
-                      title: 'Create Account',
-                      leadingIcon: Icons.how_to_reg_outlined,
-                      onPressed: () {
-                        Navigator.of(context).pushNamedAndRemoveUntil(
-                          AppRoutes.mainShell,
-                          (route) => false,
+                    Consumer<AuthController>(
+                      builder: (context, controller, child) {
+                        return PrimaryButton(
+                          title: controller.isLoading
+                              ? 'Creating Account........'
+                              : 'Create Account',
+                          leadingIcon: Icons.how_to_reg_outlined,
+                          onPressed: controller.isLoading
+                              ? null
+                              : () async {
+                                  final success = await controller.register(
+                                    username: _fullNameController.text.trim(),
+                                    email: _emailController.text.trim(),
+                                    password: _passwordController.text.trim(),
+                                    confirmPassword: _confirmPasswordController
+                                        .text
+                                        .trim(),
+                                  );
+
+                                  if (!context.mounted) return;
+                                  if (success) {
+                                    Navigator.of(
+                                      context,
+                                    ).pushNamedAndRemoveUntil(
+                                      AppRoutes.mainShell,
+                                      (route) => false,
+                                    );
+                                  } else {
+                                    showCustomErrorMsg(
+                                      controller.errorMessage ??
+                                          "Registration Failed",
+                                      context,
+                                    );
+                                  }
+                                },
                         );
                       },
                     ),

@@ -18,11 +18,13 @@ class ApiService {
     Map<String, dynamic>? body,
     String? token,
   }) async {
-    final response = await http.post(
-      Uri.parse('${ApiConfig.baseUrl}/$endPoint'),
-      headers: _headers(token),
-      body: jsonEncode(body),
-    );
+    final response = await http
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/$endPoint'),
+          headers: _headers(token),
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 10));
 
     return _handleResponse(response);
   }
@@ -32,11 +34,13 @@ class ApiService {
     Map<String, dynamic>? body,
     String? token,
   }) async {
-    final response = await http.put(
-      Uri.parse('${ApiConfig.baseUrl}$endpoint'),
-      headers: _headers(token),
-      body: jsonEncode(body),
-    );
+    final response = await http
+        .put(
+          Uri.parse('${ApiConfig.baseUrl}$endpoint'),
+          headers: _headers(token),
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 10));
 
     return _handleResponse(response);
   }
@@ -46,20 +50,24 @@ class ApiService {
     Map<String, dynamic>? body,
     String? token,
   }) async {
-    final response = await http.patch(
-      Uri.parse('${ApiConfig.baseUrl}$endpoint'),
-      headers: _headers(token),
-      body: jsonEncode(body),
-    );
+    final response = await http
+        .patch(
+          Uri.parse('${ApiConfig.baseUrl}$endpoint'),
+          headers: _headers(token),
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 10));
 
     return _handleResponse(response);
   }
 
   Future<dynamic> delete(String endpoint, {String? token}) async {
-    final response = await http.delete(
-      Uri.parse('${ApiConfig.baseUrl}$endpoint'),
-      headers: _headers(token),
-    );
+    final response = await http
+        .delete(
+          Uri.parse('${ApiConfig.baseUrl}$endpoint'),
+          headers: _headers(token),
+        )
+        .timeout(const Duration(seconds: 10));
 
     return _handleResponse(response);
   }
