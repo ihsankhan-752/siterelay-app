@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:siterelay/controllers/auth_controller.dart';
+import 'package:siterelay/widgets/buttons/primary_button.dart';
 
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../utils/lists/app_lists.dart';
 
 class PasswordStrengthCard extends StatelessWidget {
   final String password;
@@ -149,7 +151,6 @@ class PasswordStrengthCard extends StatelessWidget {
   }
 }
 
-/// Support action card (`Contact Support` / `Report a Problem`) on `HelpSupportScreen`.
 class SupportQuickActionCard extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
@@ -418,7 +419,6 @@ void showLogoutConfirmationSheet(BuildContext context) {
   );
 }
 
-/// Logout confirmation modal sheet matching `siterelay_logout_confirmation`.
 class LogoutConfirmationSheet extends StatefulWidget {
   final VoidCallback? onDismiss;
 
@@ -430,24 +430,8 @@ class LogoutConfirmationSheet extends StatefulWidget {
 }
 
 class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
-  bool _isSigningOut = false;
-
-  Future<void> _confirmLogout() async {
-    setState(() => _isSigningOut = true);
-    await Future<void>.delayed(const Duration(milliseconds: 550));
-    if (!mounted) return;
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final profile = AppLists.userProfile;
-    final companyShort = AppLists.companies.isNotEmpty
-        ? AppLists.companies.first.shortName
-        : 'Acme Corp';
-
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.surfaceContainerHigh,
@@ -522,209 +506,21 @@ class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
             style: AppTextStyles.bodyMd(color: AppColors.onSurfaceVariant),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-            ),
-            child: Row(
-              children: [
-                Stack(
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondaryContainer,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        profile.avatarInitials,
-                        style: AppTextStyles.labelLg(
-                          color: AppColors.onSecondaryContainer,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      right: -1,
-                      bottom: -1,
-                      child: Container(
-                        width: 12,
-                        height: 12,
-                        decoration: BoxDecoration(
-                          color: AppColors.tertiary,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.surfaceContainerLow,
-                            width: 2,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              profile.fullName,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.labelLg(),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceContainerHighest,
-                              borderRadius: BorderRadius.circular(
-                                AppSpacing.radiusFull,
-                              ),
-                            ),
-                            child: Text(
-                              'SRE Lead',
-                              style: AppTextStyles.labelSm(
-                                color: AppColors.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        profile.email,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodySm(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceContainer,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.cloud_done,
-                        size: 14,
-                        color: AppColors.tertiary,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        companyShort,
-                        style: AppTextStyles.dataMono(
-                          fontSize: 11,
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              const Icon(
-                Icons.verified_user_outlined,
-                size: 18,
-                color: AppColors.primary,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Offline telemetry sync cache: ',
-                    style: AppTextStyles.bodySm(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: '3 pending packets queued',
-                        style: AppTextStyles.dataMono(
-                          fontSize: 12,
-                          color: AppColors.onSurface,
-                        ),
-                      ),
-                      const TextSpan(text: '.'),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton.icon(
-              onPressed: _isSigningOut ? null : _confirmLogout,
-              icon: _isSigningOut
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: AppColors.onError,
-                      ),
-                    )
-                  : const Icon(Icons.power_settings_new, size: 20),
-              label: Text(
-                _isSigningOut ? 'Signing Out...' : 'Confirm & Log Out',
-                style: AppTextStyles.labelLg(color: AppColors.onError),
-              ),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.errorSoft,
-                foregroundColor: AppColors.onError,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton(
-              onPressed: _isSigningOut
-                  ? null
-                  : (widget.onDismiss ??
-                        () => Navigator.of(context).maybePop()),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.surfaceContainer,
-                foregroundColor: AppColors.onSurface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                ),
-              ),
-              child: Text(
-                'Cancel & Return',
-                style: AppTextStyles.labelLg(color: AppColors.onSurface),
-              ),
-            ),
+          Consumer<AuthController>(
+            builder: (context, controller, child) {
+              return PrimaryButton(
+                title: "Confirm & Log Out",
+                onPressed: () async {
+                  await controller.logout();
+                  if (!context.mounted) return;
+                  Navigator.of(
+                    context,
+                  ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
+                },
+                backgroundColor: AppColors.error,
+                foregroundColor: AppColors.white,
+              );
+            },
           ),
         ],
       ),

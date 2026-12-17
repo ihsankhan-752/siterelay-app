@@ -104,6 +104,14 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  Future<void> logout() async {
+    await _tokenService.deleteToken();
+
+    _authResponse = null;
+    _isAuthenticated = false;
+    notifyListeners();
+  }
+
   void _setLoading(bool newValue) {
     _isLoading = newValue;
     notifyListeners();

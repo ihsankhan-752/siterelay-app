@@ -4,7 +4,6 @@ import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/app_text_styles.dart';
 
-/// Primary CTA button matching the Obsidian Telemetry design system.
 class PrimaryButton extends StatelessWidget {
   final String title;
   final VoidCallback? onPressed;
