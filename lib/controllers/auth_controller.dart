@@ -90,6 +90,8 @@ class AuthController extends ChangeNotifier {
         password: password,
       );
       await _tokenService.saveToken(response.token);
+
+      _authResponse = response;
       _isAuthenticated = true;
       return true;
     } on TimeoutException {
@@ -110,6 +112,21 @@ class AuthController extends ChangeNotifier {
     _authResponse = null;
     _isAuthenticated = false;
     notifyListeners();
+  }
+
+  Future<void> checkAuthStatus() async {
+    _setLoading(true);
+
+    try {
+      final token = await _tokenService.getToken();
+
+      _isAuthenticated = token != null && token.isNotEmpty;
+    } catch (e) {
+      _isAuthenticated = false;
+      _errorMessage = 'Unable to verify authentication status';
+    } finally {
+      _setLoading(false);
+    }
   }
 
   void _setLoading(bool newValue) {
