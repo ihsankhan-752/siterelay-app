@@ -65,7 +65,39 @@ class AuthController extends ChangeNotifier {
     } catch (e) {
       _setLoading(false);
       _errorMessage = e.toString();
-      print(e.toString());
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
+  Future<bool> login({required String email, required String password}) async {
+    if (email.isEmpty) {
+      _errorMessage = "email required";
+      notifyListeners();
+      return false;
+    }
+    if (password.isEmpty) {
+      _errorMessage = "password required";
+      notifyListeners();
+      return false;
+    }
+    _setLoading(true);
+    _errorMessage = null;
+    try {
+      final response = await _authServices.login(
+        email: email,
+        password: password,
+      );
+      await _tokenService.saveToken(response.token);
+      _isAuthenticated = true;
+      return true;
+    } on TimeoutException {
+      _errorMessage = 'Request timed out. Please try again.';
+      return false;
+    } catch (e) {
+      _setLoading(false);
+      _errorMessage = e.toString();
       return false;
     } finally {
       _setLoading(false);
