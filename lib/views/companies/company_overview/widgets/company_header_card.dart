@@ -6,11 +6,15 @@ import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
 import '../../../../models/company_model.dart';
 
-/// Top identity header card on Company Overview with role, status, and copyable slug.
 class CompanyHeaderCard extends StatefulWidget {
-  final CompanyModel company;
+  final String role;
 
-  const CompanyHeaderCard({super.key, required this.company});
+  const CompanyHeaderCard({
+    super.key,
+    required this.company,
+    required this.role,
+  });
+  final CompanyBackEndModel company;
 
   @override
   State<CompanyHeaderCard> createState() => _CompanyHeaderCardState();
@@ -24,9 +28,9 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
     await Clipboard.setData(ClipboardData(text: slugUrl));
     if (!mounted) return;
     setState(() => _copied = true);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Copied $slugUrl to clipboard')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Copied $slugUrl to clipboard')));
     Future<void>.delayed(const Duration(seconds: 2), () {
       if (mounted) setState(() => _copied = false);
     });
@@ -62,9 +66,9 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
                       borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
                     ),
                     child: Text(
-                      widget.company.initials,
+                      widget.company.name[0].toUpperCase(),
                       style: AppTextStyles.headlineMd(
-                        color: AppColors.onSecondaryContainer,
+                        color: AppColors.white,
                       ).copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -75,7 +79,9 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
                       width: 14,
                       height: 14,
                       decoration: BoxDecoration(
-                        color: isActive ? AppColors.tertiary : AppColors.outline,
+                        color: isActive
+                            ? AppColors.tertiary
+                            : AppColors.outline,
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: AppColors.surfaceContainer,
@@ -112,7 +118,7 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          widget.company.roleLabel.toUpperCase(),
+                          widget.role.toUpperCase(),
                           style: AppTextStyles.labelSm(
                             color: AppColors.primary,
                           ),
@@ -172,11 +178,7 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(
-                Icons.verified,
-                size: 18,
-                color: AppColors.primary,
-              ),
+              const Icon(Icons.verified, size: 18, color: AppColors.primary),
             ],
           ),
           const SizedBox(height: 6),
@@ -194,11 +196,7 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.link,
-                      size: 14,
-                      color: AppColors.outline,
-                    ),
+                    const Icon(Icons.link, size: 14, color: AppColors.outline),
                     const SizedBox(width: 6),
                     Text(
                       'siterelay.io/${widget.company.slug}',

@@ -4,9 +4,6 @@ import '../constants/app_routes.dart';
 import '../models/project_model.dart';
 import '../views/auth/login/login_screen.dart';
 import '../views/auth/registration/registration_screen.dart';
-import '../views/intro/onboarding/onboarding_screen.dart';
-import '../views/intro/splash/splash_screen.dart';
-import '../views/intro/welcome/welcome_screen.dart';
 import '../views/companies/company_empty_states/company_empty_states_screen.dart';
 import '../views/companies/company_members/company_members_screen.dart';
 import '../views/companies/company_overview/company_overview_screen.dart';
@@ -29,14 +26,14 @@ import '../views/custom_navbar/profile/personal_information/personal_information
 import '../views/custom_navbar/profile/security_settings/security_settings_screen.dart';
 import '../views/custom_navbar/profile/user_profile/user_profile_screen.dart';
 import '../views/custom_navbar/projects/create_project/create_project_screen.dart';
-import '../views/custom_navbar/projects/project_members/add_project_member_screen.dart';
-import '../views/custom_navbar/projects/project_overview/project_overview_screen.dart';
-import '../views/custom_navbar/projects/projects_main/projects_main_screen.dart';
 import '../views/custom_navbar/projects/edit_project/edit_project_screen.dart';
 import '../views/custom_navbar/projects/project_access_restricted/project_access_restricted_screen.dart';
 import '../views/custom_navbar/projects/project_empty/project_empty_screen.dart';
 import '../views/custom_navbar/projects/project_member_details/project_member_details_screen.dart';
+import '../views/custom_navbar/projects/project_members/add_project_member_screen.dart';
 import '../views/custom_navbar/projects/project_members/project_members_screen.dart';
+import '../views/custom_navbar/projects/project_overview/project_overview_screen.dart';
+import '../views/custom_navbar/projects/projects_main/projects_main_screen.dart';
 import '../views/custom_navbar/tasks/all_tasks/all_tasks_screen.dart';
 import '../views/custom_navbar/tasks/assign_task/assign_task_screen.dart';
 import '../views/custom_navbar/tasks/create_task/create_task_screen.dart';
@@ -47,6 +44,9 @@ import '../views/custom_navbar/tasks/project_tasks_empty/project_tasks_empty_scr
 import '../views/custom_navbar/tasks/task_details/task_details_screen.dart';
 import '../views/custom_navbar/tasks/task_filters/task_filters_modal_screen.dart';
 import '../views/custom_navbar/tasks/update_task_status/update_task_status_modal_screen.dart';
+import '../views/intro/onboarding/onboarding_screen.dart';
+import '../views/intro/splash/splash_screen.dart';
+import '../views/intro/welcome/welcome_screen.dart';
 import '../views/notifications/notification_preferences/notification_preferences_screen.dart';
 import '../views/notifications/notifications_empty/notifications_empty_screen.dart';
 import '../views/notifications/notifications_list/notifications_screen.dart';
@@ -97,7 +97,10 @@ class AppRouter {
         return _buildRoute(const CompanySelectorScreen());
 
       case AppRoutes.companyOverview:
-        return _buildRoute(const CompanyOverviewScreen());
+        return MaterialPageRoute(
+          builder: (_) => const CompanyOverviewScreen(),
+          settings: settings,
+        );
 
       case AppRoutes.companyEmptyStates:
         return _buildRoute(const CompanyEmptyStatesScreen());

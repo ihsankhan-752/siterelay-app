@@ -7,6 +7,7 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../controllers/company_controller.dart';
+import '../../../models/membership_model.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 
@@ -28,7 +29,9 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _loadCompanies();
+      if (mounted) {
+        _loadCompanies();
+      }
     });
   }
 
@@ -54,21 +57,28 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
     await _loadCompanies();
   }
 
-  void _selectCompany(String companyId) {
+  void _selectCompany(MembershipModel membership) {
     setState(() {
-      _activeCompanyId = companyId;
+      _activeCompanyId = membership.company.id;
     });
 
-    Navigator.of(context).pushReplacementNamed(AppRoutes.companyOverview);
+    Navigator.of(
+      context,
+    ).pushReplacementNamed(AppRoutes.companyOverview, arguments: membership);
   }
 
   void _onSearchChanged(String value) {
-    setState(() => _searchQuery = value);
+    setState(() {
+      _searchQuery = value;
+    });
   }
 
   void _clearSearch() {
     _searchController.clear();
-    setState(() => _searchQuery = '');
+
+    setState(() {
+      _searchQuery = '';
+    });
   }
 
   @override
@@ -97,6 +107,8 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
         child: Column(
           children: [
             const AppTopBar(title: 'Company Selector', showBackButton: true),
+
+            // Header and search section.
             SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.screenMargin,
@@ -125,6 +137,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
               ),
             ),
 
+            // Company list section.
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -163,8 +176,10 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
           ],
         ),
       ),
+
+      // Create company button.
       bottomNavigationBar: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: PrimaryButton(
           title: 'Create New Company',
           leadingIcon: Icons.add_circle_outline,

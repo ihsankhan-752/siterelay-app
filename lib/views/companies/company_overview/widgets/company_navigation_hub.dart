@@ -5,9 +5,8 @@ import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
 import '../../../../models/company_model.dart';
 
-/// Workspace navigation hub card on Company Overview.
 class CompanyNavigationHub extends StatelessWidget {
-  final CompanyModel company;
+  final CompanyBackEndModel company;
   final VoidCallback onManageMembers;
   final VoidCallback onPendingInvitations;
   final VoidCallback onEditCompany;
@@ -29,8 +28,9 @@ class CompanyNavigationHub extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
             'WORKSPACE NAVIGATION',
-            style: AppTextStyles.labelSm(color: AppColors.outline)
-                .copyWith(letterSpacing: 0.9),
+            style: AppTextStyles.labelSm(
+              color: AppColors.outline,
+            ).copyWith(letterSpacing: 0.9),
           ),
         ),
         const SizedBox(height: AppSpacing.xs + 2),
@@ -46,7 +46,7 @@ class CompanyNavigationHub extends StatelessWidget {
                 icon: Icons.manage_accounts_outlined,
                 iconColor: AppColors.onSurface,
                 title: 'Manage Members',
-                subtitle: '${company.memberCount} members active across 4 pods',
+                subtitle: 'Manage your company members',
                 onTap: onManageMembers,
               ),
               const Divider(color: AppColors.surfaceContainerLow, height: 1),
@@ -54,8 +54,7 @@ class CompanyNavigationHub extends StatelessWidget {
                 icon: Icons.mark_email_unread_outlined,
                 iconColor: AppColors.secondary,
                 title: 'Pending Invitations',
-                subtitle: 'Awaiting admin & user verification',
-                badgeCount: company.pendingInvitationsCount,
+                subtitle: 'Review outstanding invitations',
                 onTap: onPendingInvitations,
               ),
               const Divider(color: AppColors.surfaceContainerLow, height: 1),
@@ -63,7 +62,7 @@ class CompanyNavigationHub extends StatelessWidget {
                 icon: Icons.tune,
                 iconColor: AppColors.onSurface,
                 title: 'Edit Company Details',
-                subtitle: 'Branding, telemetry hooks & domains',
+                subtitle: 'Update your company information',
                 onTap: onEditCompany,
               ),
             ],

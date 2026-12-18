@@ -3,19 +3,38 @@ import 'package:flutter/material.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
-import '../../../utils/lists/app_lists.dart';
+import '../../../models/membership_model.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
-import 'widgets/company_governance_card.dart';
 import 'widgets/company_header_card.dart';
-import 'widgets/company_metrics_grid.dart';
 import 'widgets/company_navigation_hub.dart';
 import 'widgets/company_overview_options_sheet.dart';
 
-/// Active company/workspace overview screen (`siterelay_company_overview`).
-class CompanyOverviewScreen extends StatelessWidget {
+class CompanyOverviewScreen extends StatefulWidget {
   const CompanyOverviewScreen({super.key});
+
+  @override
+  State<CompanyOverviewScreen> createState() => _CompanyOverviewScreenState();
+}
+
+class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
+  late MembershipModel membership;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+
+    if (arguments is! MembershipModel) {
+      throw FlutterError(
+        'CompanyOverviewScreen requires a MembershipModel as route arguments.',
+      );
+    }
+
+    membership = arguments;
+  }
 
   void _openCompanyMembers(BuildContext context) {
     Navigator.of(context).pushNamed(AppRoutes.companyMembers);
@@ -39,7 +58,7 @@ class CompanyOverviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final company = AppLists.companies.first;
+    final company = membership.company;
 
     return Scaffold(
       backgroundColor: AppColors.surface,
@@ -61,9 +80,12 @@ class CompanyOverviewScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    CompanyHeaderCard(company: company),
+                    CompanyHeaderCard(
+                      company: company,
+                      role: membership.roleInCompany,
+                    ),
                     const SizedBox(height: AppSpacing.lg),
-                    CompanyMetricsGrid(company: company),
+
                     const SizedBox(height: AppSpacing.lg),
                     CompanyNavigationHub(
                       company: company,
@@ -73,7 +95,7 @@ class CompanyOverviewScreen extends StatelessWidget {
                       onEditCompany: () => _openEditCompany(context),
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    CompanyGovernanceCard(company: company),
+
                     const SizedBox(height: AppSpacing.xl),
                     PrimaryButton(
                       title: '+ Invite Member',

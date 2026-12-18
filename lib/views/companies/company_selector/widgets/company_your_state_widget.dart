@@ -15,7 +15,7 @@ class CompanyYourSpaceWidget extends StatelessWidget {
   final String searchQuery;
   final String? activeCompanyId;
   final VoidCallback onRetry;
-  final ValueChanged<String> onCompanySelected;
+  final ValueChanged<MembershipModel> onCompanySelected;
 
   const CompanyYourSpaceWidget({
     super.key,
@@ -95,7 +95,7 @@ class CompanyYourSpaceWidget extends StatelessWidget {
               child: CompanyCardWidget(
                 membership: membership,
                 isSelected: membership.company.id == activeCompanyId,
-                onTap: () => onCompanySelected(membership.company.id),
+                onTap: () => onCompanySelected(membership),
               ),
             ),
           ),
