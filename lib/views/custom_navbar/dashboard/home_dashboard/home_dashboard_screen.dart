@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:siterelay/controllers/company_controller.dart';
 
 import '../../../../constants/app_routes.dart';
 import '../../../../constants/app_spacing.dart';
@@ -44,12 +46,29 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      context.read<CompanyController>().getMyCompanies();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final companyController = context.watch<CompanyController>();
+
+    final memberships = companyController.memberships;
+
+    final company = memberships.isNotEmpty ? memberships.first.company : null;
+
     final completedTasksCount =
         _baseCompletedTasksCount +
         _priorityTasks.where((task) => task.isCompleted).length;
-    final completionPercent =
-        ((completedTasksCount / _totalTasksCount) * 100).round();
+    final completionPercent = ((completedTasksCount / _totalTasksCount) * 100)
+        .round();
 
     return SafeArea(
       bottom: false,
@@ -74,16 +93,26 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DashboardTenantHeader(
-                    companyName: 'Acme Corp',
-                    companyInitials: 'AC',
-                    userFirstName: 'Alex',
-                    onCompanyTap: () {
-                      Navigator.of(
-                        context,
-                      ).pushNamed(AppRoutes.companySelector);
-                    },
-                  ),
+                  if (companyController.isLoading && company == null)
+                    const Center(child: CircularProgressIndicator())
+                  else if (company != null)
+                    DashboardTenantHeader(
+                      companyName: company.name,
+                      companyInitials: company.name
+                          .split(' ')
+                          .where((word) => word.isNotEmpty)
+                          .take(2)
+                          .map((word) => word[0].toUpperCase())
+                          .join(),
+                      userFirstName: 'Alex',
+                      onCompanyTap: () {
+                        Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.companySelector);
+                      },
+                    )
+                  else
+                    const Text('No company found'),
                   const SizedBox(height: AppSpacing.xl),
                   DashboardMetricsGrid(
                     totalProjects: _totalProjectsCount,

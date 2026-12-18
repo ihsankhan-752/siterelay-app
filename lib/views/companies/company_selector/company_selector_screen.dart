@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
-import '../../../models/company_model.dart';
-import '../../../utils/lists/app_lists.dart';
+import '../../../controllers/company_controller.dart';
+import '../../../models/membership_model.dart';
 import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
-import 'widgets/company_pending_invite_banner.dart';
-import 'widgets/company_selector_tile.dart';
-import 'widgets/join_invite_code_dialog.dart';
 
-/// Workspace / company switcher screen (`siterelay_company_selector`).
 class CompanySelectorScreen extends StatefulWidget {
   const CompanySelectorScreen({super.key});
 
@@ -22,26 +18,63 @@ class CompanySelectorScreen extends StatefulWidget {
 }
 
 class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
-  final _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
+
   String _searchQuery = '';
-  String _activeCompanyId = 'comp-acme';
+  String? _activeCompanyId;
 
-  final List<CompanyModel> _companies = List<CompanyModel>.from(
-    AppLists.companies,
-  );
+  @override
+  void initState() {
+    super.initState();
 
-  final List<CompanyInviteModel> _incomingInvites =
-      List<CompanyInviteModel>.from(AppLists.incomingCompanyInvites);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _loadCompanies();
+    });
+  }
 
-  List<CompanyModel> get _filteredCompanies {
-    final query = _searchQuery.trim().toLowerCase();
-    if (query.isEmpty) return _companies;
-    return _companies.where((company) {
-      return company.name.toLowerCase().contains(query) ||
-          company.shortName.toLowerCase().contains(query) ||
-          company.slug.toLowerCase().contains(query) ||
-          company.roleLabel.toLowerCase().contains(query);
-    }).toList();
+  Future<void> _loadCompanies() async {
+    final controller = context.read<CompanyController>();
+
+    await controller.getMyCompanies();
+
+    if (!mounted) return;
+
+    if (controller.memberships.isNotEmpty && _activeCompanyId == null) {
+      setState(() {
+        _activeCompanyId = controller.memberships.first.company.id;
+      });
+    }
+  }
+
+  Future<void> _openCreateCompany() async {
+    await Navigator.of(context).pushNamed(AppRoutes.createCompany);
+
+    if (!mounted) return;
+
+    await _loadCompanies();
+  }
+
+  void _selectCompany(MembershipModel membership) {
+    setState(() {
+      _activeCompanyId = membership.company.id;
+    });
+
+    Navigator.of(context).pushReplacementNamed(AppRoutes.companyOverview);
+  }
+
+  void _onSearchChanged(String value) {
+    setState(() {
+      _searchQuery = value;
+    });
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+
+    setState(() {
+      _searchQuery = '';
+    });
   }
 
   @override
@@ -50,91 +83,38 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
     super.dispose();
   }
 
-  void _onSearchChanged(String value) {
-    setState(() => _searchQuery = value);
-  }
-
-  void _clearSearch() {
-    _searchController.clear();
-    setState(() => _searchQuery = '');
-  }
-
-  void _selectCompany(CompanyModel company) {
-    setState(() => _activeCompanyId = company.id);
-    Navigator.of(context).pushReplacementNamed(AppRoutes.companyOverview);
-  }
-
-  void _openCreateCompany() {
-    Navigator.of(context).pushNamed(AppRoutes.createCompany);
-  }
-
-  void _dismissSelector() {
-    Navigator.of(context).maybePop();
-  }
-
-  void _acceptIncomingInvite(CompanyInviteModel invite) {
-    final newCompany = CompanyModel(
-      id: 'comp-${invite.id}',
-      workspaceCode: 'ws_8420_hs',
-      name: invite.companyName,
-      shortName: invite.companyName,
-      initials: invite.initials,
-      slug: 'hyperion-systems',
-      description: 'Joined workspace via incoming organization invitation.',
-      billingOwnerName: invite.invitedBy,
-      billingOwnerEmail: 'admin@hyperion.io',
-      establishedDate: 'October 2024',
-      timezone: 'UTC+00:00 (Greenwich Mean Time - London)',
-      planLabel: 'Enterprise',
-      seatsLabel: '10 / 25 Nodes',
-      currentUserRole: CompanyRole.member,
-      projectCount: 4,
-      activeProjectCount: 3,
-      memberCount: 14,
-      invitedCount: 1,
-      pendingInvitationsCount: 0,
-    );
-    setState(() {
-      _incomingInvites.removeWhere((item) => item.id == invite.id);
-      _companies.insert(0, newCompany);
-      _activeCompanyId = newCompany.id;
-    });
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Joined ${newCompany.name}.')));
-  }
-
-  void _declineIncomingInvite(CompanyInviteModel invite) {
-    setState(() {
-      _incomingInvites.removeWhere((item) => item.id == invite.id);
-    });
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Invitation declined.')));
-  }
-
   @override
   Widget build(BuildContext context) {
-    final companies = _filteredCompanies;
+    final controller = context.watch<CompanyController>();
+    final memberships = controller.memberships;
+
+    final query = _searchQuery.trim().toLowerCase();
+
+    final filteredMemberships = memberships.where((membership) {
+      final company = membership.company;
+
+      return company.name.toLowerCase().contains(query) ||
+          company.slug.toLowerCase().contains(query) ||
+          membership.roleInCompany.toLowerCase().contains(query);
+    }).toList();
 
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Company Selector',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Company Selector', showBackButton: true),
+
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.screenMargin,
-                  AppSpacing.sm,
+                  AppSpacing.md,
                   AppSpacing.screenMargin,
                   AppSpacing.xl,
                 ),
                 child: Container(
+                  width: double.infinity,
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceContainer,
@@ -143,156 +123,250 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Center(
-                        child: Container(
-                          width: 36,
-                          height: 4,
-                          margin: const EdgeInsets.only(bottom: AppSpacing.md),
-                          decoration: BoxDecoration(
-                            color: AppColors.outline.withValues(alpha: 0.6),
-                            borderRadius: BorderRadius.circular(
-                              AppSpacing.radiusFull,
-                            ),
-                          ),
-                        ),
+                      Text('Switch Company', style: AppTextStyles.headlineMd()),
+
+                      const SizedBox(height: AppSpacing.xs),
+
+                      Text(
+                        'Select a workspace to continue managing your projects.',
+                        style: AppTextStyles.bodySm(),
                       ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Switch Company',
-                                  style: AppTextStyles.headlineMd(),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'Select a workspace or organization to manage.',
-                                  style: AppTextStyles.bodySm(),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Material(
-                            color: AppColors.surfaceContainerHigh,
-                            shape: const CircleBorder(),
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: _dismissSelector,
-                              child: const SizedBox(
-                                width: 36,
-                                height: 36,
-                                child: Icon(
-                                  Icons.close,
-                                  size: 18,
-                                  color: AppColors.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+
                       const SizedBox(height: AppSpacing.lg),
+
+                      // Search
                       TextField(
                         controller: _searchController,
                         onChanged: _onSearchChanged,
                         style: AppTextStyles.bodyMd(),
                         decoration: InputDecoration(
-                          hintText: 'Search companies or organizations...',
-                          fillColor: AppColors.surfaceContainerLow,
+                          hintText: 'Search companies...',
                           filled: true,
-                          prefixIcon: const Icon(
-                            Icons.search,
-                            size: 20,
-                            color: AppColors.outline,
-                          ),
-                          suffixIcon: _searchController.text.isNotEmpty
+                          fillColor: AppColors.surfaceContainerLow,
+                          prefixIcon: const Icon(Icons.search, size: 20),
+                          suffixIcon: _searchQuery.isNotEmpty
                               ? IconButton(
                                   onPressed: _clearSearch,
-                                  icon: const Icon(
-                                    Icons.cancel,
-                                    size: 18,
-                                    color: AppColors.outline,
-                                  ),
+                                  icon: const Icon(Icons.close, size: 18),
                                 )
                               : null,
                         ),
                       ),
-                      if (_incomingInvites.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.lg),
-                        CompanyPendingInviteBanner(
-                          invite: _incomingInvites.first,
-                          totalPending: _incomingInvites.length,
-                          onAccept: () =>
-                              _acceptIncomingInvite(_incomingInvites.first),
-                          onDecline: () =>
-                              _declineIncomingInvite(_incomingInvites.first),
-                        ),
-                      ],
+
                       const SizedBox(height: AppSpacing.lg),
+
+                      // Section heading
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'YOUR WORKSPACES (${companies.length})',
+                            'YOUR WORKSPACES',
                             style: AppTextStyles.labelSm(
                               color: AppColors.outline,
                             ).copyWith(letterSpacing: 0.8),
                           ),
                           Text(
-                            'Sort: Recent',
+                            '${filteredMemberships.length}',
                             style: AppTextStyles.labelSm(
                               color: AppColors.primary,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.sm),
-                      if (companies.isEmpty)
+
+                      const SizedBox(height: AppSpacing.md),
+
+                      // Loading state
+                      if (controller.isLoading && memberships.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: AppSpacing.xl,
+                          ),
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      // Error state
+                      else if (controller.errorMessage != null &&
+                          memberships.isEmpty)
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             vertical: AppSpacing.lg,
                           ),
+                          child: Column(
+                            children: [
+                              const Icon(
+                                Icons.error_outline,
+                                size: 36,
+                                color: Colors.redAccent,
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                              Text(
+                                controller.errorMessage!,
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.bodySm(),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              TextButton(
+                                onPressed: _loadCompanies,
+                                child: const Text('Try Again'),
+                              ),
+                            ],
+                          ),
+                        )
+                      // No companies
+                      else if (memberships.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.xl,
+                          ),
+                          child: Center(
+                            child: Column(
+                              children: [
+                                Icon(
+                                  Icons.business_outlined,
+                                  size: 42,
+                                  color: AppColors.outline,
+                                ),
+                                const SizedBox(height: AppSpacing.md),
+                                Text(
+                                  'No Workspaces Yet',
+                                  style: AppTextStyles.bodyMd(),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  'Create your first company to get started.',
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyles.bodySm(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      // No search results
+                      else if (filteredMemberships.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.xl,
+                          ),
                           child: Center(
                             child: Text(
-                              'No workspaces match "${_searchController.text}".',
+                              'No workspaces found for "$_searchQuery".',
+                              textAlign: TextAlign.center,
                               style: AppTextStyles.bodySm(),
                             ),
                           ),
                         )
+                      // Company list
                       else
-                        ...companies.map(
-                          (company) => Padding(
+                        ...filteredMemberships.map((membership) {
+                          final company = membership.company;
+                          final isSelected = company.id == _activeCompanyId;
+
+                          return Padding(
                             padding: const EdgeInsets.only(
                               bottom: AppSpacing.sm,
                             ),
-                            child: CompanySelectorTile(
-                              company: company,
-                              isSelected: company.id == _activeCompanyId,
-                              onTap: () => _selectCompany(company),
+                            child: Material(
+                              color: AppColors.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(16),
+                                onTap: () => _selectCompany(membership),
+                                child: Container(
+                                  padding: const EdgeInsets.all(AppSpacing.md),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                      color: isSelected
+                                          ? AppColors.primary
+                                          : AppColors.outline.withValues(
+                                              alpha: 0.2,
+                                            ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 46,
+                                        height: 46,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.12,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          company.name.isNotEmpty
+                                              ? company.name[0].toUpperCase()
+                                              : '?',
+                                          style: AppTextStyles.bodyMd(
+                                            color: AppColors.primary,
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: AppSpacing.md),
+
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              company.name,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: AppTextStyles.bodyMd(),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              membership.roleInCompany,
+                                              style: AppTextStyles.bodySm(),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              company.slug,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: AppTextStyles.labelSm(
+                                                color: AppColors.outline,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: AppSpacing.sm),
+
+                                      if (isSelected)
+                                        Icon(
+                                          Icons.check_circle,
+                                          color: AppColors.primary,
+                                        )
+                                      else
+                                        Icon(
+                                          Icons.arrow_forward_ios,
+                                          size: 16,
+                                          color: AppColors.outline,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
+                          );
+                        }),
+
                       const SizedBox(height: AppSpacing.md),
+
+                      // Create company
                       PrimaryButton(
                         title: 'Create New Company',
                         leadingIcon: Icons.add_circle_outline,
                         height: AppSpacing.inputHeight,
                         onPressed: _openCreateCompany,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      SecondaryButton(
-                        title: 'Join with Workspace Invite Code',
-                        leading: const Icon(
-                          Icons.key_outlined,
-                          size: 18,
-                          color: AppColors.outline,
-                        ),
-                        backgroundColor: AppColors.surfaceContainerLow,
-                        foregroundColor: AppColors.onSurface,
-                        onPressed: () => showJoinInviteCodeDialog(context),
                       ),
                     ],
                   ),

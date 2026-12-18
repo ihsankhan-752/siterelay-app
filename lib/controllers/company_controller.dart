@@ -5,6 +5,8 @@ import 'package:siterelay/models/company_model.dart';
 import 'package:siterelay/services/company_services.dart';
 import 'package:siterelay/services/token_services.dart';
 
+import '../models/membership_model.dart';
+
 class CompanyController extends ChangeNotifier {
   final CompanyServices _companyServices;
   final TokenService _tokenService;
@@ -19,6 +21,9 @@ class CompanyController extends ChangeNotifier {
 
   CompanyBackEndModel? _createdCompany;
   CompanyBackEndModel? get createdCompany => _createdCompany;
+
+  List<MembershipModel> _memberships = [];
+  List<MembershipModel> get memberships => _memberships;
 
   Future<bool> createCompany({required String name}) async {
     if (name.trim().isEmpty) {
@@ -42,6 +47,32 @@ class CompanyController extends ChangeNotifier {
       );
 
       _createdCompany = company;
+      return true;
+    } on TimeoutException {
+      _errorMessage = 'Request timed out. Please try again.';
+      return false;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
+  Future<bool> getMyCompanies() async {
+    _setLoading(true);
+    _errorMessage = null;
+
+    try {
+      final token = await _tokenService.getToken();
+
+      if (token == null || token.isEmpty) {
+        _errorMessage = 'Authentication required. Please login again.';
+        return false;
+      }
+
+      _memberships = await _companyServices.getMyCompanies(token: token);
+
       return true;
     } on TimeoutException {
       _errorMessage = 'Request timed out. Please try again.';
