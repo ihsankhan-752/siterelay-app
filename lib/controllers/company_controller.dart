@@ -1,0 +1,61 @@
+import 'dart:async';
+
+import 'package:flutter/cupertino.dart';
+import 'package:siterelay/models/company_model.dart';
+import 'package:siterelay/services/company_services.dart';
+import 'package:siterelay/services/token_services.dart';
+
+class CompanyController extends ChangeNotifier {
+  final CompanyServices _companyServices;
+  final TokenService _tokenService;
+
+  CompanyController(this._companyServices, this._tokenService);
+
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  String? _errorMessage;
+  String? get errorMessage => _errorMessage;
+
+  CompanyBackEndModel? _createdCompany;
+  CompanyBackEndModel? get createdCompany => _createdCompany;
+
+  Future<bool> createCompany({required String name}) async {
+    if (name.trim().isEmpty) {
+      _errorMessage = "Company Name required";
+      notifyListeners();
+      return false;
+    }
+    _setLoading(true);
+    _errorMessage = null;
+    try {
+      final token = await _tokenService.getToken();
+
+      if (token == null || token.isEmpty) {
+        _errorMessage = "Authentication required. Please Login Again";
+        return false;
+      }
+
+      final company = await _companyServices.createCompany(
+        name: name,
+        token: token,
+      );
+
+      _createdCompany = company;
+      return true;
+    } on TimeoutException {
+      _errorMessage = 'Request timed out. Please try again.';
+      return false;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
+  void _setLoading(bool value) {
+    _isLoading = value;
+    notifyListeners();
+  }
+}

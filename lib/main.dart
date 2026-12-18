@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:siterelay/config/app_router.dart';
+import 'package:siterelay/controllers/company_controller.dart';
 import 'package:siterelay/services/api_services.dart';
 import 'package:siterelay/services/auth_services.dart';
+import 'package:siterelay/services/company_services.dart';
 import 'package:siterelay/services/token_services.dart';
 
 import 'constants/app_routes.dart';
@@ -24,12 +26,22 @@ class SiteRelayApp extends StatelessWidget {
       providers: [
         Provider(create: (_) => ApiService()),
         Provider(create: (_) => TokenService()),
+
         Provider(create: (context) => AuthServices(context.read<ApiService>())),
+        Provider(
+          create: (context) => CompanyServices(context.read<ApiService>()),
+        ),
 
         ChangeNotifierProvider(
           create: (context) => AuthController(
             context.read<TokenService>(),
             context.read<AuthServices>(),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => CompanyController(
+            context.read<CompanyServices>(),
+            context.read<TokenService>(),
           ),
         ),
       ],
