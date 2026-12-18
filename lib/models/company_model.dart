@@ -228,7 +228,7 @@ class PendingInvitationModel {
 
 class CompanyBackEndModel {
   final String id;
-  final String ownerId;
+  final String? ownerId;
   final String name;
   final String slug;
   final String status;
@@ -237,7 +237,7 @@ class CompanyBackEndModel {
 
   const CompanyBackEndModel({
     required this.id,
-    required this.ownerId,
+    this.ownerId,
     required this.name,
     required this.slug,
     required this.status,
