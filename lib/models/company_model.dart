@@ -169,10 +169,7 @@ class CompanyMemberModel {
 
   bool get isSuspended => status == MemberStatus.suspended;
 
-  CompanyMemberModel copyWith({
-    CompanyRole? role,
-    MemberStatus? status,
-  }) {
+  CompanyMemberModel copyWith({CompanyRole? role, MemberStatus? status}) {
     return CompanyMemberModel(
       id: id,
       fullName: fullName,
@@ -225,6 +222,42 @@ class PendingInvitationModel {
       sentLabel: sentLabel ?? this.sentLabel,
       expiresLabel: expiresLabel ?? this.expiresLabel,
       isExpiringSoon: isExpiringSoon ?? this.isExpiringSoon,
+    );
+  }
+}
+
+class CompanyBackEndModel {
+  final String id;
+  final String ownerId;
+  final String name;
+  final String slug;
+  final String status;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
+  const CompanyBackEndModel({
+    required this.id,
+    required this.ownerId,
+    required this.name,
+    required this.slug,
+    required this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory CompanyBackEndModel.fromJson(Map<String, dynamic> json) {
+    return CompanyBackEndModel(
+      id: json['_id'],
+      ownerId: json['ownerId'],
+      name: json['name'],
+      slug: json['slug'],
+      status: json['status'],
+      createdAt: json['createdAt'] != null
+          ? DateTime.parse(json['createdAt'])
+          : null,
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.parse(json['updatedAt'])
+          : null,
     );
   }
 }
