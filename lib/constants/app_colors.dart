@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Official SiteRelay "Obsidian Telemetry" color tokens aligned with
-/// `design_system.md` and the Google Stitch screen specifications.
 abstract final class AppColors {
-  // Brand & Primary Actions
-  static const Color primary = Color(0xFFC0C1FF);
+  static const Color primary = Color(0xFFF97316);
+
   static const Color onPrimary = Color(0xFF1000A9);
   static const Color primaryContainer = Color(0xFF8083FF);
   static const Color onPrimaryContainer = Color(0xFF0D0096);

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:siterelay/utils/custom_msg.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
+import '../../../controllers/company_controller.dart';
 import '../../../models/company_model.dart';
 import '../../../utils/validators.dart';
 import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 import '../../../widgets/text_fields/app_text_field.dart';
 
@@ -37,13 +39,7 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final route = ModalRoute.of(context);
 
-    debugPrint('EDIT SCREEN ROUTE: ${route?.settings.name}');
-    debugPrint('EDIT SCREEN ARGUMENTS: ${route?.settings.arguments}');
-    debugPrint(
-      'EDIT SCREEN ARGUMENT TYPE: ${route?.settings.arguments.runtimeType}',
-    );
     if (_initialized) return;
 
     final arguments = ModalRoute.of(context)?.settings.arguments;
@@ -88,20 +84,6 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(const SnackBar(content: Text('Company URL copied')));
-  }
-
-  void _handleSave() {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-
-    Navigator.of(context).pop({
-      'companyId': _company.id,
-      'name': _nameController.text.trim(),
-      'status': _selectedStatus,
-    });
-  }
-
-  void _cancel() {
-    Navigator.of(context).maybePop();
   }
 
   @override
@@ -165,7 +147,6 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
 
                     const SizedBox(height: AppSpacing.xl),
 
-                    // Company Information
                     Form(
                       key: _formKey,
                       child: Column(
@@ -249,7 +230,6 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
 
                           const SizedBox(height: AppSpacing.xl),
 
-                          // Company Status
                           Text(
                             'Company Status',
                             style: AppTextStyles.labelMd(
@@ -294,33 +274,50 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                         ],
                       ),
                     ),
-
-                    const SizedBox(height: AppSpacing.xl),
-
-                    // Save Changes
-                    PrimaryButton(
-                      title: 'Save Changes',
-                      leadingIcon: Icons.save_outlined,
-                      backgroundColor: AppColors.primaryContainer,
-                      foregroundColor: AppColors.onPrimary,
-                      height: AppSpacing.inputHeight,
-                      onPressed: _handleSave,
-                    ),
-
-                    const SizedBox(height: AppSpacing.sm),
-
-                    // Cancel
-                    SecondaryButton(
-                      title: 'Cancel',
-                      backgroundColor: AppColors.surfaceContainer,
-                      foregroundColor: AppColors.outline,
-                      onPressed: _cancel,
-                    ),
                   ],
                 ),
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Consumer<CompanyController>(
+          builder: (context, controller, child) {
+            return PrimaryButton(
+              title: controller.isLoading ? "Updating......." : 'Save Changes',
+              leadingIcon: Icons.save_outlined,
+              backgroundColor: AppColors.primaryContainer,
+              foregroundColor: AppColors.onPrimary,
+              height: AppSpacing.inputHeight,
+              onPressed: () async {
+                final success = await controller.updateCompanyInformation(
+                  companyId: _company.id,
+                  name: _nameController.text.trim().isNotEmpty
+                      ? _nameController.text.trim()
+                      : _company.name,
+
+                  status: _selectedStatus.isNotEmpty
+                      ? _selectedStatus
+                      : _company.status,
+                );
+                if (!context.mounted) return;
+                if (success) {
+                  showCustomErrorMsg(
+                    "Information Updated Successfully",
+                    context,
+                  );
+                  Navigator.pop(context, controller.updatedCompany);
+                } else {
+                  showCustomErrorMsg(
+                    controller.errorMessage ?? "Failed to Updated Information",
+                    context,
+                  );
+                }
+              },
+            );
+          },
         ),
       ),
     );

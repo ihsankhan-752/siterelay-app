@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
+import '../../../models/company_model.dart';
 import '../../../models/membership_model.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/buttons/secondary_button.dart';
@@ -20,9 +21,13 @@ class CompanyOverviewScreen extends StatefulWidget {
 class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
   late MembershipModel membership;
 
+  bool _isInitialized = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+
+    if (_isInitialized) return;
 
     final arguments = ModalRoute.of(context)?.settings.arguments;
 
@@ -33,6 +38,7 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
     }
 
     membership = arguments;
+    _isInitialized = true;
   }
 
   void _openCompanyMembers(BuildContext context) {
@@ -41,15 +47,6 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
 
   void _openPendingInvitations(BuildContext context) {
     Navigator.of(context).pushNamed(AppRoutes.pendingInvitations);
-  }
-
-  void _openEditCompany(BuildContext context) {
-    debugPrint('Company argument: ${membership.company}');
-    debugPrint('Company type: ${membership.company.runtimeType}');
-
-    Navigator.of(
-      context,
-    ).pushNamed(AppRoutes.editCompany, arguments: membership.company);
   }
 
   void _openInviteMember(BuildContext context) {
@@ -96,15 +93,7 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
                       onManageMembers: () => _openCompanyMembers(context),
                       onPendingInvitations: () =>
                           _openPendingInvitations(context),
-                      onEditCompany: () {
-                        final company = membership.company;
-
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.editCompany,
-                          arguments: company,
-                        );
-                      },
+                      onEditCompany: () => _openEditCompany(context),
                     ),
                     const SizedBox(height: AppSpacing.lg),
 
@@ -137,5 +126,34 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _openEditCompany(BuildContext context) async {
+    final updatedCompany = await Navigator.of(
+      context,
+    ).pushNamed(AppRoutes.editCompany, arguments: membership.company);
+
+    debugPrint('RETURNED COMPANY: $updatedCompany');
+    debugPrint('RETURNED TYPE: ${updatedCompany.runtimeType}');
+
+    if (!mounted || updatedCompany == null) return;
+
+    if (updatedCompany is CompanyBackEndModel) {
+      debugPrint('UPDATED NAME: ${updatedCompany.name}');
+      debugPrint('UPDATED STATUS: ${updatedCompany.status}');
+
+      setState(() {
+        membership = MembershipModel(
+          id: membership.id,
+          userId: membership.userId,
+          company: updatedCompany,
+          roleInCompany: membership.roleInCompany,
+          status: membership.status,
+        );
+      });
+
+      debugPrint('OVERVIEW COMPANY NAME: ${membership.company.name}');
+      debugPrint('OVERVIEW COMPANY STATUS: ${membership.company.status}');
+    }
   }
 }
