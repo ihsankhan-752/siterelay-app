@@ -9,7 +9,6 @@ import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 import 'widgets/company_header_card.dart';
 import 'widgets/company_navigation_hub.dart';
-import 'widgets/company_overview_options_sheet.dart';
 
 class CompanyOverviewScreen extends StatefulWidget {
   const CompanyOverviewScreen({super.key});
@@ -45,7 +44,12 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
   }
 
   void _openEditCompany(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.editCompany);
+    debugPrint('Company argument: ${membership.company}');
+    debugPrint('Company type: ${membership.company.runtimeType}');
+
+    Navigator.of(
+      context,
+    ).pushNamed(AppRoutes.editCompany, arguments: membership.company);
   }
 
   void _openInviteMember(BuildContext context) {
@@ -68,7 +72,7 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
             AppTopBar(
               title: 'Company Overview',
               showBackButton: true,
-              onMoreTap: () => showCompanyOverviewOptionsSheet(context),
+              // onMoreTap: () => showCompanyOverviewOptionsSheet(context),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -92,7 +96,15 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
                       onManageMembers: () => _openCompanyMembers(context),
                       onPendingInvitations: () =>
                           _openPendingInvitations(context),
-                      onEditCompany: () => _openEditCompany(context),
+                      onEditCompany: () {
+                        final company = membership.company;
+
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.editCompany,
+                          arguments: company,
+                        );
+                      },
                     ),
                     const SizedBox(height: AppSpacing.lg),
 

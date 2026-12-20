@@ -5,16 +5,12 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
 import '../../../models/company_model.dart';
-import '../../../utils/lists/app_lists.dart';
 import '../../../utils/validators.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 import '../../../widgets/text_fields/app_text_field.dart';
-import '../widgets/company_form_sections.dart';
-import 'widgets/edit_company_header_card.dart';
 
-/// Edit company settings & danger zone screen (`siterelay_edit_company`).
 class EditCompanyScreen extends StatefulWidget {
   const EditCompanyScreen({super.key});
 
@@ -24,52 +20,60 @@ class EditCompanyScreen extends StatefulWidget {
 
 class _EditCompanyScreenState extends State<EditCompanyScreen> {
   final _formKey = GlobalKey<FormState>();
-  late CompanyModel _company;
+
+  late CompanyBackEndModel _company;
   late final TextEditingController _nameController;
-  late final TextEditingController _descController;
-  late String _selectedTimezone;
-  late bool _escalationBypass;
-  late bool _hasCustomLogo;
+
+  late String _selectedStatus;
+
+  bool _initialized = false;
+
+  static const List<String> _companyStatuses = [
+    'active',
+    'inactive',
+    'suspended',
+  ];
 
   @override
-  void initState() {
-    super.initState();
-    _company = AppLists.companies.first;
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+
+    debugPrint('EDIT SCREEN ROUTE: ${route?.settings.name}');
+    debugPrint('EDIT SCREEN ARGUMENTS: ${route?.settings.arguments}');
+    debugPrint(
+      'EDIT SCREEN ARGUMENT TYPE: ${route?.settings.arguments.runtimeType}',
+    );
+    if (_initialized) return;
+
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+
+    if (arguments is! CompanyBackEndModel) {
+      throw FlutterError(
+        'EditCompanyScreen requires CompanyBackEndModel as route arguments.',
+      );
+    }
+
+    _company = arguments;
+
     _nameController = TextEditingController(text: _company.name);
-    _descController = TextEditingController(text: _company.description);
-    _selectedTimezone = AppLists.companyTimezones.contains(_company.timezone)
-        ? _company.timezone
-        : AppLists.companyTimezones.first;
-    _escalationBypass = _company.criticalEscalationBypass;
-    _hasCustomLogo = _company.hasCustomLogo;
+
+    _selectedStatus = _company.status;
+
+    _initialized = true;
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _descController.dispose();
+    if (_initialized) {
+      _nameController.dispose();
+    }
+
     super.dispose();
   }
 
   void _onNameChanged(String _) {
     setState(() {});
-  }
-
-  void _toggleLogo() {
-    setState(() => _hasCustomLogo = !_hasCustomLogo);
-  }
-
-  void _setLogo(bool value) {
-    setState(() => _hasCustomLogo = value);
-  }
-
-  void _onTimezoneChanged(String? value) {
-    if (value == null) return;
-    setState(() => _selectedTimezone = value);
-  }
-
-  void _onEscalationChanged(bool value) {
-    setState(() => _escalationBypass = value);
   }
 
   String? _validateCompanyName(String? value) {
@@ -80,60 +84,24 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
     Clipboard.setData(
       ClipboardData(text: 'https://siterelay.io/${_company.slug}'),
     );
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Slug URL copied')),
-    );
-  }
 
-  void _cancel() {
-    Navigator.of(context).maybePop();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Company URL copied')));
   }
 
   void _handleSave() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    setState(() {
-      _company = _company.copyWith(
-        name: _nameController.text.trim(),
-        description: _descController.text.trim(),
-        timezone: _selectedTimezone,
-        criticalEscalationBypass: _escalationBypass,
-        hasCustomLogo: _hasCustomLogo,
-      );
+
+    Navigator.of(context).pop({
+      'companyId': _company.id,
+      'name': _nameController.text.trim(),
+      'status': _selectedStatus,
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Workspace settings saved (200 OK).')),
-    );
-    Navigator.of(context).maybePop();
   }
 
-  Future<void> _confirmDangerAction({required bool isDelete}) async {
-    final confirmed = await showCompanyDangerConfirmDialog(
-      context,
-      company: _company,
-      isDelete: isDelete,
-    );
-    if (!confirmed || !mounted) return;
-
-    if (isDelete) {
-      if (AppLists.companies.length <= 1) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Cannot delete the only remaining workspace.'),
-          ),
-        );
-        return;
-      }
-      Navigator.of(context).maybePop();
-    } else {
-      setState(() {
-        _company = _company.copyWith(status: CompanyStatus.archived);
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Workspace archived. Telemetry workers paused.'),
-        ),
-      );
-    }
+  void _cancel() {
+    Navigator.of(context).maybePop();
   }
 
   @override
@@ -143,10 +111,8 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Edit Company',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Edit Company', showBackButton: true),
+
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -158,56 +124,48 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              'WORKSPACE ID ',
-                              style: AppTextStyles.labelSm(),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceContainer,
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: Column(
+                        children: [
+                          CircleAvatar(
+                            radius: 36,
+                            backgroundColor: AppColors.primaryContainer,
+                            child: Text(
+                              _company.name.isNotEmpty
+                                  ? _company.name[0].toUpperCase()
+                                  : 'C',
+                              style: AppTextStyles.labelLg(
+                                color: AppColors.onPrimaryContainer,
                               ),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceContainerLow,
-                                borderRadius: BorderRadius.circular(
-                                  AppSpacing.radiusDefault,
-                                ),
-                              ),
-                              child: Text(
-                                _company.workspaceCode,
-                                style: AppTextStyles.dataMono(
-                                  fontSize: 12,
-                                  color: AppColors.primaryFixedDim,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        TextButton(
-                          onPressed: _handleSave,
-                          child: Text(
-                            'Save',
-                            style: AppTextStyles.labelLg(
-                              color: AppColors.primary,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: AppSpacing.md),
+                          Text(
+                            _company.name,
+                            style: AppTextStyles.labelLg(
+                              color: AppColors.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            'Company Logo',
+                            style: AppTextStyles.bodySm(
+                              color: AppColors.outline,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    EditCompanyIdentityHeaderCard(
-                      company: _company,
-                      hasCustomLogo: _hasCustomLogo,
-                      onToggleLogo: _toggleLogo,
-                      onSelectLogo: () => _setLogo(true),
-                      onRemoveLogo: () => _setLogo(false),
-                    ),
+
                     const SizedBox(height: AppSpacing.xl),
+
+                    // Company Information
                     Form(
                       key: _formKey,
                       child: Column(
@@ -233,25 +191,19 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                             validator: _validateCompanyName,
                             onChanged: _onNameChanged,
                           ),
+
                           const SizedBox(height: AppSpacing.lg),
-                          Row(
-                            children: [
-                              Text(
-                                'Company URL Slug',
-                                style: AppTextStyles.labelMd(
-                                  color: AppColors.onSurface,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '(Fixed)',
-                                style: AppTextStyles.labelSm(
-                                  color: AppColors.outline,
-                                ),
-                              ),
-                            ],
+
+                          // Fixed Company Slug
+                          Text(
+                            'Company URL Slug',
+                            style: AppTextStyles.labelMd(
+                              color: AppColors.onSurface,
+                            ),
                           ),
+
                           const SizedBox(height: 6),
+
                           Container(
                             height: 48,
                             padding: const EdgeInsets.symmetric(
@@ -270,7 +222,9 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                                   size: 18,
                                   color: AppColors.outline,
                                 ),
+
                                 const SizedBox(width: AppSpacing.sm),
+
                                 Expanded(
                                   child: Text(
                                     'siterelay.io/${_company.slug}',
@@ -280,6 +234,7 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                                     ),
                                   ),
                                 ),
+
                                 IconButton(
                                   onPressed: _copySlugUrl,
                                   icon: const Icon(
@@ -291,114 +246,58 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(
-                                Icons.info_outline,
-                                size: 14,
-                                color: AppColors.outline,
-                              ),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  'Changing workspace slug requires domain migration support and SRE redirect validation.',
-                                  style: AppTextStyles.bodySm(
-                                    color: AppColors.outline,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.lg),
-                          AppTextField(
-                            label: 'Company Description',
-                            hintText: 'Describe your organization...',
-                            controller: _descController,
-                            maxLines: 3,
-                            fillColor: AppColors.surfaceContainer,
-                          ),
-                          const SizedBox(height: AppSpacing.lg),
+
+                          const SizedBox(height: AppSpacing.xl),
+
+                          // Company Status
                           Text(
-                            'Organization Timezone & Locale',
+                            'Company Status',
                             style: AppTextStyles.labelMd(
                               color: AppColors.onSurface,
                             ),
                           ),
+
                           const SizedBox(height: 6),
+
                           DropdownButtonFormField<String>(
-                            initialValue: _selectedTimezone,
+                            initialValue: _selectedStatus,
                             dropdownColor: AppColors.surfaceContainerHigh,
                             icon: const Icon(
                               Icons.expand_more,
                               color: AppColors.outline,
                             ),
                             style: AppTextStyles.bodyMd(),
-                            decoration: const InputDecoration(
-                              fillColor: AppColors.surfaceContainer,
+                            decoration: InputDecoration(
                               filled: true,
-                            ),
-                            items: AppLists.companyTimezones
-                                .map(
-                                  (tz) => DropdownMenuItem<String>(
-                                    value: tz,
-                                    child: Text(
-                                      tz,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: _onTimezoneChanged,
-                          ),
-                          const SizedBox(height: AppSpacing.lg),
-                          Container(
-                            padding: const EdgeInsets.all(AppSpacing.md),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceContainer,
-                              borderRadius: BorderRadius.circular(
-                                AppSpacing.radiusXl,
+                              fillColor: AppColors.surfaceContainer,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(
+                                  AppSpacing.radiusXl,
+                                ),
+                                borderSide: BorderSide.none,
                               ),
                             ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Critical Escalation Bypass',
-                                        style: AppTextStyles.labelMd(
-                                          color: AppColors.onSurface,
-                                        ),
-                                      ),
-                                      Text(
-                                        'Notify workspace owner on SEV-1 failure',
-                                        style: AppTextStyles.bodySm(),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Switch.adaptive(
-                                  value: _escalationBypass,
-                                  activeThumbColor: AppColors.onPrimary,
-                                  activeTrackColor: AppColors.primaryContainer,
-                                  onChanged: _onEscalationChanged,
-                                ),
-                              ],
-                            ),
+                            items: _companyStatuses.map((status) {
+                              return DropdownMenuItem<String>(
+                                value: status,
+                                child: Text(status.toUpperCase()),
+                              );
+                            }).toList(),
+                            onChanged: (value) {
+                              if (value == null) return;
+
+                              setState(() {
+                                _selectedStatus = value;
+                              });
+                            },
                           ),
                         ],
                       ),
                     ),
+
                     const SizedBox(height: AppSpacing.xl),
-                    CompanyDangerZoneCard(
-                      onArchive: () => _confirmDangerAction(isDelete: false),
-                      onDelete: () => _confirmDangerAction(isDelete: true),
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
+
+                    // Save Changes
                     PrimaryButton(
                       title: 'Save Changes',
                       leadingIcon: Icons.save_outlined,
@@ -407,7 +306,10 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
                       height: AppSpacing.inputHeight,
                       onPressed: _handleSave,
                     ),
+
                     const SizedBox(height: AppSpacing.sm),
+
+                    // Cancel
                     SecondaryButton(
                       title: 'Cancel',
                       backgroundColor: AppColors.surfaceContainer,

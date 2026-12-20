@@ -7,4 +7,5 @@ class ApiConfig {
   static const String login = '/auth/login';
 
   static const String companies = '/companies';
+  static String companyById(String companyId) => '$companies/$companyId';
 }

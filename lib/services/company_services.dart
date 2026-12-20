@@ -29,4 +29,27 @@ class CompanyServices {
 
     return memberships.map((item) => MembershipModel.fromJson(item)).toList();
   }
+
+  Future<CompanyBackEndModel> updateCompanyInformation({
+    required String companyId,
+    required String token,
+    String? name,
+    String? status,
+  }) async {
+    final Map<String, dynamic> body = {};
+    if (name != null) {
+      body['name'] = name;
+    }
+    if (status != null) {
+      body['status'] = status;
+    }
+
+    final response = await _apiService.patch(
+      ApiConfig.companyById(companyId),
+      body: body,
+      token: token,
+    );
+
+    return CompanyBackEndModel.fromJson(response['updatedInformation']);
+  }
 }

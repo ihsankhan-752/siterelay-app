@@ -63,6 +63,7 @@ class AppRouter {
   AppRouter._();
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+    debugPrint('ROUTE: ${settings.name} | ARGUMENTS: ${settings.arguments}');
     switch (settings.name) {
       case AppRoutes.splash:
         return _buildRoute(const SplashScreen());
@@ -109,7 +110,10 @@ class AppRouter {
         return _buildRoute(const CreateCompanyScreen());
 
       case AppRoutes.editCompany:
-        return _buildRoute(const EditCompanyScreen());
+        return MaterialPageRoute(
+          builder: (_) => const EditCompanyScreen(),
+          settings: settings,
+        );
 
       case AppRoutes.companyMembers:
         return _buildRoute(const CompanyMembersScreen());
