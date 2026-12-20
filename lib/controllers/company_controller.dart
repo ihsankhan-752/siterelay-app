@@ -25,6 +25,9 @@ class CompanyController extends ChangeNotifier {
   List<MembershipModel> _memberships = [];
   List<MembershipModel> get memberships => _memberships;
 
+  CompanyBackEndModel? _updatedCompany;
+  CompanyBackEndModel? get updatedCompany => _updatedCompany;
+
   Future<bool> createCompany({required String name}) async {
     if (name.trim().isEmpty) {
       _errorMessage = "Company Name required";
@@ -76,6 +79,44 @@ class CompanyController extends ChangeNotifier {
       return true;
     } on TimeoutException {
       _errorMessage = 'Request timed out. Please try again.';
+      return false;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
+  Future<bool> updateCompanyInformation({
+    required String companyId,
+    String? name,
+    String? status,
+  }) async {
+    if (name != null && name.trim().isEmpty) {
+      _errorMessage = 'Company name is required.';
+      notifyListeners();
+      return false;
+    }
+    _setLoading(true);
+    _errorMessage = null;
+    try {
+      final token = await _tokenService.getToken();
+      if (token == null || token.isEmpty) {
+        _errorMessage = "Authentication required. Please login again";
+        return false;
+      }
+      final company = await _companyServices.updateCompanyInformation(
+        companyId: companyId,
+        token: token,
+        name: name?.trim(),
+        status: status,
+      );
+
+      _updatedCompany = company;
+      return true;
+    } on TimeoutException {
+      _errorMessage = "Request time out. Please try again";
       return false;
     } catch (e) {
       _errorMessage = e.toString();
