@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
+import '../../../controllers/company_controller.dart';
 import '../../../models/company_model.dart';
 import '../../../models/membership_model.dart';
 import '../../../widgets/buttons/primary_button.dart';
@@ -42,7 +44,9 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
   }
 
   void _openCompanyMembers(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.companyMembers);
+    Navigator.of(
+      context,
+    ).pushNamed(AppRoutes.companyMembers, arguments: membership.company);
   }
 
   void _openPendingInvitations(BuildContext context) {
@@ -82,7 +86,7 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
                 child: Column(
                   children: [
                     CompanyHeaderCard(
-                      company: company,
+                      company: company!,
                       role: membership.roleInCompany,
                     ),
                     const SizedBox(height: AppSpacing.lg),
@@ -90,6 +94,10 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
                     const SizedBox(height: AppSpacing.lg),
                     CompanyNavigationHub(
                       company: company,
+                      memberCount: context
+                          .watch<CompanyController>()
+                          .companyMembers
+                          .length,
                       onManageMembers: () => _openCompanyMembers(context),
                       onPendingInvitations: () =>
                           _openPendingInvitations(context),
@@ -151,9 +159,6 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
           status: membership.status,
         );
       });
-
-      debugPrint('OVERVIEW COMPANY NAME: ${membership.company.name}');
-      debugPrint('OVERVIEW COMPANY STATUS: ${membership.company.status}');
     }
   }
 }

@@ -116,7 +116,10 @@ class AppRouter {
         );
 
       case AppRoutes.companyMembers:
-        return _buildRoute(const CompanyMembersScreen());
+        return MaterialPageRoute(
+          builder: (_) => const CompanyMembersScreen(),
+          settings: settings,
+        );
 
       case AppRoutes.inviteMember:
         return _buildRoute(const InviteMemberScreen());

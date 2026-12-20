@@ -3,26 +3,38 @@ import 'package:flutter/material.dart';
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
-import '../../../../models/company_model.dart';
+import '../../../../models/membership_model.dart';
 
-/// Member roster list item matching `siterelay_company_members/code.html`.
 class CompanyMemberCard extends StatelessWidget {
-  final CompanyMemberModel member;
+  final MembershipModel member;
   final VoidCallback onTap;
-  final VoidCallback onMoreTap;
 
   const CompanyMemberCard({
     super.key,
     required this.member,
     required this.onTap,
-    required this.onMoreTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isSuspended = member.isSuspended;
-    final isOwner = member.role == CompanyRole.owner;
-    final isAdmin = member.role == CompanyRole.admin;
+    final name = member.member?.name.trim() ?? '';
+    final email = member.member?.email ?? '';
+
+    final role = member.roleInCompany.toLowerCase();
+    final status = member.status.toLowerCase();
+
+    final isSuspended = status == 'suspended';
+    final isOwner = role == 'owner';
+    final isAdmin = role == 'admin';
+
+    final initials = name.isEmpty
+        ? '?'
+        : name
+              .split(RegExp(r'\s+'))
+              .where((part) => part.isNotEmpty)
+              .take(2)
+              .map((part) => part[0].toUpperCase())
+              .join();
 
     final (badgeLabel, badgeBg, badgeFg) = isSuspended
         ? (
@@ -31,22 +43,18 @@ class CompanyMemberCard extends StatelessWidget {
             AppColors.errorSoft,
           )
         : isOwner
-            ? (
-                'OWNER',
-                AppColors.primary.withValues(alpha: 0.2),
-                AppColors.primary,
-              )
-            : isAdmin
-                ? (
-                    'ADMIN',
-                    AppColors.secondaryContainer.withValues(alpha: 0.4),
-                    AppColors.secondary,
-                  )
-                : (
-                    'MEMBER',
-                    AppColors.surfaceContainerHigh,
-                    AppColors.onSurfaceVariant,
-                  );
+        ? ('OWNER', AppColors.primary.withValues(alpha: 0.2), AppColors.primary)
+        : isAdmin
+        ? (
+            'ADMIN',
+            AppColors.secondaryContainer.withValues(alpha: 0.4),
+            AppColors.secondary,
+          )
+        : (
+            'MEMBER',
+            AppColors.surfaceContainerHigh,
+            AppColors.onSurfaceVariant,
+          );
 
     return Opacity(
       opacity: isSuspended ? 0.85 : 1.0,
@@ -82,22 +90,22 @@ class CompanyMemberCard extends StatelessWidget {
                         color: isOwner
                             ? null
                             : (isAdmin
-                                ? AppColors.surfaceContainerHigh
-                                : AppColors.surfaceContainerLow),
+                                  ? AppColors.surfaceContainerHigh
+                                  : AppColors.surfaceContainerLow),
                         borderRadius: BorderRadius.circular(
                           AppSpacing.radiusXl,
                         ),
                       ),
                       child: Text(
-                        member.initials,
+                        initials,
                         style: AppTextStyles.headlineSm(
                           color: isOwner
                               ? AppColors.onPrimary
                               : isAdmin
-                                  ? AppColors.secondary
-                                  : isSuspended
-                                      ? AppColors.outline
-                                      : AppColors.onSurfaceVariant,
+                              ? AppColors.secondary
+                              : isSuspended
+                              ? AppColors.outline
+                              : AppColors.onSurfaceVariant,
                         ),
                       ),
                     ),
@@ -137,18 +145,11 @@ class CompanyMemberCard extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            member.fullName,
+                            name.isEmpty ? 'Unknown Member' : name,
                             style: AppTextStyles.headlineSm().copyWith(
                               fontSize: 16,
                             ),
                           ),
-                          if (member.isCurrentUser)
-                            Text(
-                              '(You)',
-                              style: AppTextStyles.labelSm(
-                                color: AppColors.onSurfaceVariant,
-                              ),
-                            ),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
@@ -169,21 +170,12 @@ class CompanyMemberCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        member.email,
+                        email,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.bodySm(),
                       ),
                     ],
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Member options',
-                  onPressed: onMoreTap,
-                  icon: const Icon(
-                    Icons.more_vert,
-                    size: 20,
-                    color: AppColors.onSurfaceVariant,
                   ),
                 ),
               ],

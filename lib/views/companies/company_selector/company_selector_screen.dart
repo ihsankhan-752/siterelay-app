@@ -44,7 +44,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
 
     if (_activeCompanyId == null && controller.memberships.isNotEmpty) {
       setState(() {
-        _activeCompanyId = controller.memberships.first.company.id;
+        _activeCompanyId = controller.memberships.first.company!.id;
       });
     }
   }
@@ -59,7 +59,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
 
   void _selectCompany(MembershipModel membership) {
     setState(() {
-      _activeCompanyId = membership.company.id;
+      _activeCompanyId = membership.company!.id;
     });
 
     Navigator.of(
@@ -96,7 +96,7 @@ class _CompanySelectorScreenState extends State<CompanySelectorScreen> {
     final memberships = controller.memberships.where((membership) {
       final company = membership.company;
 
-      return company.name.toLowerCase().contains(query) ||
+      return company!.name.toLowerCase().contains(query) ||
           company.slug.toLowerCase().contains(query) ||
           membership.roleInCompany.toLowerCase().contains(query);
     }).toList();

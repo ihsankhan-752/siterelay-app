@@ -94,7 +94,7 @@ class CompanyYourSpaceWidget extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: CompanyCardWidget(
                 membership: membership,
-                isSelected: membership.company.id == activeCompanyId,
+                isSelected: membership.company!.id == activeCompanyId,
                 onTap: () => onCompanySelected(membership),
               ),
             ),

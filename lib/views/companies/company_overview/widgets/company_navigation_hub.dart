@@ -10,6 +10,7 @@ class CompanyNavigationHub extends StatelessWidget {
   final VoidCallback onManageMembers;
   final VoidCallback onPendingInvitations;
   final VoidCallback onEditCompany;
+  final int memberCount;
 
   const CompanyNavigationHub({
     super.key,
@@ -17,6 +18,7 @@ class CompanyNavigationHub extends StatelessWidget {
     required this.onManageMembers,
     required this.onPendingInvitations,
     required this.onEditCompany,
+    required this.memberCount,
   });
 
   @override
@@ -64,6 +66,7 @@ class CompanyNavigationHub extends StatelessWidget {
                 title: 'Edit Company Details',
                 subtitle: 'Update your company information',
                 onTap: onEditCompany,
+                badgeCount: memberCount,
               ),
             ],
           ),

@@ -8,4 +8,6 @@ class ApiConfig {
 
   static const String companies = '/companies';
   static String companyById(String companyId) => '$companies/$companyId';
+  static String companyMembers(String companyId) =>
+      '$companies/$companyId/members';
 }

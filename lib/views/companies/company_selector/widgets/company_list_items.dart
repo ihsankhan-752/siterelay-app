@@ -49,7 +49,9 @@ class CompanyCardWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  company.name.isNotEmpty ? company.name[0].toUpperCase() : '?',
+                  company!.name.isNotEmpty
+                      ? company.name[0].toUpperCase()
+                      : '?',
                   style: AppTextStyles.bodyMd(color: AppColors.primary),
                 ),
               ),

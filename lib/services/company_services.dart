@@ -52,4 +52,18 @@ class CompanyServices {
 
     return CompanyBackEndModel.fromJson(response['updatedInformation']);
   }
+
+  Future<List<MembershipModel>> getCompanyMembers({
+    required String companyId,
+    required String token,
+  }) async {
+    final response = await _apiService.get(
+      ApiConfig.companyMembers(companyId),
+      token: token,
+    );
+
+    final List members = response['members'];
+
+    return members.map((item) => MembershipModel.fromJson(item)).toList();
+  }
 }

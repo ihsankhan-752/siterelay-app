@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
+import '../../../controllers/company_controller.dart';
 import '../../../models/company_model.dart';
-import '../../../utils/lists/app_lists.dart';
+import '../../../models/membership_model.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 import 'widgets/company_member_card.dart';
 import 'widgets/company_members_widgets.dart';
 import 'widgets/member_role_filter_row.dart';
-import 'widgets/quick_invite_bottom_sheet.dart';
 
-/// Company members directory & quick invite screen (`siterelay_company_members`).
 class CompanyMembersScreen extends StatefulWidget {
   const CompanyMembersScreen({super.key});
 
@@ -21,14 +21,39 @@ class CompanyMembersScreen extends StatefulWidget {
 
 class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
   final TextEditingController _searchController = TextEditingController();
-  late List<CompanyMemberModel> _members;
+
+  late CompanyBackEndModel company;
+
+  bool _isInitialized = false;
+
   String _searchQuery = '';
   MemberRoleFilter _roleFilter = MemberRoleFilter.all;
 
   @override
-  void initState() {
-    super.initState();
-    _members = List<CompanyMemberModel>.from(AppLists.companyMembers);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (_isInitialized) return;
+
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+
+    if (arguments is! CompanyBackEndModel) {
+      throw FlutterError(
+        'CompanyMembersScreen requires a CompanyBackEndModel '
+        'as route arguments.',
+      );
+    }
+
+    company = arguments;
+    _isInitialized = true;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      context.read<CompanyController>().getCompanyMembers(
+        companyId: company.id,
+      );
+    });
   }
 
   @override
@@ -37,32 +62,41 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
     super.dispose();
   }
 
-  List<CompanyMemberModel> get _filteredMembers {
-    final q = _searchQuery.trim().toLowerCase();
-    return _members.where((m) {
+  List<MembershipModel> _filteredMembers(List<MembershipModel> members) {
+    final query = _searchQuery.trim().toLowerCase();
+
+    return members.where((member) {
+      final role = member.roleInCompany.toLowerCase();
+
       final matchesRole = switch (_roleFilter) {
         MemberRoleFilter.all => true,
-        MemberRoleFilter.owner => m.role == CompanyRole.owner,
-        MemberRoleFilter.admin => m.role == CompanyRole.admin,
-        MemberRoleFilter.member => m.role == CompanyRole.member,
+        MemberRoleFilter.owner => role == 'owner',
+        MemberRoleFilter.admin => role == 'admin',
+        MemberRoleFilter.member => role == 'member',
       };
+
+      final name = member.member?.name.toLowerCase() ?? '';
+      final email = member.member?.email.toLowerCase() ?? '';
+
       final matchesQuery =
-          q.isEmpty ||
-          m.fullName.toLowerCase().contains(q) ||
-          m.email.toLowerCase().contains(q);
+          query.isEmpty || name.contains(query) || email.contains(query);
+
       return matchesRole && matchesQuery;
     }).toList();
   }
 
-  int _countMembersByRole(MemberRoleFilter filter) {
+  int _countMembersByRole(
+    List<MembershipModel> members,
+    MemberRoleFilter filter,
+  ) {
     return switch (filter) {
-      MemberRoleFilter.all => _members.length,
+      MemberRoleFilter.all => members.length,
       MemberRoleFilter.owner =>
-        _members.where((m) => m.role == CompanyRole.owner).length,
+        members.where((m) => m.roleInCompany.toLowerCase() == 'owner').length,
       MemberRoleFilter.admin =>
-        _members.where((m) => m.role == CompanyRole.admin).length,
+        members.where((m) => m.roleInCompany.toLowerCase() == 'admin').length,
       MemberRoleFilter.member =>
-        _members.where((m) => m.role == CompanyRole.member).length,
+        members.where((m) => m.roleInCompany.toLowerCase() == 'member').length,
     };
   }
 
@@ -81,36 +115,11 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
 
   void _resetFilters() {
     _searchController.clear();
+
     setState(() {
       _searchQuery = '';
       _roleFilter = MemberRoleFilter.all;
     });
-  }
-
-  void _toggleSuspendMember(String memberId) {
-    final idx = _members.indexWhere((m) => m.id == memberId);
-    if (idx == -1) return;
-    final current = _members[idx];
-    if (current.role == CompanyRole.owner) return;
-    setState(() {
-      _members[idx] = current.copyWith(
-        status: current.isSuspended
-            ? MemberStatus.active
-            : MemberStatus.suspended,
-      );
-    });
-  }
-
-  void _handleSendInvite(String email, CompanyRole role) {
-    // Frontend-only static demo; member list displays existing company directory.
-  }
-
-  void _openPendingInvitations() {
-    Navigator.of(context).pushNamed(AppRoutes.pendingInvitations);
-  }
-
-  void _openInviteMember() {
-    Navigator.of(context).pushNamed(AppRoutes.inviteMember);
   }
 
   void _openMemberDetails(String memberId) {
@@ -121,19 +130,17 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final company = AppLists.companies.first;
-    final members = _filteredMembers;
+    final controller = context.watch<CompanyController>();
+
+    final allMembers = controller.companyMembers;
+    final members = _filteredMembers(allMembers);
 
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: SafeArea(
         child: Column(
           children: [
-            AppTopBar(
-              title: 'Members',
-              showBackButton: true,
-              onMoreTap: () => showMembersMoreSheet(context),
-            ),
+            AppTopBar(title: 'Members', showBackButton: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -145,33 +152,62 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
                 children: [
                   CompanyMembersSummaryHeader(
                     company: company,
-                    onPendingTap: _openPendingInvitations,
+                    memberCount: allMembers.length,
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  ScaleUnitBanner(
-                    companyShortName: company.shortName,
-                    onQuickInvite: () => showQuickInviteBottomSheet(
-                      context,
-                      companyShortName: company.shortName,
-                      onSendInvite: _handleSendInvite,
-                    ),
-                    onFullInvite: _openInviteMember,
-                  ),
+
                   const SizedBox(height: AppSpacing.lg),
+
                   MemberSearchField(
                     controller: _searchController,
                     hasQuery: _searchQuery.isNotEmpty,
                     onChanged: _onSearchChanged,
                     onClear: _clearSearch,
                   ),
+
                   const SizedBox(height: AppSpacing.md),
+
                   MemberRoleFilterRow(
                     activeFilter: _roleFilter,
-                    countForFilter: _countMembersByRole,
+                    countForFilter: (filter) =>
+                        _countMembersByRole(allMembers, filter),
                     onFilterChanged: _onFilterChanged,
                   ),
+
                   const SizedBox(height: AppSpacing.lg),
-                  if (members.isEmpty)
+
+                  if (controller.isLoading && allMembers.isEmpty)
+                    const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(AppSpacing.xl),
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  else if (controller.errorMessage != null &&
+                      allMembers.isEmpty)
+                    Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        child: Column(
+                          children: [
+                            Text(
+                              controller.errorMessage!,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppColors.error),
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            ElevatedButton(
+                              onPressed: () {
+                                context
+                                    .read<CompanyController>()
+                                    .getCompanyMembers(companyId: company.id);
+                              },
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  else if (members.isEmpty)
                     EmptyMembersSearchState(onResetFilters: _resetFilters)
                   else
                     ...members.map(
@@ -180,12 +216,6 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
                         child: CompanyMemberCard(
                           member: member,
                           onTap: () => _openMemberDetails(member.id),
-                          onMoreTap: () => showMemberQuickActionsSheet(
-                            context,
-                            member,
-                            onToggleSuspend: () =>
-                                _toggleSuspendMember(member.id),
-                          ),
                         ),
                       ),
                     ),
