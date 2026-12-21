@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_routes.dart';
+import '../models/company_model.dart';
 import '../models/project_model.dart';
 import '../views/auth/login/login_screen.dart';
 import '../views/auth/registration/registration_screen.dart';
@@ -122,7 +123,11 @@ class AppRouter {
         );
 
       case AppRoutes.inviteMember:
-        return _buildRoute(const InviteMemberScreen());
+        return _buildRoute(
+          InviteMemberScreen(
+            company: settings.arguments as CompanyBackEndModel,
+          ),
+        );
 
       case AppRoutes.memberDetails:
         return _buildRoute(

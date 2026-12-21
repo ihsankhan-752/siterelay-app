@@ -240,7 +240,11 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
           foregroundColor: AppColors.white,
           leadingIcon: Icons.insert_invitation,
           onPressed: () {
-            Navigator.pushNamed(context, AppRoutes.inviteMember);
+            Navigator.pushNamed(
+              context,
+              AppRoutes.inviteMember,
+              arguments: company,
+            );
           },
         ),
       ),
