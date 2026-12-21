@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:siterelay/views/companies/company_members/widgets/member_detail_dialog.dart';
+import 'package:siterelay/widgets/buttons/primary_button.dart';
 
 import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
@@ -215,7 +217,13 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
                         padding: const EdgeInsets.only(bottom: AppSpacing.md),
                         child: CompanyMemberCard(
                           member: member,
-                          onTap: () => _openMemberDetails(member.id),
+                          onTap: () {
+                            showDialog<void>(
+                              context: context,
+                              builder: (_) =>
+                                  MemberDetailsDialog(member: member),
+                            );
+                          },
                         ),
                       ),
                     ),
@@ -223,6 +231,17 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.all(16),
+        child: PrimaryButton(
+          title: "Invite Member",
+          foregroundColor: AppColors.white,
+          leadingIcon: Icons.insert_invitation,
+          onPressed: () {
+            Navigator.pushNamed(context, AppRoutes.inviteMember);
+          },
         ),
       ),
     );

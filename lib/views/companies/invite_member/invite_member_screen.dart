@@ -13,7 +13,6 @@ import '../../../widgets/navigation/app_top_bar.dart';
 import '../../../widgets/text_fields/app_text_field.dart';
 import 'widgets/invite_role_selector_card.dart';
 
-/// Full-screen company member invitation flow (`siterelay_invite_member`).
 class InviteMemberScreen extends StatefulWidget {
   const InviteMemberScreen({super.key});
 
@@ -59,9 +58,7 @@ class _InviteMemberScreenState extends State<InviteMemberScreen> {
     setState(() => _isSubmitting = false);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('Invitation sent to $email')),
-      );
+      ..showSnackBar(SnackBar(content: Text('Invitation sent to $email')));
     Navigator.of(context).pop();
   }
 
@@ -74,10 +71,7 @@ class _InviteMemberScreenState extends State<InviteMemberScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(
-              title: 'Invite Member',
-              showBackButton: true,
-            ),
+            const AppTopBar(title: 'Invite Member', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -213,10 +207,7 @@ class _InviteMemberScreenState extends State<InviteMemberScreen> {
                         ],
                       ),
                       const SizedBox(height: AppSpacing.xl),
-                      Text(
-                        'Company Role *',
-                        style: AppTextStyles.labelLg(),
-                      ),
+                      Text('Company Role *', style: AppTextStyles.labelLg()),
                       const SizedBox(height: AppSpacing.sm),
                       InviteRoleSelectorCard(
                         title: 'Member',
