@@ -158,6 +158,44 @@ class CompanyController extends ChangeNotifier {
     }
   }
 
+  Future<bool> removeMember({
+    required String companyId,
+    required String memberId,
+  }) async {
+    _setLoading(true);
+    _errorMessage = null;
+
+    try {
+      final token = await _tokenService.getToken();
+
+      if (token == null || token.isEmpty) {
+        _errorMessage = 'Authentication required. Please login again.';
+        return false;
+      }
+
+      await _companyServices.removeMember(
+        companyId: companyId,
+        memberId: memberId,
+        token: token,
+      );
+
+      _companyMembers = await _companyServices.getCompanyMembers(
+        companyId: companyId,
+        token: token,
+      );
+
+      return true;
+    } on TimeoutException {
+      _errorMessage = 'Request timed out. Please try again.';
+      return false;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();
