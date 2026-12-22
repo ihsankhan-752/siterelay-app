@@ -5,7 +5,6 @@ import '../../../../constants/app_spacing.dart';
 import '../../../../constants/app_text_styles.dart';
 import '../../../../models/company_model.dart';
 
-/// Horizontal scrollable role filter chips for Company Members.
 class MemberRoleFilterRow extends StatelessWidget {
   final MemberRoleFilter activeFilter;
   final int Function(MemberRoleFilter filter) countForFilter;
@@ -88,10 +87,7 @@ class MemberRoleFilterChip extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 '($count)',
-                style: AppTextStyles.dataMono(
-                  fontSize: 10,
-                  color: countColor,
-                ),
+                style: AppTextStyles.dataMono(fontSize: 10, color: countColor),
               ),
             ],
           ),
