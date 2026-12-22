@@ -22,7 +22,9 @@ class UserProfileHeaderBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface.withValues(alpha: 0.9),
         border: Border(
-          bottom: BorderSide(color: AppColors.white.withValues(alpha: 0.04)),
+          bottom: BorderSide(
+            color: AppColors.primaryWhite.withValues(alpha: 0.04),
+          ),
         ),
       ),
       child: Row(

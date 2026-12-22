@@ -30,7 +30,7 @@ class AppSurfaceCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
         border: borderColor != null
             ? Border.all(color: borderColor!)
-            : Border.all(color: AppColors.white.withValues(alpha: 0.05)),
+            : Border.all(color: AppColors.primaryWhite.withValues(alpha: 0.05)),
       ),
       child: child,
     );

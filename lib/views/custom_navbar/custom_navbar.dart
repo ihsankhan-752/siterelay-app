@@ -53,7 +53,9 @@ class _CustomNavBarState extends State<CustomNavBar> {
             decoration: BoxDecoration(
               color: AppColors.surface.withValues(alpha: 0.96),
               border: Border(
-                top: BorderSide(color: AppColors.white.withValues(alpha: 0.05)),
+                top: BorderSide(
+                  color: AppColors.primaryWhite.withValues(alpha: 0.05),
+                ),
               ),
             ),
             child: SafeArea(

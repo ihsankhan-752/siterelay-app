@@ -144,7 +144,7 @@ class _ProjectMemberDetailsScreenState
               ),
               child: Text(
                 'Yes, Remove $firstName',
-                style: AppTextStyles.labelLg(color: AppColors.white),
+                style: AppTextStyles.labelLg(color: AppColors.primaryWhite),
               ),
             ),
           ),

@@ -8,7 +8,6 @@ import '../../../controllers/company_controller.dart';
 import '../../../models/company_model.dart';
 import '../../../models/membership_model.dart';
 import '../../../widgets/buttons/primary_button.dart';
-import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/navigation/app_top_bar.dart';
 import 'widgets/company_header_card.dart';
 import 'widgets/company_navigation_hub.dart';
@@ -105,32 +104,32 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
                     ),
                     const SizedBox(height: AppSpacing.lg),
 
-                    const SizedBox(height: AppSpacing.xl),
-                    PrimaryButton(
-                      title: '+ Invite Member',
-                      leadingIcon: Icons.person_add_outlined,
-                      backgroundColor: AppColors.primaryContainer,
-                      foregroundColor: AppColors.onPrimaryContainer,
-                      height: AppSpacing.inputHeight,
-                      onPressed: () => _openInviteMember(context),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    SecondaryButton(
-                      title: 'Switch Workspace',
-                      leading: const Icon(
-                        Icons.sync_alt,
-                        size: 18,
-                        color: AppColors.outline,
-                      ),
-                      backgroundColor: AppColors.surfaceContainer,
-                      foregroundColor: AppColors.onSurface,
-                      onPressed: () => _openCompanySelector(context),
-                    ),
+                    // SecondaryButton(
+                    //   title: 'Switch Workspace',
+                    //   leading: const Icon(
+                    //     Icons.sync_alt,
+                    //     size: 18,
+                    //     color: AppColors.outline,
+                    //   ),
+                    //   backgroundColor: AppColors.surfaceContainer,
+                    //   foregroundColor: AppColors.onSurface,
+                    //   onPressed: () => _openCompanySelector(context),
+                    // ),
                   ],
                 ),
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.all(16),
+        child: PrimaryButton(
+          title: '+ Invite Member',
+          leadingIcon: Icons.person_add_outlined,
+          foregroundColor: AppColors.primaryWhite,
+          height: AppSpacing.inputHeight,
+          onPressed: () => _openInviteMember(context),
         ),
       ),
     );
@@ -141,15 +140,9 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
       context,
     ).pushNamed(AppRoutes.editCompany, arguments: membership.company);
 
-    debugPrint('RETURNED COMPANY: $updatedCompany');
-    debugPrint('RETURNED TYPE: ${updatedCompany.runtimeType}');
-
     if (!mounted || updatedCompany == null) return;
 
     if (updatedCompany is CompanyBackEndModel) {
-      debugPrint('UPDATED NAME: ${updatedCompany.name}');
-      debugPrint('UPDATED STATUS: ${updatedCompany.status}');
-
       setState(() {
         membership = MembershipModel(
           id: membership.id,

@@ -40,7 +40,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
         color: AppColors.surface.withValues(alpha: 0.92),
         border: Border(
           bottom: BorderSide(
-            color: AppColors.white.withValues(alpha: 0.04),
+            color: AppColors.primaryWhite.withValues(alpha: 0.04),
           ),
         ),
       ),

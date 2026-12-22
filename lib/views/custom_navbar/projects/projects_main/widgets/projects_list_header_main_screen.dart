@@ -26,7 +26,9 @@ class ProjectsListHeaderMainScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface.withValues(alpha: 0.92),
         border: Border(
-          bottom: BorderSide(color: AppColors.white.withValues(alpha: 0.04)),
+          bottom: BorderSide(
+            color: AppColors.primaryWhite.withValues(alpha: 0.04),
+          ),
         ),
       ),
       child: Row(

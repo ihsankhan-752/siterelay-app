@@ -220,8 +220,10 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
                           onTap: () {
                             showDialog<void>(
                               context: context,
-                              builder: (_) =>
-                                  MemberDetailsDialog(member: member),
+                              builder: (_) => MemberDetailsDialog(
+                                member: member,
+                                companyId: company.id,
+                              ),
                             );
                           },
                         ),
@@ -237,7 +239,7 @@ class _CompanyMembersScreenState extends State<CompanyMembersScreen> {
         padding: EdgeInsets.all(16),
         child: PrimaryButton(
           title: "Invite Member",
-          foregroundColor: AppColors.white,
+          foregroundColor: AppColors.primaryWhite,
           leadingIcon: Icons.insert_invitation,
           onPressed: () {
             Navigator.pushNamed(

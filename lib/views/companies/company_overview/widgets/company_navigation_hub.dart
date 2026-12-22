@@ -51,7 +51,7 @@ class CompanyNavigationHub extends StatelessWidget {
                 subtitle: 'Manage your company members',
                 onTap: onManageMembers,
               ),
-              const Divider(color: AppColors.surfaceContainerLow, height: 1),
+              Divider(color: AppColors.primaryWhite.withValues(alpha: 0.3)),
               CompanyNavRowTile(
                 icon: Icons.mark_email_unread_outlined,
                 iconColor: AppColors.secondary,
@@ -59,7 +59,7 @@ class CompanyNavigationHub extends StatelessWidget {
                 subtitle: 'Review outstanding invitations',
                 onTap: onPendingInvitations,
               ),
-              const Divider(color: AppColors.surfaceContainerLow, height: 1),
+              Divider(color: AppColors.primaryWhite.withValues(alpha: 0.3)),
               CompanyNavRowTile(
                 icon: Icons.tune,
                 iconColor: AppColors.onSurface,

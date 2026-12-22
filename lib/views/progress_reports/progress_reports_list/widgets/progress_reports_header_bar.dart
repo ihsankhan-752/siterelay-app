@@ -30,7 +30,7 @@ class ProgressReportsHeaderBar extends StatelessWidget {
         color: AppColors.surface.withValues(alpha: 0.9),
         border: Border(
           bottom: BorderSide(
-            color: AppColors.white.withValues(alpha: 0.04),
+            color: AppColors.primaryWhite.withValues(alpha: 0.04),
           ),
         ),
       ),

@@ -518,7 +518,7 @@ class _LogoutConfirmationSheetState extends State<LogoutConfirmationSheet> {
                   ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
                 },
                 backgroundColor: AppColors.error,
-                foregroundColor: AppColors.white,
+                foregroundColor: AppColors.primaryWhite,
               );
             },
           ),

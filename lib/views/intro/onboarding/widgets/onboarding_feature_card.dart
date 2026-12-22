@@ -33,7 +33,9 @@ class OnboardingFeatureCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        border: Border.all(color: AppColors.white.withValues(alpha: 0.05)),
+        border: Border.all(
+          color: AppColors.primaryWhite.withValues(alpha: 0.05),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

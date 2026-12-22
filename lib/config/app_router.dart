@@ -5,15 +5,12 @@ import '../models/company_model.dart';
 import '../models/project_model.dart';
 import '../views/auth/login/login_screen.dart';
 import '../views/auth/registration/registration_screen.dart';
-import '../views/companies/company_empty_states/company_empty_states_screen.dart';
 import '../views/companies/company_members/company_members_screen.dart';
 import '../views/companies/company_overview/company_overview_screen.dart';
 import '../views/companies/company_selector/company_selector_screen.dart';
 import '../views/companies/create_company/create_company_screen.dart';
 import '../views/companies/edit_company/edit_company_screen.dart';
 import '../views/companies/invite_member/invite_member_screen.dart';
-import '../views/companies/member_details/member_details_screen.dart';
-import '../views/companies/pending_invitations/pending_invitations_screen.dart';
 import '../views/custom_navbar/custom_navbar.dart';
 import '../views/custom_navbar/profile/about_siterelay/about_siterelay_screen.dart';
 import '../views/custom_navbar/profile/account_deactivation/account_deactivation_screen.dart';
@@ -104,9 +101,6 @@ class AppRouter {
           settings: settings,
         );
 
-      case AppRoutes.companyEmptyStates:
-        return _buildRoute(const CompanyEmptyStatesScreen());
-
       case AppRoutes.createCompany:
         return _buildRoute(const CreateCompanyScreen());
 
@@ -128,14 +122,6 @@ class AppRouter {
             company: settings.arguments as CompanyBackEndModel,
           ),
         );
-
-      case AppRoutes.memberDetails:
-        return _buildRoute(
-          MemberDetailsScreen(memberId: settings.arguments as String?),
-        );
-
-      case AppRoutes.pendingInvitations:
-        return _buildRoute(const PendingInvitationsScreen());
 
       case AppRoutes.projectsList:
         return _buildRoute(const ProjectMainScreen(showBackButton: true));

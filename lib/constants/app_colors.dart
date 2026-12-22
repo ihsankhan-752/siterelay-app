@@ -68,7 +68,7 @@ abstract final class AppColors {
   static const Color success = Color(0xFF10B981);
 
   // Utility
-  static const Color white = Color(0xFFFFFFFF);
+  static const Color primaryWhite = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   static const Color transparent = Colors.transparent;
 

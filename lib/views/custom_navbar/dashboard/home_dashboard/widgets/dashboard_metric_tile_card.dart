@@ -28,7 +28,9 @@ class DashboardMetricTileCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        border: Border.all(color: AppColors.white.withValues(alpha: 0.04)),
+        border: Border.all(
+          color: AppColors.primaryWhite.withValues(alpha: 0.04),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

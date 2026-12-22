@@ -172,7 +172,7 @@ class _InviteMemberScreenState extends State<InviteMemberScreen> {
             padding: const EdgeInsets.all(16),
             child: PrimaryButton(
               title: 'Send Invitation',
-              foregroundColor: AppColors.white,
+              foregroundColor: AppColors.primaryWhite,
               height: AppSpacing.inputHeight,
               isLoading: controller.isSending,
               onPressed: controller.isSending

@@ -68,7 +68,7 @@ class _CompanyHeaderCardState extends State<CompanyHeaderCard> {
                     child: Text(
                       widget.company.name[0].toUpperCase(),
                       style: AppTextStyles.headlineMd(
-                        color: AppColors.white,
+                        color: AppColors.primaryWhite,
                       ).copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),

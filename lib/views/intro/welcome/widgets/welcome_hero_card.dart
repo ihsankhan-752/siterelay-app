@@ -67,7 +67,7 @@ class WelcomeHeroCard extends StatelessWidget {
                       ),
                       borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                       border: Border.all(
-                        color: AppColors.white.withValues(alpha: 0.08),
+                        color: AppColors.primaryWhite.withValues(alpha: 0.08),
                       ),
                     ),
                     child: Row(
