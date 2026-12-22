@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:siterelay/utils/custom_msg.dart';
 
@@ -74,16 +73,6 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
 
   String? _validateCompanyName(String? value) {
     return Validators.requiredField(value, fieldName: 'Company name');
-  }
-
-  void _copySlugUrl() {
-    Clipboard.setData(
-      ClipboardData(text: 'https://siterelay.io/${_company.slug}'),
-    );
-
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Company URL copied')));
   }
 
   @override
@@ -175,61 +164,6 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
 
                           const SizedBox(height: AppSpacing.lg),
 
-                          // Fixed Company Slug
-                          Text(
-                            'Company URL Slug',
-                            style: AppTextStyles.labelMd(
-                              color: AppColors.onSurface,
-                            ),
-                          ),
-
-                          const SizedBox(height: 6),
-
-                          Container(
-                            height: 48,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.md,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceContainerLowest,
-                              borderRadius: BorderRadius.circular(
-                                AppSpacing.radiusXl,
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  Icons.lock_outline,
-                                  size: 18,
-                                  color: AppColors.outline,
-                                ),
-
-                                const SizedBox(width: AppSpacing.sm),
-
-                                Expanded(
-                                  child: Text(
-                                    'siterelay.io/${_company.slug}',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppTextStyles.dataMono(
-                                      color: AppColors.onSurfaceVariant,
-                                    ),
-                                  ),
-                                ),
-
-                                IconButton(
-                                  onPressed: _copySlugUrl,
-                                  icon: const Icon(
-                                    Icons.content_copy,
-                                    size: 18,
-                                    color: AppColors.outline,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          const SizedBox(height: AppSpacing.xl),
-
                           Text(
                             'Company Status',
                             style: AppTextStyles.labelMd(
@@ -288,8 +222,7 @@ class _EditCompanyScreenState extends State<EditCompanyScreen> {
             return PrimaryButton(
               title: controller.isLoading ? "Updating......." : 'Save Changes',
               leadingIcon: Icons.save_outlined,
-              backgroundColor: AppColors.primaryContainer,
-              foregroundColor: AppColors.onPrimary,
+              foregroundColor: AppColors.primaryWhite,
               height: AppSpacing.inputHeight,
               onPressed: () async {
                 final success = await controller.updateCompanyInformation(

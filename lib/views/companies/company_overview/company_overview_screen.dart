@@ -48,16 +48,8 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
     ).pushNamed(AppRoutes.companyMembers, arguments: membership.company);
   }
 
-  void _openPendingInvitations(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.pendingInvitations);
-  }
-
   void _openInviteMember(BuildContext context) {
     Navigator.of(context).pushNamed(AppRoutes.inviteMember);
-  }
-
-  void _openCompanySelector(BuildContext context) {
-    Navigator.of(context).pushNamed(AppRoutes.companySelector);
   }
 
   @override
@@ -69,11 +61,7 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            AppTopBar(
-              title: 'Company Overview',
-              showBackButton: true,
-              // onMoreTap: () => showCompanyOverviewOptionsSheet(context),
-            ),
+            AppTopBar(title: 'Company Overview', showBackButton: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -98,23 +86,10 @@ class _CompanyOverviewScreenState extends State<CompanyOverviewScreen> {
                           .companyMembers
                           .length,
                       onManageMembers: () => _openCompanyMembers(context),
-                      onPendingInvitations: () =>
-                          _openPendingInvitations(context),
+                      onPendingInvitations: () {},
                       onEditCompany: () => _openEditCompany(context),
                     ),
                     const SizedBox(height: AppSpacing.lg),
-
-                    // SecondaryButton(
-                    //   title: 'Switch Workspace',
-                    //   leading: const Icon(
-                    //     Icons.sync_alt,
-                    //     size: 18,
-                    //     color: AppColors.outline,
-                    //   ),
-                    //   backgroundColor: AppColors.surfaceContainer,
-                    //   foregroundColor: AppColors.onSurface,
-                    //   onPressed: () => _openCompanySelector(context),
-                    // ),
                   ],
                 ),
               ),

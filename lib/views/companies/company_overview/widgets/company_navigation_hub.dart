@@ -53,10 +53,10 @@ class CompanyNavigationHub extends StatelessWidget {
               ),
               Divider(color: AppColors.primaryWhite.withValues(alpha: 0.3)),
               CompanyNavRowTile(
-                icon: Icons.mark_email_unread_outlined,
+                icon: Icons.construction,
                 iconColor: AppColors.secondary,
-                title: 'Pending Invitations',
-                subtitle: 'Review outstanding invitations',
+                title: 'Total Projects',
+                subtitle: 'Active Projects List',
                 onTap: onPendingInvitations,
               ),
               Divider(color: AppColors.primaryWhite.withValues(alpha: 0.3)),

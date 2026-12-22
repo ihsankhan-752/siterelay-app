@@ -21,9 +21,7 @@ class InviteMemberScreen extends StatefulWidget {
 }
 
 class _InviteMemberScreenState extends State<InviteMemberScreen> {
-  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
-
   CompanyRole _selectedRole = CompanyRole.member;
 
   @override
