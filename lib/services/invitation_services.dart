@@ -20,4 +20,17 @@ class InvitationServices {
 
     return Map<String, dynamic>.from(response);
   }
+
+  Future<Map<String, dynamic>> acceptInvitation({
+    required String invitationToken,
+    required String authToken,
+  }) async {
+    final response = await _apiService.post(
+      ApiConfig.acceptInvitation,
+      body: {'token': invitationToken},
+      token: authToken,
+    );
+
+    return Map<String, dynamic>.from(response);
+  }
 }

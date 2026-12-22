@@ -7,7 +7,6 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_routes.dart';
 import '../../../constants/app_spacing.dart';
 import '../../../constants/app_text_styles.dart';
-import '../../../utils/validators.dart';
 import '../../../widgets/badges/telemetry_status_pill.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/cards/app_surface_card.dart';
@@ -212,10 +211,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   if (success) {
                                     Navigator.of(
                                       context,
-                                    ).pushNamedAndRemoveUntil(
-                                      AppRoutes.mainShell,
-                                      (route) => false,
-                                    );
+                                    ).pushReplacementNamed(AppRoutes.login);
                                   } else {
                                     showCustomErrorMsg(
                                       controller.errorMessage ??

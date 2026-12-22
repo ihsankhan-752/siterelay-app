@@ -5,11 +5,13 @@ import 'package:siterelay/controllers/company_controller.dart';
 import 'package:siterelay/services/api_services.dart';
 import 'package:siterelay/services/auth_services.dart';
 import 'package:siterelay/services/company_services.dart';
+import 'package:siterelay/services/invitation_services.dart';
 import 'package:siterelay/services/token_services.dart';
 
 import 'constants/app_routes.dart';
 import 'constants/app_theme.dart';
 import 'controllers/auth_controller.dart';
+import 'controllers/invitation_controller.dart';
 
 void main() {
   runApp(const SiteRelayApp());
@@ -31,6 +33,9 @@ class SiteRelayApp extends StatelessWidget {
         Provider(
           create: (context) => CompanyServices(context.read<ApiService>()),
         ),
+        Provider(
+          create: (context) => InvitationServices(context.read<ApiService>()),
+        ),
 
         ChangeNotifierProvider(
           create: (context) => AuthController(
@@ -41,6 +46,12 @@ class SiteRelayApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (context) => CompanyController(
             context.read<CompanyServices>(),
+            context.read<TokenService>(),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => InvitationController(
+            context.read<InvitationServices>(),
             context.read<TokenService>(),
           ),
         ),

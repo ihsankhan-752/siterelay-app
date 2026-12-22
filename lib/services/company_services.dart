@@ -66,4 +66,16 @@ class CompanyServices {
 
     return members.map((item) => MembershipModel.fromJson(item)).toList();
   }
+
+  Future<Map<String, dynamic>> removeMember({
+    required String companyId,
+    required String memberId,
+    required String token,
+  }) async {
+    final response = await _apiService.delete(
+      "${ApiConfig.companies}/$companyId/members/$memberId",
+      token: token,
+    );
+    return Map<String, dynamic>.from(response);
+  }
 }
