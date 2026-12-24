@@ -251,3 +251,41 @@ class ProjectModel {
     );
   }
 }
+
+class ProjectBackEndModel {
+  final String id;
+  final String companyId;
+  final String name;
+  final String? description;
+  final String status;
+  final DateTime startDate;
+  final DateTime targetEndDate;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  const ProjectBackEndModel({
+    required this.id,
+    required this.companyId,
+    required this.name,
+    this.description,
+    required this.status,
+    required this.startDate,
+    required this.targetEndDate,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory ProjectBackEndModel.fromJson(Map<String, dynamic> json) {
+    return ProjectBackEndModel(
+      id: json['_id'],
+      companyId: json['companyId'],
+      name: json['name'],
+      description: json['description'],
+      status: json['status'],
+      startDate: DateTime.parse(json['startDate']),
+      targetEndDate: DateTime.parse(json['targetEndDate']),
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+}
