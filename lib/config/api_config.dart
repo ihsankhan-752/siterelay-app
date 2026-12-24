@@ -14,4 +14,7 @@ class ApiConfig {
   static String companyInvitations(String companyId) =>
       'invitations/$companyId/invitations';
   static const String acceptInvitation = 'invitations/accept';
+
+  static String companyProjects(String companyId) =>
+      '$companies/$companyId/projects';
 }
