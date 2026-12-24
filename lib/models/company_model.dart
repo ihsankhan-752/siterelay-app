@@ -7,10 +7,8 @@ enum CompanyStatus { active, archived }
 /// Membership state for a company user.
 enum MemberStatus { active, suspended }
 
-/// Filter tabs for the Company Members roster.
 enum MemberRoleFilter { all, owner, admin, member }
 
-/// Company/tenant model used across Company Management and Dashboard.
 class CompanyModel {
   final String id;
   final String workspaceCode;
